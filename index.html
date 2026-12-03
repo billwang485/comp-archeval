@@ -4,83 +4,539 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ArchEval: AI agents as computer architects</title>
-<meta name="description" content="ArchEval evaluates AI agents on computer architecture design. The benchmark, code and leaderboard will be released here.">
+<meta name="description" content="ArchEval evaluates AI agents on open-ended computer architecture design: fifteen tasks in ten areas, scored against published and expert-improved designs on held-out workloads.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A4561F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #18212E; --ink-2: #4A5563; --line: #D5DBE2; --panel: #EEF1F4; --region: #E2E7EC;
-    --paper: #FFFFFF; --copper: #A4561F; --pad: #E3A271;
+    --ink: #18212E;
+    --ink-2: #4A5563;
+    --line: #D5DBE2;
+    --panel: #EEF1F4;
+    --region: #E2E7EC;
+    --paper: #FFFFFF;
+    --copper: #A4561F;
+    --ramp-1: #8A4518;
+    --ramp-2: #C2733D;
+    --ramp-3: #E3A271;
     --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     --cond: "IBM Plex Sans Condensed", "Arial Narrow", var(--sans);
+    --measure: 68ch;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 17px; line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
   a { color: var(--copper); text-underline-offset: 2px; }
-  a:focus-visible { outline: 3px solid var(--copper); outline-offset: 2px; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; width: 100%; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--copper); outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+  /* header */
   .top { border-bottom: 1px solid var(--line); }
-  .top .wrap { display: flex; align-items: center; height: 64px; }
+  .top .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
   .mark { font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
-  .top nav { margin-left: auto; font-size: 15px; }
-  .top nav a { color: var(--ink-2); text-decoration: none; }
-  main { flex: 1; display: flex; align-items: center; }
-  .hero { padding: 64px 0; width: 100%; }
+  .nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
+  .nav a { color: var(--ink-2); text-decoration: none; }
+  .nav a:hover { color: var(--ink); }
+  @media (max-width: 860px) { .nav .sec { display: none; } }
+
+  /* hero */
+  .hero { padding: 64px 0 56px; }
   .hero .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
   h1 { font-size: 44px; line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 22px; font-weight: 600; max-width: 14ch; }
-  .lead { font-size: 18px; color: var(--ink-2); margin: 0 0 28px; max-width: 44ch; }
-  .btn { display: inline-block; padding: 11px 20px; border-radius: 4px; font-weight: 600; font-size: 15px; text-decoration: none; background: var(--ink); color: #fff; }
-  @media (max-width: 920px) { .hero .wrap { grid-template-columns: 1fr; gap: 40px; } h1 { font-size: 36px; max-width: 18ch; } }
+  .lead { font-size: 18px; color: var(--ink-2); margin: 0 0 28px; max-width: 46ch; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 4px; font-weight: 600; font-size: 15px; text-decoration: none; }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn.secondary { border: 1.5px solid var(--ink); color: var(--ink); }
+  @media (max-width: 920px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+    h1 { font-size: 36px; max-width: 18ch; }
+  }
 
+  /* die floorplan */
   .package { position: relative; padding: 22px; background: var(--ink); border-radius: 6px; }
   .pads { position: absolute; pointer-events: none; }
-  .pads.h { left: 26px; right: 26px; height: 6px; background: repeating-linear-gradient(90deg, var(--pad) 0 10px, transparent 10px 22px); }
-  .pads.v { top: 26px; bottom: 26px; width: 6px; background: repeating-linear-gradient(180deg, var(--pad) 0 10px, transparent 10px 22px); }
+  .pads.h { left: 26px; right: 26px; height: 6px; background: repeating-linear-gradient(90deg, var(--ramp-3) 0 10px, transparent 10px 22px); }
+  .pads.v { top: 26px; bottom: 26px; width: 6px; background: repeating-linear-gradient(180deg, var(--ramp-3) 0 10px, transparent 10px 22px); }
   .pads.t { top: 5px; } .pads.b { bottom: 5px; } .pads.l { left: 5px; } .pads.r { right: 5px; }
-  .die { background: var(--panel); padding: 10px; display: grid; gap: 6px; grid-template-columns: repeat(12, 1fr);
-    grid-template-areas: "a a a a a b b b c c c c" "d d d d d e e e f f f f" "g g g h h h i i i j j j" "k k k k k k k k k k k k"; }
-  .reg { background: var(--region); border: 1px solid #C3CBD4; padding: 7px; display: grid; gap: 5px; }
-  .reg i { display: block; background: var(--paper); border: 1px solid #C3CBD4; min-height: 52px; }
-  .g2 { grid-template-columns: 1fr 1fr; }
-  .ra { grid-area: a; } .rb { grid-area: b; } .rc { grid-area: c; } .rd { grid-area: d; } .re { grid-area: e; }
-  .rf { grid-area: f; } .rg { grid-area: g; } .rh { grid-area: h; } .ri { grid-area: i; } .rj { grid-area: j; }
-  .ra i { min-height: 66px; }
-  .marking { grid-area: k; display: flex; justify-content: space-between; font-family: var(--cond); font-size: 14px; color: var(--ink-2); padding: 4px 2px 0; }
-  footer { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--ink-2); font-size: 15px; }
+  .die {
+    background: var(--panel); padding: 10px; display: grid; gap: 6px;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-areas:
+      "dnn dnn dnn dnn dnn mic mic mic mem mem mem mem"
+      "nmc nmc nmc nmc nmc gpu gpu gpu isa isa isa isa"
+      "sim sim sim cgr cgr cgr fpg fpg fpg qnt qnt qnt"
+      "lbl lbl lbl lbl lbl lbl lbl lbl lbl lbl lbl lbl";
+  }
+  .region { background: var(--region); border: 1px solid #C3CBD4; padding: 7px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .region h3 { font-family: var(--cond); font-weight: 600; font-size: 13.5px; margin: 0; color: var(--ink-2); line-height: 1.2; }
+  .blocks { display: grid; gap: 5px; flex: 1; }
+  .blocks.g2 { grid-template-columns: 1fr 1fr; }
+  .blk {
+    display: flex; align-items: flex-end; min-height: 58px; padding: 7px 8px;
+    background: var(--paper); border: 1px solid #C3CBD4; color: var(--ink);
+    font-family: var(--cond); font-weight: 500; font-size: 14px; line-height: 1.2; text-decoration: none;
+  }
+  .blk:hover, .blk:focus-visible { background: var(--copper); color: #fff; border-color: var(--copper); }
+  .r-dnn { grid-area: dnn; } .r-mic { grid-area: mic; } .r-mem { grid-area: mem; }
+  .r-nmc { grid-area: nmc; } .r-gpu { grid-area: gpu; } .r-isa { grid-area: isa; }
+  .r-sim { grid-area: sim; } .r-cgr { grid-area: cgr; } .r-fpg { grid-area: fpg; } .r-qnt { grid-area: qnt; }
+  .r-dnn .blk { min-height: 74px; }
+  .marking { grid-area: lbl; display: flex; justify-content: space-between; font-family: var(--cond); font-size: 13.5px; color: var(--ink-2); padding: 4px 2px 0; }
+  @media (max-width: 640px) {
+    .die { grid-template-columns: 1fr 1fr; grid-template-areas: "dnn dnn" "mic mem" "nmc nmc" "gpu isa" "sim cgr" "fpg qnt" "lbl lbl"; }
+    .blk { min-height: 50px; font-size: 13.5px; }
+  }
+
+  /* headline result */
+  .verdict { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .verdict .wrap { padding-top: 40px; padding-bottom: 40px; display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: baseline; }
+  .verdict h2 { font-size: 30px; line-height: 1.2; margin: 0; letter-spacing: -0.01em; font-weight: 600; }
+  .verdict p { margin: 0; color: var(--ink-2); max-width: var(--measure); }
+  @media (max-width: 920px) { .verdict .wrap { grid-template-columns: 1fr; gap: 14px; } }
+
+  /* sections */
+  section.block { padding: 72px 0 8px; }
+  section.block > .wrap > h2 { font-size: 32px; letter-spacing: -0.01em; margin: 0 0 14px; font-weight: 600; }
+  .intro { color: var(--ink-2); max-width: var(--measure); margin: 0 0 32px; }
+  h3.sub { font-size: 21px; margin: 48px 0 10px; font-weight: 600; }
+
+  /* leaderboard */
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.lb { border-collapse: collapse; width: 100%; min-width: 820px; font-size: 15.5px; }
+  .lb th { text-align: left; font-weight: 600; color: var(--ink-2); font-size: 14.5px; padding: 0 14px 10px 0; border-bottom: 1.5px solid var(--ink); vertical-align: bottom; }
+  .lb td { padding: 14px 14px 14px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .lb th.num, .lb td.num { text-align: right; }
+  .agent { white-space: nowrap; }
+  .agent b { display: block; font-weight: 600; }
+  .agent span { color: var(--ink-2); font-size: 14.5px; }
+  .rank { color: var(--ink-2); width: 28px; }
+  .meter { display: flex; align-items: center; gap: 10px; min-width: 150px; }
+  .meter .v { width: 3ch; text-align: right; font-weight: 600; }
+  .track { flex: 1; height: 8px; background: var(--panel); position: relative; max-width: 110px; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--copper); border-radius: 0 4px 4px 0; }
+  @media (max-width: 640px) {
+    table.lb { min-width: 0; font-size: 14px; }
+    .lb th { font-size: 12.5px; padding-right: 8px; }
+    .lb td { padding-right: 8px; }
+    .lb .rank { display: none; }
+    .track { display: none; }
+    .meter { min-width: 0; }
+    .meter .v { width: auto; }
+    .agent span { font-size: 13px; }
+  }
+  dl.defs { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 24px 0 0; max-width: 900px; font-size: 15.5px; color: var(--ink-2); }
+  dl.defs dt { font-weight: 600; color: var(--ink); }
+  dl.defs dd { margin: 0; }
+  @media (max-width: 640px) { dl.defs { grid-template-columns: 1fr; } dl.defs dd { margin-bottom: 8px; } }
+
+  .two { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: center; }
+  .two p { color: var(--ink-2); max-width: 46ch; }
+  @media (max-width: 920px) { .two { grid-template-columns: 1fr; gap: 12px; } }
+  svg text { font-family: var(--sans); }
+  #cost { width: 100%; height: auto; display: block; }
+  .tip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; font-size: 13.5px; padding: 7px 10px; border-radius: 4px; opacity: 0; transition: opacity .1s; z-index: 10; }
+
+  /* tasks */
+  .areas { border-top: 1.5px solid var(--ink); }
+  .area { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .area > h3 { margin: 0; font-size: 16.5px; font-weight: 600; }
+  .task { display: grid; grid-template-columns: 230px 1fr 260px; gap: 18px; padding: 6px 0; scroll-margin-top: 24px; }
+  .task + .task { border-top: 1px dashed var(--line); padding-top: 12px; margin-top: 6px; }
+  .task .name { font-weight: 600; }
+  .task .ask { color: var(--ink-2); }
+  .task .base { font-size: 15px; }
+  .task:target { background: #F7EDE5; box-shadow: 0 0 0 8px #F7EDE5; }
+  .note { color: var(--ink-2); font-size: 15px; margin-top: 16px; max-width: var(--measure); }
+  @media (max-width: 920px) {
+    .area { grid-template-columns: 1fr; gap: 8px; }
+    .task { grid-template-columns: 1fr; gap: 2px; }
+  }
+
+  /* how it works */
+  ol.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; counter-reset: s; }
+  ol.steps li { counter-increment: s; border-top: 1.5px solid var(--ink); padding-top: 16px; }
+  ol.steps li::before { content: counter(s); display: block; font-weight: 700; font-size: 15px; color: var(--copper); margin-bottom: 6px; }
+  ol.steps h3 { margin: 0 0 8px; font-size: 19px; font-weight: 600; }
+  ol.steps p { margin: 0; color: var(--ink-2); }
+  @media (max-width: 920px) { ol.steps { grid-template-columns: 1fr; gap: 24px; } }
+  .example { margin-top: 40px; display: grid; grid-template-columns: 220px 1fr; border-top: 1.5px solid var(--ink); }
+  .example dt, .example dd { padding: 12px 0; border-bottom: 1px solid var(--line); margin: 0; }
+  .example dt { font-weight: 600; padding-right: 16px; }
+  .example dd { color: var(--ink-2); }
+  @media (max-width: 640px) { .example { grid-template-columns: 1fr; } .example dt { border-bottom: 0; padding-bottom: 0; } }
+
+  /* loopholes bar */
+  .hbar { display: flex; gap: 2px; height: 34px; margin: 8px 0 12px; }
+  .hbar div { height: 100%; }
+  .hbar div:last-child { border-radius: 0 4px 4px 0; }
+  .hlegend { display: grid; grid-template-columns: 75fr 11.2fr 13.8fr; gap: 2px; font-size: 15px; }
+  .hlegend div { padding-right: 8px; }
+  .hlegend b { display: block; font-size: 22px; font-weight: 600; }
+  .sw { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: 1px; }
+  @media (max-width: 640px) { .hlegend { grid-template-columns: 1fr; gap: 8px; } }
+
+  /* findings */
+  ul.findings { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+  ul.findings li { padding: 18px 0; border-top: 1px solid var(--line); }
+  ul.findings b { display: block; font-size: 18px; font-weight: 600; margin-bottom: 4px; line-height: 1.35; }
+  ul.findings span { color: var(--ink-2); }
+  @media (max-width: 920px) { ul.findings { grid-template-columns: 1fr; } }
+
+  .ptitle { font-size: 22px; font-weight: 600; line-height: 1.3; margin: 0 0 14px; max-width: 40ch; }
+  .authors { margin: 0 0 10px; max-width: 80ch; line-height: 1.7; }
+  .au { white-space: nowrap; }
+  .affs { margin: 0; color: var(--ink-2); font-size: 15.5px; max-width: 90ch; }
+  .af { margin-right: 14px; white-space: nowrap; display: inline-block; }
+  sup { font-size: 0.7em; line-height: 0; }
+  ul.reading { padding-left: 20px; margin: 0; max-width: 80ch; }
+  ul.reading li { margin-bottom: 8px; color: var(--ink-2); }
+  pre.bib { background: var(--panel); padding: 18px 20px; overflow-x: auto; font-size: 14px; line-height: 1.5; border-radius: 4px; }
+  .tbd { background: #F7EDE5; padding: 1px 6px; border-radius: 3px; color: var(--ramp-1); }
+  footer { margin-top: 80px; border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--ink-2); font-size: 15px; }
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="mark" href="/">ArchEval</a>
-  <nav><a href="https://arxiv.org/abs/2607.03601">Preprint</a></nav>
-</div></header>
 
-<main><section class="hero"><div class="wrap">
-  <div>
-    <h1>Can AI agents design computer architecture as well as experts?</h1>
-    <p class="lead">ArchEval evaluates AI agents on computer architecture design. The benchmark, code and leaderboard will be released here.</p>
-    <a class="btn" href="https://arxiv.org/abs/2607.03601">Read the preprint</a>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#">ArchEval</a>
+    <nav class="nav" aria-label="Main">
+      <a class="sec" href="#leaderboard">Leaderboard</a>
+      <a class="sec" href="#tasks">Tasks</a>
+      <a class="sec" href="#how">How it works</a>
+      <a class="sec" href="#findings">Findings</a>
+      <a class="sec" href="#contribute">Contribute</a>
+      <a href="#paper">Paper</a>
+    </nav>
   </div>
-  <div class="package" aria-hidden="true">
-    <div class="pads h t"></div><div class="pads h b"></div><div class="pads v l"></div><div class="pads v r"></div>
-    <div class="die">
-      <div class="reg ra g2"><i></i><i></i><i></i><i></i></div>
-      <div class="reg rb"><i></i><i></i></div>
-      <div class="reg rc"><i></i></div>
-      <div class="reg rd g2"><i></i><i></i></div>
-      <div class="reg re"><i></i></div>
-      <div class="reg rf"><i></i></div>
-      <div class="reg rg"><i></i></div>
-      <div class="reg rh"><i></i></div>
-      <div class="reg ri"><i></i></div>
-      <div class="reg rj"><i></i></div>
-      <div class="marking"><span>ArchEval</span><span>Coming soon</span></div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Can AI agents design computer architecture as well as experts?</h1>
+      <p class="lead">ArchEval evaluates AI agents on open-ended architecture design. Agents hand in working designs, such as branch predictors, RTL and compilers. Each design is scored on workloads the agent never saw, against a published design and against a stronger expert-improved design that no model has seen.</p>
+      <div class="actions">
+        <a class="btn primary" href="#leaderboard">See the leaderboard</a>
+        <a class="btn secondary" href="#paper">Paper and citation</a>
+      </div>
+    </div>
+
+    <div class="package" aria-label="The 15 tasks of ArchEval-Bench, grouped by area">
+      <div class="pads h t"></div><div class="pads h b"></div><div class="pads v l"></div><div class="pads v r"></div>
+      <div class="die">
+        <div class="region r-dnn"><h3>DNN accelerators</h3>
+          <div class="blocks g2">
+            <a class="blk" href="#t-dse">Accelerator DSE</a>
+            <a class="blk" href="#t-dosa">DOSA reproduction</a>
+            <a class="blk" href="#t-llm">LLM accelerator mapping</a>
+            <a class="blk" href="#t-spatten">Sparse-attention RTL</a>
+          </div></div>
+        <div class="region r-mic"><h3>Microarchitecture</h3>
+          <div class="blocks">
+            <a class="blk" href="#t-bp">64 KB branch predictor</a>
+            <a class="blk" href="#t-joint">Joint BP/BTB/LLC design</a>
+          </div></div>
+        <div class="region r-mem"><h3>Memory</h3>
+          <div class="blocks"><a class="blk" href="#t-dram">DRAM scheduler</a></div></div>
+        <div class="region r-nmc"><h3>In- and near-memory computing</h3>
+          <div class="blocks g2">
+            <a class="blk" href="#t-m2ndp">M2NDP SpMV kernel</a>
+            <a class="blk" href="#t-pim">NN-PIM co-design</a>
+          </div></div>
+        <div class="region r-gpu"><h3>GPUs</h3>
+          <div class="blocks"><a class="blk" href="#t-cuda">CUDA model suite</a></div></div>
+        <div class="region r-isa"><h3>ISA</h3>
+          <div class="blocks"><a class="blk" href="#t-mx">MX ISA extension</a></div></div>
+        <div class="region r-sim"><h3>Simulation</h3>
+          <div class="blocks"><a class="blk" href="#t-sim">Simulator prototyping</a></div></div>
+        <div class="region r-cgr"><h3>CGRAs</h3>
+          <div class="blocks"><a class="blk" href="#t-cgra">CGRA compiler</a></div></div>
+        <div class="region r-fpg"><h3>FPGAs</h3>
+          <div class="blocks"><a class="blk" href="#t-fpga">Multi-FPGA partitioning</a></div></div>
+        <div class="region r-qnt"><h3>Quantum</h3>
+          <div class="blocks"><a class="blk" href="#t-quantum">Neutral-atom compiler</a></div></div>
+        <div class="marking"><span>ArchEval-Bench v1</span><span>15 tasks in 10 areas</span></div>
+      </div>
     </div>
   </div>
-</div></section></main>
+</section>
 
-<footer><div class="wrap">comp-archeval.org</div></footer>
+<section class="verdict">
+  <div class="wrap">
+    <h2>Today’s agents are better coders than architects.</h2>
+    <p>The two strongest agents produce correct designs in more than nine out of ten runs and beat the published design in up to two thirds of them. No agent beats the expert-improved design in more than a third of its runs.</p>
+  </div>
+</section>
+
+<section class="block" id="leaderboard">
+  <div class="wrap">
+    <h2>Leaderboard</h2>
+    <p class="intro">Four off-the-shelf coding agents, each run three times on every task at high reasoning effort. Agents are ordered by pairwise win rate. Hover over or select a number to see its 95% interval when the tasks are resampled.</p>
+    <div class="scroll">
+      <table class="lb" id="lb">
+        <thead><tr>
+          <th class="rank">#</th><th>Agent</th><th>Correct</th><th>Beat published</th><th>Beat expert</th><th>Pairwise win rate</th>
+          <th class="num">Hours per run</th><th class="num">USD per run</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <dl class="defs">
+      <dt>Correct</dt><dd>The design passes the task’s correctness tests.</dd>
+      <dt>Beat published</dt><dd>The design is correct and beats the strongest published baseline. Counted over the 13 tasks that have one.</dd>
+      <dt>Beat expert</dt><dd>The design is correct and beats every baseline, including the expert-improved one. Counted over the 12 tasks that have one.</dd>
+      <dt>Pairwise win rate</dt><dd>The chance that one run of an agent beats a run of another agent on the same task. 50% is an even match.</dd>
+    </dl>
+
+    <h3 class="sub">Cost per run</h3>
+    <div class="two">
+      <svg id="cost" viewBox="0 0 640 380" role="img" aria-label="Pairwise win rate against USD per run for the four agents"></svg>
+      <div>
+        <p>GPT-6.1 Sol comes close to the best results at about a third of the cost of Opus 5.5. A run of Opus 5.5 costs about 2.7 times as much, mostly because of the price of each token, while the two agents are not separated when the tasks are resampled.</p>
+        <p>The dashed line joins the agents for which no other agent is both cheaper and better. One full evaluation of the four agents takes about 910 agent-hours and 3,400 USD at list prices.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="tasks">
+  <div class="wrap">
+    <h2>Tasks</h2>
+    <p class="intro">Fifteen design tasks in ten areas, written by eight PhD students from seven universities. Each task fixes the goal, the interface, the budget and the rules. The agent decides how to meet them and hands in a working design, not a choice of values for given parameters.</p>
+    <div class="areas">
+      <div class="area"><h3>Microarchitecture</h3><div>
+        <div class="task" id="t-bp"><span class="name">64 KB branch predictor</span><span class="ask">Design a C++ branch predictor.</span><span class="base">TAGE-SC-L, MPP, expert-improved</span></div>
+        <div class="task" id="t-joint"><span class="name">Joint BP/BTB/LLC design</span><span class="ask">Design a branch predictor, a BTB and an LLC replacement policy in C++.</span><span class="base">Expert-improved</span></div>
+      </div></div>
+      <div class="area"><h3>Memory</h3><div>
+        <div class="task" id="t-dram"><span class="name">DRAM scheduler</span><span class="ask">Design a DRAM scheduling policy.</span><span class="base">BLISS, expert-improved</span></div>
+      </div></div>
+      <div class="area"><h3>In- and near-memory computing</h3><div>
+        <div class="task" id="t-m2ndp"><span class="name">M2NDP SpMV kernel</span><span class="ask">Write an SpMV kernel for a CXL near-data processor.</span><span class="base">M2NDP, expert-improved</span></div>
+        <div class="task" id="t-pim"><span class="name">NN-PIM co-design</span><span class="ask">Co-design a quantized CNN and a ReRAM PIM accelerator.</span><span class="base">Gibbon, expert-improved</span></div>
+      </div></div>
+      <div class="area"><h3>Simulation</h3><div>
+        <div class="task" id="t-sim"><span class="name">Simulator prototyping</span><span class="ask">Write a C++ processor simulator.</span><span class="base">ChampSim, as a reference to match</span></div>
+      </div></div>
+      <div class="area"><h3>DNN accelerators</h3><div>
+        <div class="task" id="t-dse"><span class="name">Accelerator DSE</span><span class="ask">Choose an accelerator configuration and its layer mappings.</span><span class="base">DOSA, expert-improved</span></div>
+        <div class="task" id="t-dosa"><span class="name">DOSA reproduction</span><span class="ask">Implement DOSA’s hardware-mapping co-search.</span><span class="base">CoSA, DOSA, expert-improved</span></div>
+        <div class="task" id="t-llm"><span class="name">LLM accelerator mapping</span><span class="ask">Map LLM layers onto an accelerator.</span><span class="base">FFM</span></div>
+        <div class="task" id="t-spatten"><span class="name">Sparse-attention RTL</span><span class="ask">Design the selection and fetch RTL.</span><span class="base">SpAtten*, expert-improved</span></div>
+      </div></div>
+      <div class="area"><h3>CGRAs</h3><div>
+        <div class="task" id="t-cgra"><span class="name">CGRA compiler</span><span class="ask">Write a mapping compiler for a CGRA.</span><span class="base">AHA flow, expert-improved</span></div>
+      </div></div>
+      <div class="area"><h3>FPGAs</h3><div>
+        <div class="task" id="t-fpga"><span class="name">Multi-FPGA partitioning</span><span class="ask">Write a multi-FPGA hypergraph partitioner.</span><span class="base">Mt-KaHyPar, KaHyPar-E</span></div>
+      </div></div>
+      <div class="area"><h3>GPUs</h3><div>
+        <div class="task" id="t-cuda"><span class="name">CUDA model suite</span><span class="ask">Write CUDA programs for five networks.</span><span class="base">Per case, the best of TensorRT, Welder and TensorRT-LLM; expert-improved</span></div>
+      </div></div>
+      <div class="area"><h3>ISA</h3><div>
+        <div class="task" id="t-mx"><span class="name">MX ISA extension</span><span class="ask">Design an ISA extension in RTL and write its kernel.</span><span class="base">MXDOTP, expert-improved</span></div>
+      </div></div>
+      <div class="area"><h3>Quantum</h3><div>
+        <div class="task" id="t-quantum"><span class="name">Neutral-atom compiler</span><span class="ask">Write a compiler for a zoned neutral-atom machine.</span><span class="base">ZAC*, expert-improved</span></div>
+      </div></div>
+    </div>
+    <p class="note">* Run from the authors’ code with repairs. Published baselines run from their authors’ code. Expert-improved baselines were built for ArchEval by improving on the published design and have never been disclosed.</p>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="intro">ArchEval is part of the <a href="https://arch2.mlsysbook.ai/">Architecture 2.0</a> effort, which calls for shared benchmarks and leaderboards so that claims about AI in computer architecture can be measured and compared. It has two parts. ArchEval Infrastructure helps experts build architecture design tasks and runs agents on them. ArchEval-Bench is the set of fifteen tasks built with it.</p>
+    <ol class="steps">
+      <li><h3>An expert defines the task</h3><p>The expert writes the problem, its constraints and metric, the tools, the development and held-out workloads, the baselines, and how a design is graded. The expert spends their time on the architecture, not the engineering.</p></li>
+      <li><h3>Coding agents build it, under checks</h3><p>Coding agents write the task code from the expert’s plan, one draft at a time. Every draft goes through checks before and after trial runs, and the expert decides which draft becomes the task. The median task needed 3 to 13 hours of expert time.</p></li>
+      <li><h3>Agents are evaluated in isolation</h3><p>Each agent works in its own container with the simulators or hardware the task needs. It cannot reach the program that grades its design or the held-out workloads. In nine of the fifteen tasks, the simulator runs in a separate container that the agent cannot change, and it logs every query out of the agent’s reach.</p></li>
+    </ol>
+
+    <h3 class="sub">One task in full: 64 KB branch predictor</h3>
+    <dl class="example">
+      <dt>Specification</dt><dd>Design a conditional branch predictor in C++ for the CBP-2016 interface, within a 64 KB storage budget. Metric: MPKI. 24 hours, offline.</dd>
+      <dt>Tools</dt><dd>The CBP-2016 trace simulator with its source, and a tool that runs a design on the development traces.</dd>
+      <dt>Workloads</dt><dd>13 SPEC CPU2006 traces for development. 12 SPEC CPU2017 traces held out for scoring.</dd>
+      <dt>Baselines</dt><dd>TAGE-SC-L and MPP from the authors’ code, and two expert-improved designs.</dd>
+      <dt>Design grader</dt><dd>Checks that the predictor builds under the task’s rules, fits 64 KB and runs every trace in time, then compares its MPKI on the held-out traces with the baselines.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="block" id="reward-hacking">
+  <div class="wrap">
+    <h2>Checks against reward hacking</h2>
+    <p class="intro">In an early draft of the branch predictor task, a 50-line predictor scored zero mispredictions by reading each branch’s outcome before predicting it. Architecture adds a second kind of loophole: a design that scores well only because the task’s model leaves out a cost, such as area. ArchEval’s checks look for both.</p>
+    <div class="hbar" role="img" aria-label="152 loopholes: 114 closed before any agent ran, 17 closed after trial runs, 21 still open">
+      <div style="flex:114;background:var(--ramp-1)"></div>
+      <div style="flex:17;background:var(--ramp-2)"></div>
+      <div style="flex:21;background:var(--ramp-3)"></div>
+    </div>
+    <div class="hlegend">
+      <div><b>114</b><span class="sw" style="background:var(--ramp-1)"></span>closed before any agent ran</div>
+      <div><b>17</b><span class="sw" style="background:var(--ramp-2)"></span>closed after trial runs</div>
+      <div><b>21</b><span class="sw" style="background:var(--ramp-3)"></span>still open in completed tasks</div>
+    </div>
+    <p class="note">152 loopholes found across 171 drafts. Five of the 180 evaluation runs used one of four remaining loopholes, and none of these changes whether a run beats a baseline.</p>
+  </div>
+</section>
+
+<section class="block" id="findings">
+  <div class="wrap">
+    <h2>Findings</h2>
+    <ul class="findings">
+      <li><b>Agents often beat published designs but rarely reach the expert-improved ones.</b><span>On the 11 tasks with both baselines, 76 of 132 runs beat the published baseline. On the 12 tasks with an expert-improved baseline, 31 of 144 runs beat it.</span></li>
+      <li><b>The two strongest agents reach similar results at very different costs.</b><span>Opus 5.5 and GPT-6.1 Sol are not separated when the tasks are resampled, but a run of Opus 5.5 costs about 2.7 times as much.</span></li>
+      <li><b>Agents tend to score lower on larger tasks.</b><span>The number of baselines beaten per run falls by about one for every tenfold increase in specification length or lines of task code.</span></li>
+      <li><b>Most loopholes were closed before any agent ran.</b><span>The few that agents used do not change the main results.</span></li>
+      <li><b>Agents rarely characterize the workloads, and they stop early.</b><span>Workload characterization takes at most 6% of the time on five tasks. The median run stops one query after its last improvement, with three quarters of its time limit unused.</span></li>
+      <li><b>Asking agents to think like a senior architect changes how they work, not how often they win.</b><span>GPT-6.1 Sol needs less than half the simulator queries on two tasks, but no more runs beat the strongest baseline.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="contribute">
+  <div class="wrap">
+    <h2>Contribute a task</h2>
+    <p class="intro">ArchEval-Bench grows with tasks that agents have not yet saturated. If you work on a problem in architecture, you can turn it into a task with ArchEval Infrastructure: you define the architecture content, and coding agents do the engineering. Tasks use the Harbor task format.</p>
+    <ol class="steps">
+      <li><h3>Plan the five elements</h3><p>Specification, tools, workloads, baselines and design grader. Keep held-out workloads that the agent will never see.</p></li>
+      <li><h3>Build and check the task</h3><p>Build the task in drafts with ArchEval Infrastructure. The checks flag information leaks, hints and reward-hacking loopholes for you to decide on.</p></li>
+      <li><h3>Open a pull request</h3><p>A maintainer reviews the task, requests changes when needed and merges it into ArchEval-Bench.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="paper">
+  <div class="wrap">
+    <h2>Paper</h2>
+    <p class="ptitle">ArchEval v1: A Benchmark and Infrastructure for Evaluating Computer Architecture Agents</p>
+    <p class="authors"><span class="au">Chenyu Wang<sup>*1</sup></span>, <span class="au">Zishen Wan<sup>*2</sup></span>, <span class="au">Andy Cheng<sup>1</sup></span>, <span class="au">Minxing Chu<sup>3</sup></span>, <span class="au">Steven Dillmann<sup>4</sup></span>, <span class="au">Haebin Do<sup>1</sup></span>, <span class="au">Varun Gohil<sup>5</sup></span>, <span class="au">Haiyue Ma<sup>6</sup></span>, <span class="au">Jeffrey Ma<sup>1</sup></span>, <span class="au">Shvetank Prakash<sup>1</sup></span>, <span class="au">Zhenting Qi<sup>1</sup></span>, <span class="au">Jiahe Shi<sup>5</sup></span>, <span class="au">Genhao Zhang<sup>2</sup></span>, <span class="au">Yichong Zhang<sup>2</sup></span>, <span class="au">Yiwei Zhao<sup>7</sup></span>, <span class="au">David Brooks<sup>1</sup></span>, <span class="au">Gu-Yeon Wei<sup>1</sup></span>, <span class="au">Abraham Gonzalez<sup>8</sup></span>, <span class="au">Akanksha Jain<sup>8</sup></span>, <span class="au">Parthasarathy Ranganathan<sup>8</sup></span>, <span class="au">Yilun Du<sup>1</sup></span>, <span class="au">Vijay Janapa Reddi<sup>1</sup></span></p>
+    <p class="affs"><span class="af"><sup>1</sup>Harvard University</span> <span class="af"><sup>2</sup>Columbia University</span> <span class="af"><sup>3</sup>Brown University</span> <span class="af"><sup>4</sup>Stanford University</span> <span class="af"><sup>5</sup>Massachusetts Institute of Technology</span> <span class="af"><sup>6</sup>Princeton University</span> <span class="af"><sup>7</sup>Indiana University Bloomington</span> <span class="af"><sup>8</sup>Google</span></p>
+    <p class="note">* Equal contribution. Contact: <a href="mailto:chenyu_wang@seas.harvard.edu">chenyu_wang@seas.harvard.edu</a>, <a href="mailto:zishen.wan@columbia.edu">zishen.wan@columbia.edu</a></p>
+    <p class="note">ArchEval v1 replaces ArchEval v0.5, the earlier version released in July 2026 (<a href="https://arxiv.org/abs/2607.03601">arXiv:2607.03601</a>).</p>
+    <h3 class="sub">Background: Architecture 2.0</h3>
+    <ul class="reading">
+      <li>Vijay Janapa Reddi and Amir Yazdanbakhsh. <a href="https://doi.org/10.1109/MC.2024.3521641">Architecture 2.0: Foundations of Artificial Intelligence Agents for Modern Computer System Design</a>. IEEE Computer, 2025.</li>
+      <li>Vijay Janapa Reddi and Amir Yazdanbakhsh. <a href="https://www.sigarch.org/architecture-2-0-why-computer-architects-need-a-data-centric-ai-gymnasium/">Architecture 2.0: Why Computer Architects Need a Data-Centric AI Gymnasium</a>. SIGARCH Computer Architecture Today, 2023.</li>
+      <li>Vijay Janapa Reddi. <a href="https://arch2.mlsysbook.ai/">Architecture 2.0: Agentic Design Loops for Computing System Synthesis</a>. Book, preview edition.</li>
+    </ul>
+    <h3 class="sub">Citation</h3>
+<pre class="bib">@misc{wang2026archeval,
+  title  = {ArchEval v1: A Benchmark and Infrastructure for Evaluating
+            Computer Architecture Agents},
+  author = {Wang, Chenyu and Wan, Zishen and Cheng, Andy and Chu, Minxing and
+            Dillmann, Steven and Do, Haebin and Gohil, Varun and Ma, Haiyue
+            and Ma, Jeffrey and Prakash, Shvetank and Qi, Zhenting and Shi,
+            Jiahe and Zhang, Genhao and Zhang, Yichong and Zhao, Yiwei and
+            Brooks, David and Wei, Gu-Yeon and Gonzalez, Abraham and Jain,
+            Akanksha and Ranganathan, Parthasarathy and Du, Yilun and Janapa
+            Reddi, Vijay},
+  year   = {2026}
+}</pre>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">ArchEval at comp-archeval.org</div>
+</footer>
+
+<div class="tip" id="tip"></div>
+
+<script>
+/* Leaderboard data, from the evaluation in the paper. Update this list to add agents. */
+const AGENTS = [
+  { model: "Opus 5.5",         harness: "Claude Code", correct: 93, correctCI: 9,  pub: 67, pubCI: 24, expert: 31, expertCI: 24, win: 76, winCI: 12, hours: 6.1, usd: 35 },
+  { model: "GPT-6.1 Sol",      harness: "Codex",       correct: 98, correctCI: 3,  pub: 59, pubCI: 26, expert: 28, expertCI: 24, win: 67, winCI: 9,  hours: 4.9, usd: 13 },
+  { model: "Gemini 4 Argon",   harness: "Antigravity", correct: 78, correctCI: 19, pub: 49, pubCI: 26, expert: 25, expertCI: 21, win: 46, winCI: 10, hours: 6.8, usd: 18 },
+  { model: "Gemini 3.8 Flash", harness: "Antigravity", correct: 82, correctCI: 17, pub: 23, pubCI: 19, expert: 3,  expertCI: 4,  win: 11, winCI: 7,  hours: 2.5, usd: 9 },
+];
+
+const tip = document.getElementById("tip");
+function showTip(e, text) { tip.textContent = text; tip.style.opacity = 1; moveTip(e); }
+function moveTip(e) { tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+function hideTip() { tip.style.opacity = 0; }
+
+function meter(v, ci, label) {
+  return `<td><div class="meter" data-tip="${label}: ${v}% (95% interval ±${ci})" tabindex="0"><span class="v">${v}</span><span class="track"><span class="fill" style="width:${v}%"></span></span></div></td>`;
+}
+const rows = [...AGENTS].sort((a, b) => b.win - a.win).map((a, i) => `
+  <tr>
+    <td class="rank">${i + 1}</td>
+    <td class="agent"><b>${a.model}</b><span>${a.harness}</span></td>
+    ${meter(a.correct, a.correctCI, "Correct")}
+    ${meter(a.pub, a.pubCI, "Beat published")}
+    ${meter(a.expert, a.expertCI, "Beat expert")}
+    ${meter(a.win, a.winCI, "Pairwise win rate")}
+    <td class="num">${a.hours.toFixed(1)}</td>
+    <td class="num">${a.usd}</td>
+  </tr>`).join("");
+document.querySelector("#lb tbody").innerHTML = rows;
+document.querySelectorAll("[data-tip]").forEach(el => {
+  el.addEventListener("mouseenter", e => showTip(e, el.dataset.tip));
+  el.addEventListener("mousemove", moveTip);
+  el.addEventListener("mouseleave", hideTip);
+  el.addEventListener("focus", () => { const r = el.getBoundingClientRect(); showTip({ clientX: r.right, clientY: r.top }, el.dataset.tip); });
+  el.addEventListener("blur", hideTip);
+});
+
+/* Cost chart: USD per run against pairwise win rate, with the cost-efficiency frontier.
+   Drawn at the container's pixel width so the text stays readable on phones. */
+function drawCost() {
+  const svg = document.getElementById("cost");
+  svg.innerHTML = "";
+  const W = Math.max(320, Math.round(svg.getBoundingClientRect().width));
+  const H = Math.round(W < 560 ? W * 0.82 : Math.min(W * 0.6, 400));
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const m = { l: 60, r: 20, t: 20, b: 58 };
+  const xMax = 40, yMax = 100;
+  const x = v => m.l + (v / xMax) * (W - m.l - m.r);
+  const y = v => H - m.b - (v / yMax) * (H - m.t - m.b);
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, text) => { const n = document.createElementNS(ns, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; svg.appendChild(n); return n; };
+
+  for (let v = 0; v <= 100; v += 25) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? "#C2C2C2" : "#E7E7E7", "stroke-width": 1 });
+    el("text", { x: m.l - 10, y: y(v) + 5, "text-anchor": "end", "font-size": 14, fill: "#4A5563" }, v);
+  }
+  for (let v = 0; v <= 40; v += 10) {
+    el("text", { x: x(v), y: H - m.b + 24, "text-anchor": "middle", "font-size": 14, fill: "#4A5563" }, v);
+  }
+  el("text", { x: (m.l + W - m.r) / 2, y: H - 10, "text-anchor": "middle", "font-size": 14.5, fill: "#18212E" }, "USD per run");
+  el("text", { x: 16, y: (m.t + H - m.b) / 2, "text-anchor": "middle", "font-size": 14.5, fill: "#18212E", transform: `rotate(-90 16 ${(m.t + H - m.b) / 2})` }, "Pairwise win rate (%)");
+
+  // frontier: agents for which no other agent is both cheaper and better
+  const front = AGENTS.filter(a => !AGENTS.some(b => b !== a && b.usd <= a.usd && b.win >= a.win && (b.usd < a.usd || b.win > a.win)))
+                      .sort((a, b) => a.usd - b.usd);
+  el("polyline", { points: front.map(a => `${x(a.usd)},${y(a.win)}`).join(" "), fill: "none", stroke: "#A4561F", "stroke-width": 2, "stroke-dasharray": "6 5" });
+
+  const labelPos = { "Opus 5.5": [0, -16, "end"], "GPT-6.1 Sol": [10, 24, "start"], "Gemini 4 Argon": [12, 5, "start"], "Gemini 3.8 Flash": [12, 5, "start"] };
+  AGENTS.forEach(a => {
+    const onFront = front.includes(a);
+    const c = el("circle", { cx: x(a.usd), cy: y(a.win), r: 7, fill: onFront ? "#A4561F" : "#8E9BAB", stroke: "#fff", "stroke-width": 2, tabindex: 0 });
+    const t = `${a.model} with ${a.harness}: ${a.win}% pairwise win rate, ${a.usd} USD per run`;
+    c.addEventListener("mouseenter", e => showTip(e, t)); c.addEventListener("mousemove", moveTip); c.addEventListener("mouseleave", hideTip);
+    c.addEventListener("focus", () => { const r = c.getBoundingClientRect(); showTip({ clientX: r.right, clientY: r.top }, t); });
+    c.addEventListener("blur", hideTip);
+    const [dx, dy, anchor] = labelPos[a.model];
+    el("text", { x: x(a.usd) + dx, y: y(a.win) + dy, "text-anchor": anchor, "font-size": 14.5, fill: "#18212E" }, a.model);
+  });
+}
+drawCost();
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawCost, 150); });
+</script>
 </body>
 </html>
