@@ -51,6 +51,7 @@
   .hero .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
   h1 { font-size: 44px; line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 22px; font-weight: 600; max-width: 14ch; }
   .lead { font-size: 18px; color: var(--ink-2); margin: 0 0 28px; max-width: 46ch; }
+  .lead a.a2 { font-weight: 600; }
   .actions { display: flex; gap: 12px; flex-wrap: wrap; }
   .btn { display: inline-block; padding: 11px 20px; border-radius: 4px; font-weight: 600; font-size: 15px; text-decoration: none; }
   .btn.primary { background: var(--ink); color: #fff; }
@@ -196,8 +197,13 @@
   .affs { margin: 0; color: var(--ink-2); font-size: 15.5px; max-width: 90ch; }
   .af { margin-right: 14px; white-space: nowrap; display: inline-block; }
   sup { font-size: 0.7em; line-height: 0; }
-  ul.reading { padding-left: 20px; margin: 0; max-width: 80ch; }
-  ul.reading li { margin-bottom: 8px; color: var(--ink-2); }
+  .arch2 { display: grid; grid-template-columns: 6fr 5fr; gap: 56px; align-items: start; }
+  .arch2 p { color: var(--ink-2); max-width: 60ch; margin: 0 0 16px; font-size: 18px; }
+  ul.reading { list-style: none; padding: 0; margin: 0; border-top: 1.5px solid var(--ink); }
+  ul.reading li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  ul.reading a { font-weight: 600; display: block; margin-bottom: 4px; }
+  ul.reading span { color: var(--ink-2); font-size: 15px; }
+  @media (max-width: 920px) { .arch2 { grid-template-columns: 1fr; gap: 20px; } }
   pre.bib { background: var(--panel); padding: 18px 20px; overflow-x: auto; font-size: 14px; line-height: 1.5; border-radius: 4px; }
   .tbd { background: #F7EDE5; padding: 1px 6px; border-radius: 3px; color: var(--ramp-1); }
   footer { margin-top: 80px; border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--ink-2); font-size: 15px; }
@@ -209,6 +215,7 @@
   <div class="wrap">
     <a class="mark" href="#">ArchEval</a>
     <nav class="nav" aria-label="Main">
+      <a class="sec" href="#arch2">Architecture 2.0</a>
       <a class="sec" href="#leaderboard">Leaderboard</a>
       <a class="sec" href="#tasks">Tasks</a>
       <a class="sec" href="#how">How it works</a>
@@ -224,7 +231,7 @@
   <div class="wrap">
     <div>
       <h1>Can AI agents design computer architecture as well as experts?</h1>
-      <p class="lead">ArchEval evaluates AI agents on open-ended architecture design. Agents hand in working designs, such as branch predictors, RTL and compilers. Each design is scored on workloads the agent never saw, against a published design and against a stronger expert-improved design that no model has seen.</p>
+      <p class="lead">Part of <a class="a2" href="https://doi.org/10.1109/MC.2024.3521641">Architecture 2.0</a>, ArchEval evaluates AI agents on open-ended architecture design. Agents hand in working designs, such as branch predictors, RTL and compilers. Each design is scored on workloads the agent never saw, against a published design and against a stronger expert-improved design that no model has seen.</p>
       <div class="actions">
         <a class="btn primary" href="#leaderboard">See the leaderboard</a>
         <a class="btn secondary" href="#paper">Paper and citation</a>
@@ -275,6 +282,23 @@
   <div class="wrap">
     <h2>Today’s agents are better coders than architects.</h2>
     <p>The two strongest agents produce correct designs in more than nine out of ten runs and beat the published design in up to two thirds of them. No agent beats the expert-improved design in more than a third of its runs.</p>
+  </div>
+</section>
+
+<section class="block" id="arch2">
+  <div class="wrap">
+    <h2>Part of Architecture 2.0</h2>
+    <div class="arch2">
+      <div>
+        <p>Architecture 2.0, introduced by Vijay Janapa Reddi and Amir Yazdanbakhsh, is a community effort to use machine learning and AI agents to design computer systems that are more complex and more efficient, in less time.</p>
+        <p>It holds that the field needs shared datasets, benchmarks and leaderboards, because benchmarking is what turned &ldquo;enthusiasm into evidence&rdquo; for AI systems. ArchEval is built for that purpose: a benchmark that measures how far AI agents have come as computer architects, and that the community can grow.</p>
+      </div>
+      <ul class="reading">
+        <li><a href="https://doi.org/10.1109/MC.2024.3521641">Architecture 2.0: Foundations of Artificial Intelligence Agents for Modern Computer System Design</a><span>Vijay Janapa Reddi and Amir Yazdanbakhsh. IEEE Computer, 2025.</span></li>
+        <li><a href="https://www.sigarch.org/architecture-2-0-why-computer-architects-need-a-data-centric-ai-gymnasium/">Architecture 2.0: Why Computer Architects Need a Data-Centric AI Gymnasium</a><span>Vijay Janapa Reddi and Amir Yazdanbakhsh. SIGARCH Computer Architecture Today, 2023.</span></li>
+        <li><a href="https://arch2.mlsysbook.ai/">Architecture 2.0: Agentic Design Loops for Computing System Synthesis</a><span>Vijay Janapa Reddi. Book, preview edition.</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -357,7 +381,7 @@
 <section class="block" id="how">
   <div class="wrap">
     <h2>How it works</h2>
-    <p class="intro">ArchEval is part of the <a href="https://arch2.mlsysbook.ai/">Architecture 2.0</a> effort, which calls for shared benchmarks and leaderboards so that claims about AI in computer architecture can be measured and compared. It has two parts. ArchEval Infrastructure helps experts build architecture design tasks and runs agents on them. ArchEval-Bench is the set of fifteen tasks built with it.</p>
+    <p class="intro">ArchEval has two parts. ArchEval Infrastructure helps experts build architecture design tasks and runs agents on them. ArchEval-Bench is the set of fifteen tasks built with it.</p>
     <ol class="steps">
       <li><h3>An expert defines the task</h3><p>The expert writes the problem, its constraints and metric, the tools, the development and held-out workloads, the baselines, and how a design is graded. The expert spends their time on the architecture, not the engineering.</p></li>
       <li><h3>Coding agents build it, under checks</h3><p>Coding agents write the task code from the expert’s plan, one draft at a time. Every draft goes through checks before and after trial runs, and the expert decides which draft becomes the task. The median task needed 3 to 13 hours of expert time.</p></li>
@@ -427,12 +451,6 @@
     <p class="affs"><span class="af"><sup>1</sup>Harvard University</span> <span class="af"><sup>2</sup>Columbia University</span> <span class="af"><sup>3</sup>Brown University</span> <span class="af"><sup>4</sup>Stanford University</span> <span class="af"><sup>5</sup>Massachusetts Institute of Technology</span> <span class="af"><sup>6</sup>Princeton University</span> <span class="af"><sup>7</sup>Indiana University Bloomington</span> <span class="af"><sup>8</sup>Google</span></p>
     <p class="note">* Equal contribution. Contact: <a href="mailto:chenyu_wang@seas.harvard.edu">chenyu_wang@seas.harvard.edu</a>, <a href="mailto:zishen.wan@columbia.edu">zishen.wan@columbia.edu</a></p>
     <p class="note">ArchEval v1 replaces ArchEval v0.5, the earlier version released in July 2026 (<a href="https://arxiv.org/abs/2607.03601">arXiv:2607.03601</a>).</p>
-    <h3 class="sub">Background: Architecture 2.0</h3>
-    <ul class="reading">
-      <li>Vijay Janapa Reddi and Amir Yazdanbakhsh. <a href="https://doi.org/10.1109/MC.2024.3521641">Architecture 2.0: Foundations of Artificial Intelligence Agents for Modern Computer System Design</a>. IEEE Computer, 2025.</li>
-      <li>Vijay Janapa Reddi and Amir Yazdanbakhsh. <a href="https://www.sigarch.org/architecture-2-0-why-computer-architects-need-a-data-centric-ai-gymnasium/">Architecture 2.0: Why Computer Architects Need a Data-Centric AI Gymnasium</a>. SIGARCH Computer Architecture Today, 2023.</li>
-      <li>Vijay Janapa Reddi. <a href="https://arch2.mlsysbook.ai/">Architecture 2.0: Agentic Design Loops for Computing System Synthesis</a>. Book, preview edition.</li>
-    </ul>
     <h3 class="sub">Citation</h3>
 <pre class="bib">@misc{wang2026archeval,
   title  = {ArchEval v1: A Benchmark and Infrastructure for Evaluating
@@ -451,7 +469,7 @@
 </main>
 
 <footer>
-  <div class="wrap">ArchEval at comp-archeval.org</div>
+  <div class="wrap">ArchEval is part of <a href="#arch2">Architecture 2.0</a>. comp-archeval.org</div>
 </footer>
 
 <div class="tip" id="tip"></div>
