@@ -96,6 +96,10 @@
     .blk { min-height: 50px; font-size: 13.5px; }
   }
 
+  .inst { border-top: 1px solid var(--line); padding: 26px 0 30px; }
+  .inst p { margin: 0 0 14px; font-weight: 600; font-size: 17px; }
+  .inst ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 12px; }
+  .inst li { font-family: var(--cond); font-weight: 600; font-size: 16.5px; color: var(--ink); padding: 7px 14px; border: 1px solid #C3CBD4; background: var(--panel); }
   /* headline result */
   .verdict { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .verdict .wrap { padding-top: 40px; padding-bottom: 40px; display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: baseline; }
@@ -215,12 +219,11 @@
   <div class="wrap">
     <a class="mark" href="#">ArchEval</a>
     <nav class="nav" aria-label="Main">
-      <a class="sec" href="#arch2">Architecture 2.0</a>
       <a class="sec" href="#leaderboard">Leaderboard</a>
       <a class="sec" href="#tasks">Tasks</a>
       <a class="sec" href="#how">How it works</a>
       <a class="sec" href="#findings">Findings</a>
-      <a class="sec" href="#contribute">Contribute</a>
+      <a class="sec" href="#contribute">Community</a>
       <a href="https://arxiv.org/abs/2607.03601">Paper</a>
     </nav>
   </div>
@@ -278,27 +281,20 @@
   </div>
 </section>
 
+<section class="inst" aria-label="Participating institutions">
+  <div class="wrap">
+    <p>A community effort by 22 researchers at seven universities and Google</p>
+    <ul>
+      <li>Harvard University</li><li>Columbia University</li><li>Brown University</li><li>Stanford University</li>
+      <li>MIT</li><li>Princeton University</li><li>Indiana University Bloomington</li><li>Google</li>
+    </ul>
+  </div>
+</section>
+
 <section class="verdict">
   <div class="wrap">
     <h2>Today’s agents are better coders than architects.</h2>
     <p>The two strongest agents produce correct designs in more than nine out of ten runs and beat the published design in up to two thirds of them. No agent beats the expert-improved design in more than a third of its runs.</p>
-  </div>
-</section>
-
-<section class="block" id="arch2">
-  <div class="wrap">
-    <h2>Inspired by Architecture 2.0</h2>
-    <div class="arch2">
-      <div>
-        <p>Architecture 2.0, introduced by Vijay Janapa Reddi and Amir Yazdanbakhsh, is a community effort to use machine learning and AI agents to design computer systems that are more complex and more efficient, in less time.</p>
-        <p>It holds that the field needs shared datasets, benchmarks and leaderboards, because benchmarking is what turned &ldquo;enthusiasm into evidence&rdquo; for AI systems. ArchEval responds to that call for computer architecture: a benchmark that measures how far AI agents have come as computer architects, and that the community can grow.</p>
-      </div>
-      <ul class="reading">
-        <li><a href="https://doi.org/10.1109/MC.2024.3521641">Architecture 2.0: Foundations of Artificial Intelligence Agents for Modern Computer System Design</a><span>Vijay Janapa Reddi and Amir Yazdanbakhsh. IEEE Computer, 2025.</span></li>
-        <li><a href="https://www.sigarch.org/architecture-2-0-why-computer-architects-need-a-data-centric-ai-gymnasium/">Architecture 2.0: Why Computer Architects Need a Data-Centric AI Gymnasium</a><span>Vijay Janapa Reddi and Amir Yazdanbakhsh. SIGARCH Computer Architecture Today, 2023.</span></li>
-        <li><a href="https://arch2.mlsysbook.ai/">Architecture 2.0: Agentic Design Loops for Computing System Synthesis</a><span>Vijay Janapa Reddi. Book, preview edition.</span></li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -433,7 +429,9 @@
 
 <section class="block" id="contribute">
   <div class="wrap">
-    <h2>Contribute a task</h2>
+    <h2>A community benchmark</h2>
+    <p class="intro">ArchEval v1 was built by 22 researchers at seven universities and Google. Its fifteen tasks were written by eight PhD students from seven universities, each in their own research area. Following the Architecture 2.0 call for community-built benchmarks, ArchEval is meant to keep growing with tasks from the community.</p>
+    <h3 class="sub" style="margin-top:8px">Contribute a task</h3>
     <p class="intro">ArchEval-Bench grows with tasks that agents have not yet saturated. If you work on a problem in architecture, you can turn it into a task with ArchEval Infrastructure: you define the architecture content, and coding agents do the engineering. Tasks use the Harbor task format.</p>
     <ol class="steps">
       <li><h3>Plan the five elements</h3><p>Specification, tools, workloads, baselines and design grader. Keep held-out workloads that the agent will never see.</p></li>
@@ -465,7 +463,7 @@
 </main>
 
 <footer>
-  <div class="wrap">ArchEval is inspired by <a href="#arch2">Architecture 2.0</a>. comp-archeval.org</div>
+  <div class="wrap">ArchEval is inspired by the Architecture 2.0 vision. comp-archeval.org</div>
 </footer>
 
 <div class="tip" id="tip"></div>
