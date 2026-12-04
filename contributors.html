@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contributors | ArchEval</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A4561F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="contributors">
+<main>
+<div class="wrap" style="max-width:1000px">
+  <div class="page-head"><h1>Contributors</h1></div>
+  <p style="color:var(--ink-2);max-width:68ch">ArchEval v1 was built by 22 researchers at seven universities and Google. Roles below the author list will be added: <span class="tbd">project leads, task authors, reviewers TBD</span></p>
+
+  <div class="group-label">Institutions</div>
+  <div class="inst-grid" id="inst" style="border:1px solid var(--line);padding:12px;margin:0"></div>
+
+  <div class="group-label">Authors of ArchEval v1</div>
+  <div class="people" id="authors"></div>
+  <p style="color:var(--ink-2);font-size:14px">* Equal contribution.</p>
+</div>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  const D = window.ARCHEVAL;
+  document.getElementById("inst").innerHTML = D.institutions.map(i => `<span>${i}</span>`).join("");
+  document.getElementById("authors").innerHTML = D.authors.map(([n, a, eq]) =>
+    `<div><b>${n}${eq ? " *" : ""}</b><span>${D.institutions[a - 1]}</span></div>`).join("");
+})();
+</script>
+</body>
+</html>

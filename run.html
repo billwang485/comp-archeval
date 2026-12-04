@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run ArchEval | ArchEval</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A4561F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="run">
+<main>
+<article class="narrow">
+  <div class="page-head"><h1>Run ArchEval</h1></div>
+
+  <h2>Install Harbor</h2>
+  <p>ArchEval tasks use the <a href="https://github.com/harbor-framework/harbor">Harbor</a> task format and run in Harbor.</p>
+  <pre>uv tool install harbor</pre>
+
+  <h2>Run the benchmark</h2>
+  <p>ArchEval v1 contains 15 tasks in 10 areas. Each task sets its own time limit, up to 24 hours. One evaluation of four agents with three runs per task took about 910 agent-hours and 3,400 USD at list prices.</p>
+  <p><span class="tbd">Dataset name, release tag, required environments and hardware TBD</span></p>
+<pre>harbor run -d <span class="tbd">archeval/archeval-bench@v1</span> \
+  -a claude-code \
+  -m anthropic/claude-opus-5-5 \
+  -n 3</pre>
+  <p>The public release includes the specifications, tools, development workloads and published baselines. Expert-improved baselines and held-out workloads stay private so that scores keep measuring design skill. To appear on the leaderboard, send us your agent and we will score it on the held-out workloads: <span class="tbd">submission process TBD</span></p>
+
+  <h2>Analyze results</h2>
+  <pre>harbor view jobs</pre>
+
+  <h2 id="citation">Citation</h2>
+  <p>The ArchEval v1 paper will be posted soon. Until then, please cite ArchEval v0.5:</p>
+<pre id="bib">@article{wang2026archeval,
+  title   = {ArchEval: Measuring AI Agents as Computer Architects},
+  author  = {Wang, Chenyu and Wan, Zishen and Ma, Jeffrey and Prakash, Shvetank
+             and Qi, Zhenting and Do, Haebin and Cheng, Andy and Tschand, Arya
+             and Shi, Jiahe and Du, Yilun and Janapa Reddi, Vijay},
+  journal = {arXiv preprint arXiv:2607.03601},
+  year    = {2026}
+}</pre>
+  <button class="btn" id="copy">Copy BibTeX</button>
+</article>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+document.getElementById("copy").addEventListener("click", e => {
+  navigator.clipboard.writeText(document.getElementById("bib").textContent).then(() => e.target.textContent = "Copied");
+});
+</script>
+</body>
+</html>

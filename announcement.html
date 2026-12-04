@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Announcing ArchEval v1 | ArchEval</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A4561F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="announcement">
+<main>
+<article class="narrow">
+  <div class="page-head"><h1>Announcing ArchEval v1</h1></div>
+
+  <p>Computer architects spend weeks on a single design problem: they study the workloads, design a mechanism, build it in a simulator and compare it with the best known design. ArchEval asks whether AI agents can do this work, and how close they come to human experts. It is inspired by the <a class="a2" href="#">Architecture 2.0</a> vision of AI agents taking part in computer system design.</p>
+  <p>ArchEval v1 has two parts. <b>ArchEval Infrastructure</b> helps experts turn an architecture problem into a task and runs agents on it. <b>ArchEval-Bench</b> is the set of fifteen tasks built with it, in ten areas from branch prediction to quantum compilation.</p>
+
+  <div class="stat-row">
+    <div><b>15</b><span>design tasks in 10 areas</span></div>
+    <div><b>8</b><span>PhD students from 7 universities wrote the tasks</span></div>
+    <div><b>180</b><span>evaluation runs: 4 agents, 3 runs per task</span></div>
+  </div>
+
+  <h2>Today’s agents are better coders than architects</h2>
+  <p>The two strongest agents produce correct designs in more than nine out of ten runs and beat the published design in up to two thirds of them. No agent beats the expert-improved design in more than a third of its runs. See the <a href="index.html">leaderboard</a> for every agent, and the <a href="index.html">matrix view</a> for each run.</p>
+
+  <h2>How a task works</h2>
+  <p>An expert defines five elements: the specification, the tools, the workloads, the baselines and the design grader. Coding agents then build the task from the expert’s plan, one draft at a time, under checks before and after trial runs, and the expert decides which draft becomes the task. The median task needed 3 to 13 hours of expert time.</p>
+  <p>During evaluation, each agent works in its own container with the simulators or hardware the task needs. It cannot reach the design grader or the held-out workloads. The grader first checks that the design works and meets every constraint, then compares its performance on the held-out workloads with the baselines.</p>
+  <h3>Example: 64 KB branch predictor</h3>
+  <dl class="example">
+    <dt>Specification</dt><dd>Design a conditional branch predictor in C++ for the CBP-2016 interface, within a 64 KB storage budget. Metric: MPKI. 24 hours, offline.</dd>
+    <dt>Tools</dt><dd>The CBP-2016 trace simulator with its source, and a tool that runs a design on the development traces.</dd>
+    <dt>Workloads</dt><dd>13 SPEC CPU2006 traces for development. 12 SPEC CPU2017 traces held out for scoring.</dd>
+    <dt>Baselines</dt><dd>TAGE-SC-L and MPP from the authors’ code, and two expert-improved designs.</dd>
+    <dt>Design grader</dt><dd>Checks that the predictor builds under the task’s rules, fits 64 KB and runs every trace in time, then compares its MPKI on the held-out traces with the baselines.</dd>
+  </dl>
+
+  <h2>Two baselines, and why</h2>
+  <p>Most tasks compare the agent’s design with a well-known published design and with a stronger expert-improved design that the task’s expert built by improving on the published one. An agent may have memorized a published design, but it cannot have seen the expert-improved one. Beating it is the stronger sign of design skill.</p>
+
+  <h2>Checks against reward hacking</h2>
+  <p>In an early draft of the branch predictor task, a 50-line predictor scored zero mispredictions by reading each branch’s outcome before predicting it. Architecture adds a second kind of loophole: a design that scores well only because the task’s model leaves out a cost, such as area. ArchEval’s checks look for both.</p>
+  <div class="hbar" role="img" aria-label="152 loopholes: 114 closed before any agent ran, 17 closed after trial runs, 21 still open">
+    <div style="flex:114;background:var(--e)"></div><div style="flex:17;background:#C2733D"></div><div style="flex:21;background:var(--p)"></div>
+  </div>
+  <p style="font-size:15px;color:var(--ink-2)"><span class="sw" style="background:var(--e)"></span> 114 closed before any agent ran &nbsp; <span class="sw" style="background:#C2733D"></span> 17 closed after trial runs &nbsp; <span class="sw" style="background:var(--p)"></span> 21 still open in completed tasks. Five of the 180 evaluation runs used one of four remaining loopholes; none of these changes whether a run beats a baseline.</p>
+
+  <h2>Findings</h2>
+  <ol>
+    <li><b>Agents often beat published designs but rarely reach expert-improved ones.</b> On the 11 tasks with both baselines, 76 of 132 runs beat the published baseline. On the 12 tasks with an expert-improved baseline, 31 of 144 runs beat it.</li>
+    <li><b>The two strongest agents reach similar results at very different costs.</b> Opus 5.5 and GPT-6.1 Sol are not separated when tasks are resampled, but a run of Opus 5.5 costs about 2.7 times as much.</li>
+    <li><b>Agents tend to score lower on larger tasks.</b> The number of baselines beaten per run falls by about one for every tenfold increase in specification length or lines of task code.</li>
+    <li><b>Most loopholes were closed before any agent ran.</b> The few that agents used do not change the main results.</li>
+    <li><b>Agents rarely characterize the workloads, and they stop early.</b> Workload characterization takes at most 6% of the time on five tasks. The median run stops one query after its last improvement, with three quarters of its time limit unused.</li>
+    <li><b>Asking agents to think like a senior architect changes how they work, not how often they win.</b> GPT-6.1 Sol needs less than half the simulator queries on two tasks, but no more runs beat the strongest baseline.</li>
+  </ol>
+
+  <h2>What’s next</h2>
+  <p>ArchEval is a community benchmark. We are opening it to new tasks from computer architects: see the <a href="contribute.html">call for contributions</a>. The ArchEval v1 paper will be posted soon; until then, read <a href="https://arxiv.org/abs/2607.03601">ArchEval v0.5</a>, the version released in July 2026.</p>
+</article>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>document.querySelectorAll("a.a2").forEach(a => a.href = window.ARCHEVAL.arch2);</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasks | ArchEval</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A4561F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .die-wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; margin: 8px 0 40px; }
+  .die-wrap p { color: var(--ink-2); max-width: 46ch; }
+  .package { position: relative; padding: 22px; background: var(--ink); border-radius: 6px; }
+  .pads { position: absolute; pointer-events: none; }
+  .pads.h { left: 26px; right: 26px; height: 6px; background: repeating-linear-gradient(90deg, #E3A271 0 10px, transparent 10px 22px); }
+  .pads.v { top: 26px; bottom: 26px; width: 6px; background: repeating-linear-gradient(180deg, #E3A271 0 10px, transparent 10px 22px); }
+  .pads.t { top: 7px; } .pads.b { bottom: 7px; } .pads.l { left: 7px; } .pads.r { right: 7px; }
+  .die { background: var(--panel); padding: 10px; display: grid; gap: 6px; grid-template-columns: repeat(12, 1fr);
+    grid-template-areas: "dnn dnn dnn dnn dnn micro micro micro mem mem mem mem" "nmc nmc nmc nmc nmc gpu gpu gpu isa isa isa isa" "sim sim sim cgra cgra cgra fpga fpga fpga quantum quantum quantum" "lbl lbl lbl lbl lbl lbl lbl lbl lbl lbl lbl lbl"; }
+  .reg { background: #E2E7EC; border: 1px solid #C3CBD4; padding: 7px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .reg h3 { font-family: var(--mono); font-weight: 500; font-size: 11.5px; text-transform: uppercase; letter-spacing: .03em; margin: 0; color: var(--ink-2); }
+  .blocks { display: grid; gap: 5px; flex: 1; }
+  .blocks.g2 { grid-template-columns: 1fr 1fr; }
+  .blk { display: flex; align-items: flex-end; min-height: 54px; padding: 6px 7px; background: #fff; border: 1px solid #C3CBD4; color: var(--ink); font-family: var(--mono); font-size: 12px; line-height: 1.25; text-decoration: none; }
+  .blk:hover, .blk:focus-visible { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .marking { grid-area: lbl; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--ink-2); padding: 2px 2px 0; }
+  @media (max-width: 960px) { .die-wrap { grid-template-columns: 1fr; gap: 20px; } }
+  @media (max-width: 640px) { .die { grid-template-columns: 1fr 1fr; grid-template-areas: "dnn dnn" "micro mem" "nmc nmc" "gpu isa" "sim cgra" "fpga quantum" "lbl lbl"; } }
+  .area-head { font-family: var(--mono); font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); padding: 22px 4px 8px; }
+  .mini { display: flex; gap: 2px; }
+  .mini .run { width: 10px; height: 10px; }
+  .mini-row { display: grid; grid-template-columns: 124px auto; gap: 6px; white-space: nowrap; align-items: center; font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); }
+</style>
+</head>
+<body data-page="tasks">
+<main>
+  <div class="wrap">
+    <div class="page-head"><h1>Tasks</h1></div>
+    <div class="die-wrap">
+      <div>
+        <p>ArchEval v1 has fifteen design tasks in ten areas of computer architecture, written by eight PhD students from seven universities. Each task fixes the goal, the interface, the budget and the rules. The agent decides how to meet them and hands in a working design.</p>
+        <p>Each design is scored on held-out workloads that the agent never sees, against a published baseline and, for most tasks, a stronger expert-improved baseline that no model has seen. Select a block to jump to its task.</p>
+      </div>
+      <div class="package" aria-label="The 15 tasks of ArchEval v1, grouped by area">
+        <div class="pads h t"></div><div class="pads h b"></div><div class="pads v l"></div><div class="pads v r"></div>
+        <div class="die" id="die"></div>
+      </div>
+    </div>
+    <div class="task-list" id="list"></div>
+    <p style="color:var(--ink-2);font-size:14.5px;margin-top:16px">* Run from the authors’ code with repairs. Published baselines run from their authors’ code. Expert-improved baselines were built for ArchEval by improving on the published design and have never been disclosed. Task code and specifications: <span class="tbd">repository link TBD</span></p>
+  </div>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  const D = window.ARCHEVAL, AE = window.AE;
+  const die = document.getElementById("die");
+  die.innerHTML = D.areas.map(a => {
+    const ts = D.tasks.filter(t => t.area === a.id);
+    return `<div class="reg" style="grid-area:${a.id}"><h3>${a.name}</h3><div class="blocks ${ts.length > 1 && ["dnn", "nmc"].includes(a.id) ? "g2" : ""}">${ts.map(t => `<a class="blk" href="#${t.id}">${t.name}</a>`).join("")}</div></div>`;
+  }).join("") + `<div class="marking"><span>ARCHEVAL ${D.version.toUpperCase()}</span><span>${D.tasks.length} TASKS / ${D.areas.length} AREAS</span></div>`;
+
+  const ag = [...D.agents].sort((a, b) => b.win - a.win);
+  document.getElementById("list").innerHTML = D.areas.map(a => {
+    const ts = D.tasks.filter(t => t.area === a.id);
+    return `<div class="area-head">${a.name}</div>` + ts.map(t => `
+      <div class="task-row" id="${t.id}">
+        <div class="tn">${t.name}</div>
+        <div>${t.ask}</div>
+        <div class="tb"><span class="ta">Baselines</span>${t.baselines}</div>
+        <div>${t.runs ? ag.map(x => `<div class="mini-row"><span>${x.model}</span><span class="mini">${[...t.runs[x.id]].map((r, i) => `<span class="run ${r}" tabindex="0" data-tip="${x.model}, run ${i + 1}: ${AE.runLabel[r]}"></span>`).join("")}</span></div>`).join("") : '<span class="share">Per-run results not reported</span>'}</div>
+      </div>`).join("");
+  }).join("");
+  document.querySelectorAll("[data-tip]").forEach(e => AE.tipOn(e, e.dataset.tip));
+})();
+</script>
+</body>
+</html>
