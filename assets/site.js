@@ -58,9 +58,9 @@
       C: "correct; this task has no baseline to beat",
       X: "not correct",
     },
-    /* Institution marks: logo and short name in the institution's color. */
-    orgs(list, full) {
-      return list.map(o => `<span class="lead ${o.serif ? "serif" : "sans"}" title="${o.name}"><img src="${o.logo}" alt="${o.noText ? o.name : ""}">${o.noText ? "" : `<span style="color:${o.color}">${full ? o.name : o.short}</span>`}</span>`).join("");
+    /* Institution wordmarks. The mark carries the name, so no text is written beside it. */
+    orgs(list) {
+      return list.map(o => `<img class="wm" src="${o.logo}" alt="${o.name}" title="${o.name}" style="height:${o.h}px">`).join("");
     },
     /* The task map drawn as a chip die: one region per area, one block per task. */
     die(el, base) {

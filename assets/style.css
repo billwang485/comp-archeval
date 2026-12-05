@@ -300,3 +300,12 @@ h2.sec { font-size: 20px; font-weight: 500; letter-spacing: -.02em; text-transfo
 .people .aff { display: flex; align-items: center; gap: 7px; margin-top: 4px; }
 .people .aff img { height: 16px; width: auto; flex: none; }
 .people em { display: block; font-style: normal; font-size: 12px; text-transform: uppercase; color: var(--accent-ink); }
+
+/* institution wordmarks */
+img.wm { display: block; width: auto; flex: none; }
+.leads { gap: 16px 44px; }
+.leads.small { gap: 14px 38px; margin-top: 6px; }
+.lead-box { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; padding: 22px 20px; }
+.lead-box .leads { justify-content: flex-start; }
+.people .aff { display: block; margin-top: 2px; }
+@media (max-width: 640px) { img.wm { max-width: 78vw; } }

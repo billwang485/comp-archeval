@@ -152,18 +152,18 @@ window.ARCHEVAL = {
      group follows the paper. */
   projectLead: "Chenyu Wang",
   taskContributors: ["Chenyu Wang", "Minxing Chu", "Haebin Do", "Varun Gohil", "Haiyue Ma", "Jiahe Shi", "Genhao Zhang", "Yichong Zhang", "Yiwei Zhao"],
-  institutionLogos: ["harvard", "columbia", "brown", "stanford", "mit", "princeton", "indiana", "google"],
   /* Harvard, Columbia and Google lead ArchEval; the other institutions are those of the task authors (owner, 2026-12-05). */
+  /* Official wordmarks (from Wikimedia Commons); h is the display height in px, set so that the marks look the same size. */
   leads: [
-    { name: "Harvard University", short: "Harvard", logo: "assets/logos/harvard.png", color: "#A51C30", serif: true },
-    { name: "Columbia University", short: "Columbia", logo: "assets/logos/columbia.png", color: "#1D4F91", serif: true },
-    { name: "Google", short: "Google", logo: "assets/logos/google.png", color: "#5F6368", serif: false },
+    { name: "Harvard University", short: "Harvard", logo: "assets/logos/harvard.png", h: 40 },
+    { name: "Columbia University", short: "Columbia", logo: "assets/logos/columbia.png", h: 36 },
+    { name: "Google", short: "Google", logo: "assets/logos/google.png", h: 34 },
   ],
   taskInstitutions: [
-    { name: "Brown University", short: "Brown", logo: "assets/logos/brown.png", color: "#4E3629", serif: true },
-    { name: "Stanford University", short: "Stanford", logo: "assets/logos/stanford.png", color: "#8C1515", serif: true },
-    { name: "Massachusetts Institute of Technology", short: "MIT", logo: "assets/logos/mit.png", noText: true },
-    { name: "Princeton University", short: "Princeton", logo: "assets/logos/princeton.png", color: "#1A1A1A", serif: true },
-    { name: "Indiana University Bloomington", short: "Indiana University", logo: "assets/logos/indiana.png", color: "#990000", serif: true },
+    { name: "Brown University", logo: "assets/logos/brown.png", h: 18 },
+    { name: "Stanford University", logo: "assets/logos/stanford.png", h: 23 },
+    { name: "Massachusetts Institute of Technology", logo: "assets/logos/mit.png", h: 24 },
+    { name: "Princeton University", logo: "assets/logos/princeton.png", h: 30 },
+    { name: "Indiana University Bloomington", logo: "assets/logos/indiana.png", h: 25 },
   ],
 };
