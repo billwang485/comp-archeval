@@ -148,9 +148,9 @@ window.ARCHEVAL = {
     "Massachusetts Institute of Technology", "Princeton University", "Indiana University Bloomington", "Google",
   ],
   /* Two groups on the contributors page (owner, 2026-12-05): the task contributors, who wrote the tasks, and the
-     benchmark organizing team, which is every other author. The project lead is in both groups. Order within a
+     benchmark organizing team, which is every other author. A project lead who also wrote tasks is in both groups. Order within a
      group follows the paper. */
-  projectLead: "Chenyu Wang",
+  projectLeads: ["Chenyu Wang", "Zishen Wan"],   // owner, 2026-12-05; the contact page lists Chenyu Wang only
   taskContributors: ["Chenyu Wang", "Minxing Chu", "Haebin Do", "Varun Gohil", "Haiyue Ma", "Jiahe Shi", "Genhao Zhang", "Yichong Zhang", "Yiwei Zhao"],
   /* Harvard, Columbia and Google lead ArchEval; the other institutions are those of the task authors (owner, 2026-12-05). */
   /* Small institution icons, in the order of `institutions`; shown as a badge after each person's name. */
@@ -159,13 +159,13 @@ window.ARCHEVAL = {
   leads: [
     { name: "Harvard University", short: "Harvard", logo: "assets/logos/harvard.png", h: 40 },
     { name: "Columbia University", short: "Columbia", logo: "assets/logos/columbia.png", h: 36 },
-    { name: "Google", short: "Google", icon: "assets/logos/i-google.png", iconH: 30, logo: "assets/logos/google.png", h: 34 },
+    { name: "Google", short: "Google", logo: "assets/logos/google.png", h: 34 },
   ],
   taskInstitutions: [
-    { name: "Brown University", icon: "assets/logos/i-brown.png", logo: "assets/logos/brown.png", h: 18 },
-    { name: "Stanford University", icon: "assets/logos/i-stanford.png", logo: "assets/logos/stanford.png", h: 23 },
+    { name: "Brown University", logo: "assets/logos/brown.png", h: 18 },
+    { name: "Stanford University", logo: "assets/logos/stanford.png", h: 23 },
     { name: "Massachusetts Institute of Technology", logo: "assets/logos/mit.png", h: 30 },
-    { name: "Princeton University", icon: "assets/logos/i-princeton.png", logo: "assets/logos/princeton.png", h: 30 },
+    { name: "Princeton University", logo: "assets/logos/princeton.png", h: 30 },
     { name: "Indiana University Bloomington", logo: "assets/logos/indiana.png", h: 25 },
   ],
 };
