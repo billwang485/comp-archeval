@@ -309,3 +309,9 @@ img.wm { display: block; width: auto; flex: none; }
 .lead-box .leads { justify-content: flex-start; }
 .people .aff { display: block; margin-top: 2px; }
 @media (max-width: 640px) { img.wm { max-width: 78vw; } }
+
+.org { display: inline-flex; align-items: center; gap: 9px; flex: none; }
+.people b { display: flex; align-items: flex-start; gap: 6px; }
+.people img.badge { height: 15px; width: auto; flex: none; margin-top: -2px; }
+.people div { padding: 13px 14px; }
+.lead-box .leads.small { margin-top: 0; }

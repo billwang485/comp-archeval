@@ -60,7 +60,7 @@
     },
     /* Institution wordmarks. The mark carries the name, so no text is written beside it. */
     orgs(list) {
-      return list.map(o => `<img class="wm" src="${o.logo}" alt="${o.name}" title="${o.name}" style="height:${o.h}px">`).join("");
+      return list.map(o => `<span class="org" title="${o.name}">${o.icon ? `<img class="wm" src="${o.icon}" alt="" style="height:${Math.round(o.h * 1.25)}px">` : ""}<img class="wm" src="${o.logo}" alt="${o.name}" style="height:${o.h}px"></span>`).join("");
     },
     /* The task map drawn as a chip die: one region per area, one block per task. */
     die(el, base) {
