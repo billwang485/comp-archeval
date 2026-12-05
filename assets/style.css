@@ -7,12 +7,12 @@
   --line: #E5E5E5;
   --panel: #F5F5F5;
   --paper: #FFFFFF;
-  --accent: #A4561F;
-  --accent-ink: #8A4518;
-  --accent-bg: #FBF4EE;
-  --e: #8A4518;          /* beats every baseline, including the improved one */
-  --p: #E3A271;          /* beats the published baseline only */
-  --x: #B42318;          /* not correct */
+  --accent: #A51C30;
+  --accent-ink: #861628;
+  --accent-bg: #FBEFF1;
+  --e: #A51C30;          /* beats every baseline, including the improved one */
+  --p: #EBA9B3;          /* beats the published baseline only */
+  --x: #404040;          /* not correct */
   --mono: "Google Sans Code", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sans: var(--mono);
   --gutter: 32px;
@@ -73,8 +73,8 @@ nav.main a[aria-current="page"] { color: var(--ink); }
 /* the task map drawn as a chip die (home and tasks pages) */
 .package { position: relative; padding: 22px; background: #18212E; border-radius: 8px; }
 .pads { position: absolute; pointer-events: none; }
-.pads.h { left: 26px; right: 26px; height: 6px; background: repeating-linear-gradient(90deg, #E3A271 0 10px, transparent 10px 22px); }
-.pads.v { top: 26px; bottom: 26px; width: 6px; background: repeating-linear-gradient(180deg, #E3A271 0 10px, transparent 10px 22px); }
+.pads.h { left: 26px; right: 26px; height: 6px; background: repeating-linear-gradient(90deg, #AEB6BF 0 10px, transparent 10px 22px); }
+.pads.v { top: 26px; bottom: 26px; width: 6px; background: repeating-linear-gradient(180deg, #AEB6BF 0 10px, transparent 10px 22px); }
 .pads.t { top: 7px; } .pads.b { bottom: 7px; } .pads.l { left: 7px; } .pads.r { right: 7px; }
 .die { background: #F4F6F8; padding: 10px; display: grid; gap: 6px; grid-template-columns: repeat(12, 1fr);
   grid-template-areas: "dnn dnn dnn dnn dnn micro micro micro mem mem mem mem" "nmc nmc nmc nmc nmc gpu gpu gpu isa isa isa isa" "sim sim sim cgra cgra cgra fpga fpga fpga quantum quantum quantum" "lbl lbl lbl lbl lbl lbl lbl lbl lbl lbl lbl lbl"; }
@@ -129,7 +129,7 @@ table.rank.t6 { min-width: 1120px; }
 .rank.t6 th.c, .rank.t6 td.c { text-align: right; }
 .rank.t6 th.c { white-space: normal; line-height: 1.3; vertical-align: bottom; max-width: 120px; }
 .rank.t6 th.on button { color: var(--accent-ink); }
-.rank.t6 td.g1, .rank.t6 th.g1 { background: #FCF8F4; }
+.rank.t6 td.g1, .rank.t6 th.g1 { background: #FCF5F6; }
 .rank.t6 .rk { color: var(--ink-2); padding-left: 16px; }
 .rank.t6 .ag .h { display: block; color: var(--ink-2); font-size: 13px; }
 .rank.t6 .vc { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
@@ -155,7 +155,7 @@ table.matrix { border-collapse: collapse; font-size: 13px; }
 .run.I { background: var(--e); border-color: var(--e); }
 .run.P { background: var(--p); border-color: var(--p); }
 .run.C { background: #DCE0E5; border-color: #C9CED5; }
-.run.X { border-color: #F0C2BD; }
+.run.X { border-color: #C9CED5; }
 .run.X::before, .run.X::after { content: ""; position: absolute; left: 2px; right: 2px; top: 6.5px; height: 1.5px; background: var(--x); transform: rotate(45deg); }
 .run.X::after { transform: rotate(-45deg); }
 
@@ -242,3 +242,23 @@ footer.site a { color: var(--ink); text-decoration: none; }
 footer.site a:hover { text-decoration: underline; }
 @media (max-width: 640px) { .board-foot .key { white-space: normal; } }
 .page-head h1 .v { text-transform: none; }
+
+/* arena on the home page: two numbers per agent */
+.board.arena { margin-top: 64px; }
+table.rank.arena { min-width: 860px; }
+.rank.arena th, .rank.arena td { padding: 13px 16px; }
+.rank.arena th.on button { color: var(--accent-ink); }
+.rank.arena .rk { width: 70px; text-align: center; color: var(--ink-2); }
+.rank.arena th.rk { color: var(--ink); }
+.rank.arena .mc { display: flex; align-items: center; gap: 16px; }
+.rank.arena .mv { display: inline-block; min-width: 92px; }
+.wbar.big { width: 220px; height: 12px; }
+.board-foot.center { text-align: center; }
+.board-foot a { color: var(--ink); }
+.areas-bar.left { justify-content: flex-start; margin: 8px 0 16px; }
+.authors-orgs { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; margin-top: 4px; }
+.authors-orgs .lbl { font-size: 13px; color: var(--ink-2); }
+.leads.small { gap: 10px 26px; }
+.leads.small .lead img { height: 24px; }
+.leads.small .lead span { font-size: 17px; }
+.leads.small .lead.serif span { font-size: 18px; }

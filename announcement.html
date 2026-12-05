@@ -6,10 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Announcing ArchEval v1 | ArchEval</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A4561F'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261205f">
+<link rel="stylesheet" href="assets/style.css?v=20261205g">
 </head>
 <body data-page="announcement">
 <main>
@@ -26,7 +26,7 @@
   </div>
 
   <h2>Today’s agents are better coders than architects</h2>
-  <p>Agents produce correct designs in most runs and beat the published baseline in up to two thirds of their runs, but no agent beats the improved baseline in more than half of its runs. See the <a href="index.html#leaderboard">leaderboard</a> for every agent and every run.</p>
+  <p>Agents produce correct designs in most runs and beat the published baseline in up to two thirds of their runs, but no agent beats the improved baseline in more than half of its runs. See the <a href="index.html#arena">arena</a> for the ranking and the <a href="results.html">results</a> for every number and every run.</p>
 
   <h2>How a task works</h2>
   <p>A task author defines five elements: the specification, the tools, the workloads, the baselines and the design grader. Coding agents then build the task from the task author’s plan, one draft at a time, under checks before and after trial runs, and the task author decides which draft becomes the task. The median task needed 3 to 13 hours of the task author’s time.</p>
@@ -46,9 +46,9 @@
   <h2>Checks against reward hacking</h2>
   <p>In an early draft of the branch predictor task, a 50-line predictor scored zero mispredictions by reading each branch’s outcome before predicting it. Architecture adds a second kind of loophole: a design that scores well only because the task’s model leaves out a cost, such as area. ArchEval’s checks look for both.</p>
   <div class="hbar" role="img" aria-label="152 loopholes: 114 closed before any agent ran, 17 closed after trial runs, 21 still open">
-    <div style="flex:114;background:var(--e)"></div><div style="flex:17;background:#C2733D"></div><div style="flex:21;background:var(--p)"></div>
+    <div style="flex:114;background:var(--e)"></div><div style="flex:17;background:#D2697A"></div><div style="flex:21;background:var(--p)"></div>
   </div>
-  <p style="font-size:15px;color:var(--ink-2)"><span class="sw" style="background:var(--e)"></span> 114 closed before any agent ran &nbsp; <span class="sw" style="background:#C2733D"></span> 17 closed after trial runs &nbsp; <span class="sw" style="background:var(--p)"></span> 21 still open in completed tasks. Five of the 180 evaluation runs of the first four agents used one of four remaining loopholes; none of these changes whether a run beats a baseline.</p>
+  <p style="font-size:15px;color:var(--ink-2)"><span class="sw" style="background:var(--e)"></span> 114 closed before any agent ran &nbsp; <span class="sw" style="background:#D2697A"></span> 17 closed after trial runs &nbsp; <span class="sw" style="background:var(--p)"></span> 21 still open in completed tasks. Five of the 180 evaluation runs of the first four agents used one of four remaining loopholes; none of these changes whether a run beats a baseline.</p>
 
   <h2>Findings</h2>
   <ol>
@@ -66,7 +66,7 @@
   <p>ArchEval is a community benchmark. We are opening it to new tasks from computer architects: see the <a href="contribute.html">call for contributions</a>. The ArchEval v1 paper will be posted soon; until then, read <a href="https://arxiv.org/abs/2607.03601">ArchEval v0.5</a>, the version released in July 2026.</p>
 </article>
 </main>
-<script src="assets/data.js?v=20261205f"></script>
-<script src="assets/site.js?v=20261205f"></script>
+<script src="assets/data.js?v=20261205g"></script>
+<script src="assets/site.js?v=20261205g"></script>
 </body>
 </html>

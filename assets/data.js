@@ -153,5 +153,11 @@ window.ARCHEVAL = {
     { name: "Columbia University", short: "Columbia", logo: "assets/logos/columbia.png", color: "#1D4F91", serif: true },
     { name: "Google", short: "Google", logo: "assets/logos/google.png", color: "#5F6368", serif: false },
   ],
-  taskInstitutions: ["Brown University", "Stanford University", "MIT", "Princeton University", "Indiana University Bloomington"],
+  taskInstitutions: [
+    { name: "Brown University", short: "Brown", logo: "assets/logos/brown.png", color: "#4E3629", serif: true },
+    { name: "Stanford University", short: "Stanford", logo: "assets/logos/stanford.png", color: "#8C1515", serif: true },
+    { name: "Massachusetts Institute of Technology", short: "MIT", logo: "assets/logos/mit.png", noText: true },
+    { name: "Princeton University", short: "Princeton", logo: "assets/logos/princeton.png", color: "#1A1A1A", serif: true },
+    { name: "Indiana University Bloomington", short: "Indiana University", logo: "assets/logos/indiana.png", color: "#990000", serif: true },
+  ],
 };

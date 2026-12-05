@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Results | ArchEval</title>
+<meta name="description" content="ArchEval is a benchmark for evaluating AI agents on computer architecture design: 15 tasks in 10 areas, scored against published and improved designs on held-out workloads.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261205g">
+</head>
+<body data-page="results">
+<main>
+  <section class="wrap">
+    <div class="page-head"><h1>Results</h1></div>
+    <div class="areas-bar left" id="areas" role="group" aria-label="Filter by area"></div>
+    <div class="toolbar">
+      <div class="views" role="group" aria-label="View">
+        <button data-view="ranking" aria-pressed="true">Table</button>
+        <button data-view="pareto" aria-pressed="false">Cost</button>
+        <button data-view="matrix" aria-pressed="false">Every run</button>
+      </div>
+    </div>
+    <div class="board">
+      <div class="board-bar"><span class="board-title" id="board-title"></span></div>
+      <div class="board-body" id="board"></div>
+      <div class="board-foot" id="foot"></div>
+    </div>
+  </section>
+</main>
+<script src="assets/data.js?v=20261205g"></script>
+<script src="assets/site.js?v=20261205g"></script>
+<script src="assets/js/results.js?v=20261205g"></script>
+</body>
+</html>

@@ -7,12 +7,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ArchEval: Evaluating AI Agents on Open-Ended Computer Architecture Design</title>
 <meta name="description" content="ArchEval is a benchmark for evaluating AI agents on computer architecture design: 15 tasks in 10 areas, scored against published and improved designs on held-out workloads.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A4561F'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Google+Sans+Code:wght@300..800&family=IBM+Plex+Sans:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261205f">
+<link rel="stylesheet" href="assets/style.css?v=20261205g">
 </head>
-<body data-page="leaderboard">
+<body data-page="arena">
 <main>
   <section class="hero wrap">
     <h1>ArchEval <span class="v">v1</span></h1>
@@ -30,28 +30,20 @@
     <div class="credit">
       <p class="community-line">A community effort by <a href="contributors.html">22 researchers at seven universities and Google</a></p>
       <div class="leads" id="leads"></div>
+      <div class="authors-orgs"><span class="lbl">Task authors from</span><div class="leads small" id="task-orgs"></div></div>
     </div>
   </section>
 
-  <section class="wrap" id="leaderboard" style="scroll-margin-top:56px">
-    <div class="areas-bar" id="areas" role="group" aria-label="Filter by area"></div>
-    <div class="toolbar">
-      <div class="views" role="group" aria-label="View">
-        <button data-view="ranking" aria-pressed="true">Ranking</button>
-        <button data-view="pareto" aria-pressed="false">Cost</button>
-        <button data-view="matrix" aria-pressed="false">Every run</button>
-      </div>
-    </div>
-    <div class="board">
+  <section class="wrap" id="arena" style="scroll-margin-top:56px">
+    <div class="board arena">
       <div class="board-bar"><span class="board-title" id="board-title"></span></div>
       <div class="board-body" id="board"></div>
-      <div class="board-foot" id="foot"></div>
+      <div class="board-foot center" id="foot"></div>
     </div>
   </section>
 </main>
-
-<script src="assets/data.js?v=20261205f"></script>
-<script src="assets/site.js?v=20261205f"></script>
-<script src="assets/js/index.js?v=20261205f"></script>
+<script src="assets/data.js?v=20261205g"></script>
+<script src="assets/site.js?v=20261205g"></script>
+<script src="assets/js/index.js?v=20261205g"></script>
 </body>
 </html>
