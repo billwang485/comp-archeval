@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Google+Sans+Code:wght@300..800&family=IBM+Plex+Sans:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261205h">
+<link rel="stylesheet" href="assets/style.css?v=20261205i">
 </head>
 <body data-page="arena">
 <main>
@@ -23,6 +23,26 @@
       <a class="btn" href="contribute.html">Contribute a task <span class="i">+</span></a>
       <a class="btn" href="run.html#citation">Cite the benchmark <span class="i">”</span></a>
     </div>
+  </section>
+
+  <section class="wrap" id="arena" style="scroll-margin-top:72px">
+    <div class="duo">
+      <div class="panel">
+        <div class="panel-head"><h2>Arena</h2><span>Head-to-head win rate</span></div>
+        <div class="bars" id="p-win"></div>
+        <p class="panel-foot">The chance that an agent’s run beats another agent’s run on the same task.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Beat-Improved</h2><span>Runs that beat every baseline</span></div>
+        <div class="bars" id="p-imp"></div>
+        <p class="panel-foot">The improved baseline is a new design that no agent can have seen.</p>
+      </div>
+    </div>
+    <p class="duo-foot">± 95% interval. † Ran later, on a newer release of Antigravity. <a href="results.html">Full results, cost and every run →</a></p>
+  </section>
+
+  <section class="wrap home-tasks">
+    <h2 class="sec">15 tasks in 10 areas of computer architecture</h2>
     <div class="package" aria-label="The 15 tasks of ArchEval v1, grouped by area. Select a block to see its task.">
       <div class="pads h t"></div><div class="pads h b"></div><div class="pads v l"></div><div class="pads v r"></div>
       <div class="die" id="die"></div>
@@ -33,17 +53,9 @@
       <div class="authors-orgs"><span class="lbl">Task authors from</span><div class="leads small" id="task-orgs"></div></div>
     </div>
   </section>
-
-  <section class="wrap" id="arena" style="scroll-margin-top:56px">
-    <div class="board arena">
-      <div class="board-bar"><span class="board-title" id="board-title"></span></div>
-      <div class="board-body" id="board"></div>
-      <div class="board-foot center" id="foot"></div>
-    </div>
-  </section>
 </main>
-<script src="assets/data.js?v=20261205h"></script>
-<script src="assets/site.js?v=20261205h"></script>
-<script src="assets/js/index.js?v=20261205h"></script>
+<script src="assets/data.js?v=20261205i"></script>
+<script src="assets/site.js?v=20261205i"></script>
+<script src="assets/js/index.js?v=20261205i"></script>
 </body>
 </html>
