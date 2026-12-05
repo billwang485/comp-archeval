@@ -119,7 +119,6 @@ table.rank { border-collapse: collapse; width: 100%; font-size: 15px; }
 .rank tbody tr:hover td { background: #FAFAFA; }
 .pm { color: var(--ink-2); }
 .eff { color: var(--ink-2); font-size: 12px; }
-.dag { color: var(--accent-ink); font-size: .8em; margin-left: 1px; }
 
 /* ranking in the layout of Table 6 */
 table.rank.t6 { min-width: 1120px; }

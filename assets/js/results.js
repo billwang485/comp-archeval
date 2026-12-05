@@ -4,7 +4,6 @@
   const q = new URLSearchParams(location.search);
   const state = { area: D.areas.some(x => x.id === q.get("area")) ? q.get("area") : "all", view: ["ranking", "pareto", "matrix"].includes(q.get("view")) ? q.get("view") : "ranking", sort: "win" };
   document.querySelectorAll(".views button").forEach(x => x.setAttribute("aria-pressed", x.dataset.view === state.view));
-  const dag = a => a.later ? '<sup class="dag">†</sup>' : "";
 
   const areasEl = document.getElementById("areas");
   const chips = [{ id: "all", name: "All areas" }, ...D.areas];
@@ -65,7 +64,7 @@
     let h = `<table class="rank t6"><thead><tr class="grp"><th colspan="2"></th>${[0, 1, 2].filter(g => span(g)).map(g => `<th colspan="${span(g)}" class="g">${GROUPS[g]}</th>`).join("")}</tr>`;
     h += `<tr><th>#</th><th>Agent</th>${cols.map(c => `<th class="c${c.g ? " g" + c.g : ""}${c.k === key ? " on" : ""}"${c.k === key ? ' aria-sort="' + (c.hi ? "descending" : "ascending") + '"' : ""}><button data-sort="${c.k}">${c.label}${c.k === key ? (c.hi ? " ↓" : " ↑") : ""}</button></th>`).join("")}</tr></thead><tbody>`;
     rs.forEach(({ a, s }, i) => {
-      h += `<tr><td class="rk">${i + 1}</td><td class="ag">${a.model}${dag(a)}<span class="h">${a.harness}</span></td>`;
+      h += `<tr><td class="rk">${i + 1}</td><td class="ag">${a.model}<span class="h">${a.harness}</span></td>`;
       cols.forEach(c => {
         const v = s[c.k];
         if (v == null) { h += `<td class="c${c.g ? " g" + c.g : ""}"><span class="pm">n/a</span></td>`; return; }
@@ -118,7 +117,7 @@
     const ag = [...D.agents].sort((a, b) => b.win - a.win);
     let h = `<table class="matrix"><thead><tr><th class="agent">Model / Harness</th>${ts.map(t => `<th class="task"><div><a href="tasks.html#${t.id}">${t.name}</a></div></th>`).join("")}</tr></thead><tbody>`;
     ag.forEach(a => {
-      h += `<tr><td class="agent">${a.model}${dag(a)}<span class="h">${a.harness}</span></td>`;
+      h += `<tr><td class="agent">${a.model}<span class="h">${a.harness}</span></td>`;
       ts.forEach(t => {
         h += `<td class="cell"><div class="runs">${[...t.runs[a.id]].map((r, i) =>
           `<span class="run ${r}" tabindex="0" data-tip="${a.model} on ${t.name}, run ${i + 1}: ${AE.runLabel[r]}"></span>`).join("")}</div></td>`;
@@ -130,8 +129,7 @@
 
   /* ---------- render ---------- */
   const board = document.getElementById("board"), foot = document.getElementById("foot"), title = document.getElementById("board-title");
-  const later = "† Ran later than the other four agents, on a newer release of Antigravity; its USD uses third-party list prices.";
-  const laterBoth = "Gemini 4 Neon and Gemini 4 Carbon ran later than the other four agents, on a newer release of Antigravity; their USD uses third-party list prices.";
+  const usdNote = "USD for Gemini 4 Neon and Gemini 4 Carbon uses third-party list prices.";
   function render() {
     const inArea = D.tasks.filter(t => state.area === "all" || t.area === state.area);
     const where = state.area === "all" ? "" : ` / ${AE.areaName(state.area)}`;
@@ -139,16 +137,16 @@
     if (state.view === "ranking") {
       board.innerHTML = ranking();
       foot.innerHTML = state.area === "all"
-        ? `Correct, Beat-Pub and Beat-Improved compare each run with the task’s fixed baselines: the share of runs that are correct, that also beat the strongest published baseline (13 tasks), and that beat every baseline, including the improved one (12 tasks). The head-to-head win rate compares agents with each other: the chance that a run of an agent beats a run of another agent on the same task, averaged over the fifteen tasks and the other five agents. Differences under 1% count as ties, worth half a win, so the rate changes when agents are added. Costs are means per run. \u00b1 is the half-width of the 95% interval when each task’s runs are resampled. Bold marks the best value in each column; select a column to sort by it.<br>${later}`
+        ? `Correct, Beat-Pub and Beat-Improved compare each run with the task’s fixed baselines: the share of runs that are correct, that also beat the strongest published baseline (13 tasks), and that beat every baseline, including the improved one (12 tasks). The head-to-head win rate compares agents with each other: the chance that a run of an agent beats a run of another agent on the same task, averaged over the fifteen tasks and the other five agents. Differences under 1% count as ties, worth half a win, so the rate changes when agents are added. Costs are means per run. \u00b1 is the half-width of the 95% interval when each task’s runs are resampled. Bold marks the best value in each column; select a column to sort by it. ${usdNote}`
         : `Runs on the tasks in this area. Beat-Pub counts only tasks with a published baseline and Beat-Improved only tasks with an improved one. The head-to-head win rate and the costs are reported for the full benchmark only.`;
       board.querySelectorAll("button[data-sort]").forEach(b => b.addEventListener("click", () => { state.sort = b.dataset.sort; render(); }));
     } else if (state.view === "pareto") {
       board.innerHTML = pareto(); drawPareto();
-      foot.innerHTML = `Vertical lines show the 95% interval of the win rate. Cost and win rate are over the full benchmark, so the area filter does not change this view.<br>${laterBoth}`;
+      foot.innerHTML = `Vertical lines show the 95% interval of the win rate. Cost and win rate are over the full benchmark, so the area filter does not change this view.<br>${usdNote}`;
     } else {
       board.innerHTML = matrix();
       foot.innerHTML = ["I", "P", "N", "C", "X"].map(r => `<span class="key"><span class="run ${r}"></span>${AE.runLabel[r]}</span>`).join("")
-        + `<br>Each square is one run. Tasks go from most to fewest baselines beaten per run; the last three have no improved baseline. Select a task name to see its baselines.<br>${later}`;
+        + `<br>Each square is one run. Tasks go from most to fewest baselines beaten per run; the last three have no improved baseline. Select a task name to see its baselines.`;
     }
     board.querySelectorAll("[data-tip]").forEach(e => AE.tipOn(e, e.dataset.tip));
   }

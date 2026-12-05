@@ -34,15 +34,15 @@ window.ARCHEVAL = {
   /* Agents, from Table 6 of the arXiv paper, in its row order (by head-to-head win rate).
      CI = half-width of the 95% interval when each task's runs are resampled (10,000 draws, tasks fixed).
      win = head-to-head win rate over the six agents (the paper calls it the pairwise win rate).
-     later: ran later than the other four, on a newer release of Antigravity; USD at third-party list prices. */
+     USD for Gemini 4 Neon and Carbon is at third-party list prices. */
   agents: [
-    { id: "neon", model: "Gemini 4 Neon", short: "Neon", harness: "Antigravity", effort: "high", later: true,
+    { id: "neon", model: "Gemini 4 Neon", short: "Neon", harness: "Antigravity", effort: "high",
       correct: 84, correctCI: 7, pub: 64, pubCI: 9, imp: 47, impCI: 8, win: 69, winCI: 6,
       hours: 5.6, hoursCI: 0.9, inTokM: 40.7, inTokCI: 4, outTokK: 493, outTokCI: 42, usd: 27, usdCI: 3 },
     { id: "opus", model: "Opus 5.5", short: "Opus", harness: "Claude Code", effort: "high",
       correct: 93, correctCI: 4, pub: 67, pubCI: 4, imp: 31, impCI: 6, win: 66, winCI: 4,
       hours: 6.1, hoursCI: 0.6, inTokM: 86.2, inTokCI: 11, outTokK: 354, outTokCI: 30, usd: 35, usdCI: 4 },
-    { id: "carbon", model: "Gemini 4 Carbon", short: "Carbon", harness: "Antigravity", effort: "high", later: true,
+    { id: "carbon", model: "Gemini 4 Carbon", short: "Carbon", harness: "Antigravity", effort: "high",
       correct: 87, correctCI: 4, pub: 64, pubCI: 5, imp: 39, impCI: 8, win: 58, winCI: 5,
       hours: 8.0, hoursCI: 1.0, inTokM: 39.3, inTokCI: 3, outTokK: 517, outTokCI: 42, usd: 43, usdCI: 4 },
     { id: "gpt", model: "GPT-6.1 Sol", short: "Sol", harness: "Codex", effort: "high",

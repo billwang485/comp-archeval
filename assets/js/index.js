@@ -9,7 +9,7 @@
       const v = a[k], c = a[ci], lo = Math.max(0, v - c), hi = Math.min(100, v + c);
       return `<div class="bar-row${i === 0 ? " first" : ""}">
         <span class="rk">${i + 1}</span>
-        <span class="nm">${a.model}${a.later ? '<sup class="dag">†</sup>' : ""}<span class="h">${a.harness}</span></span>
+        <span class="nm">${a.model}<span class="h">${a.harness}</span></span>
         <span class="track"><span class="fill" style="width:${v}%"></span><span class="ci" style="left:${lo}%;width:${hi - lo}%"></span></span>
         <span class="val"><b>${v}%</b> <span class="pm">± ${c}</span></span>
       </div>`;
