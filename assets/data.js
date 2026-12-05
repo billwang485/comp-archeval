@@ -1,9 +1,12 @@
 /* ArchEval site data. Edit this file to update the leaderboard, tasks and people.
-   Every number here comes from the ArchEval v1 paper (ISCA 2027 submission draft).
-   Fields marked TBD are not yet known; pages show them as visible placeholders. */
+   Every number comes from the ArchEval v1 arXiv paper ("Evaluating AI Agents on Open-Ended Computer Architecture
+   Design", repository billwang485/ArchEval-V1-arxiv): Table 2 (tasks), Table 6 (agents) and the final evaluation
+   snapshot of 2026-12-05 (archeval_writing/arxiv_v1_data/table6/snapshot-gemini4-20261205, per-run outcomes).
+   Fields marked TBD are not yet decided; pages show them as visible placeholders. */
 
 window.ARCHEVAL = {
   version: "v1",
+  paperTitle: "Evaluating AI Agents on Open-Ended Computer Architecture Design",
   paperV05: "https://arxiv.org/abs/2607.03601",
   arch2: "https://doi.org/10.1109/MC.2024.3521641",
   repo: null,            // TBD: public code repository URL
@@ -14,7 +17,7 @@ window.ARCHEVAL = {
     { name: "Zishen Wan", email: "zishen.wan@columbia.edu" },
   ],
 
-  /* Ten areas, in display order. */
+  /* Ten areas, in display order (Table 2). */
   areas: [
     { id: "dnn", name: "DNN Accelerators" },
     { id: "micro", name: "Microarchitecture" },
@@ -28,83 +31,98 @@ window.ARCHEVAL = {
     { id: "quantum", name: "Quantum" },
   ],
 
-  /* Agents, from Table 5. CI = half-width of the 95% interval when tasks are resampled. */
+  /* Agents, from Table 6 of the arXiv paper, in its row order (by head-to-head win rate).
+     CI = half-width of the 95% interval when each task's runs are resampled (10,000 draws, tasks fixed).
+     win = head-to-head win rate over the six agents (the paper calls it the pairwise win rate).
+     later: ran later than the other four, on a newer release of Antigravity; USD at third-party list prices. */
   agents: [
-    { id: "opus", model: "Opus 5.5", harness: "Claude Code", effort: "high",
-      correct: 93, correctCI: 9, pub: 67, pubCI: 24, expert: 31, expertCI: 24, win: 76, winCI: 12,
-      hours: 6.1, inTokM: 86.2, outTokK: 354, usd: 35 },
-    { id: "gpt", model: "GPT-6.1 Sol", harness: "Codex", effort: "high",
-      correct: 98, correctCI: 3, pub: 59, pubCI: 26, expert: 28, expertCI: 24, win: 67, winCI: 9,
-      hours: 4.9, inTokM: 55.8, outTokK: 326, usd: 13 },
-    { id: "argon", model: "Gemini 4 Argon", harness: "Antigravity", effort: "high",
-      correct: 78, correctCI: 19, pub: 49, pubCI: 26, expert: 25, expertCI: 21, win: 46, winCI: 10,
-      hours: 6.8, inTokM: 44.7, outTokK: 589, usd: 18 },
-    { id: "flash", model: "Gemini 3.8 Flash", harness: "Antigravity", effort: "high",
-      correct: 82, correctCI: 17, pub: 23, pubCI: 19, expert: 3, expertCI: 4, win: 11, winCI: 7,
-      hours: 2.5, inTokM: 79.5, outTokK: 387, usd: 9 },
+    { id: "neon", model: "Gemini 4 Neon", short: "Neon", harness: "Antigravity", effort: "high", later: true,
+      correct: 84, correctCI: 7, pub: 64, pubCI: 9, imp: 47, impCI: 8, win: 69, winCI: 6,
+      hours: 5.6, hoursCI: 0.9, inTokM: 40.7, outTokK: 493, usd: 27, usdCI: 3 },
+    { id: "opus", model: "Opus 5.5", short: "Opus", harness: "Claude Code", effort: "high",
+      correct: 93, correctCI: 4, pub: 67, pubCI: 4, imp: 31, impCI: 6, win: 66, winCI: 4,
+      hours: 6.1, hoursCI: 0.6, inTokM: 86.2, outTokK: 354, usd: 35, usdCI: 4 },
+    { id: "carbon", model: "Gemini 4 Carbon", short: "Carbon", harness: "Antigravity", effort: "high", later: true,
+      correct: 87, correctCI: 4, pub: 64, pubCI: 5, imp: 39, impCI: 8, win: 58, winCI: 5,
+      hours: 8.0, hoursCI: 1.0, inTokM: 39.3, outTokK: 517, usd: 43, usdCI: 4 },
+    { id: "gpt", model: "GPT-6.1 Sol", short: "Sol", harness: "Codex", effort: "high",
+      correct: 98, correctCI: 3, pub: 59, pubCI: 5, imp: 28, impCI: 4, win: 56, winCI: 5,
+      hours: 4.9, hoursCI: 0.7, inTokM: 55.8, outTokK: 326, usd: 13, usdCI: 1 },
+    { id: "argon", model: "Gemini 4 Argon", short: "Argon", harness: "Antigravity", effort: "high",
+      correct: 78, correctCI: 3, pub: 49, pubCI: 5, imp: 25, impCI: 7, win: 39, winCI: 5,
+      hours: 6.8, hoursCI: 0.9, inTokM: 44.7, outTokK: 589, usd: 18, usdCI: 1 },
+    { id: "flash", model: "Gemini 3.8 Flash", short: "Flash", harness: "Antigravity", effort: "high",
+      correct: 82, correctCI: 4, pub: 23, pubCI: 6, imp: 3, impCI: 4, win: 12, winCI: 4,
+      hours: 2.5, hoursCI: 0.5, inTokM: 79.5, outTokK: 387, usd: 9, usdCI: 1 },
   ],
 
-  /* Tasks, from Table 2. runs: per-agent outcomes of the three evaluation runs, from Figure 4.
-     E = beats the expert-improved baseline, P = beats only the published baseline,
-     N = correct but beats neither, X = incorrect. null = per-run data not reported in the paper. */
+  /* Tasks, from Table 2, ordered from most to fewest baselines beaten per run over the six agents (as in Figure 4),
+     with the three tasks that have no improved baseline last. pub / imp: the task has a published / improved baseline.
+     runs: per-agent outcomes of the three evaluation runs, from the final snapshot (levels.csv 268863d9).
+     I = correct and beats every baseline, including the improved one; P = correct and beats the strongest published
+     baseline only; N = correct, beats neither; C = correct, on the one task with no baseline to beat; X = not correct.
+     Check after any edit: Beat-Improved 47 / 31 / 39 / 28 / 25 / 3 % for Neon / Opus / Carbon / Sol / Argon / Flash. */
   tasks: [
-    { id: "accel-dse", name: "Accelerator DSE", area: "dnn",
+    { id: "accel-dse", name: "Accelerator DSE", area: "dnn", pub: true, imp: true,
       ask: "Choose an accelerator configuration and its layer mappings.",
-      baselines: "DOSA, expert-improved",
-      runs: { opus: "EEE", gpt: "EEE", argon: "EEN", flash: "PPP" } },
-    { id: "m2ndp-spmv", name: "M2NDP SpMV Kernel", area: "nmc",
+      baselines: "DOSA, improved",
+      runs: { neon: "III", opus: "III", carbon: "III", gpt: "III", argon: "INI", flash: "PPP" } },
+    { id: "m2ndp-spmv", name: "M2NDP SpMV Kernel", area: "nmc", pub: true, imp: true,
       ask: "Write an SpMV kernel for a CXL near-data processor.",
-      baselines: "M2NDP, expert-improved",
-      runs: { opus: "EPP", gpt: "EEE", argon: "EEE", flash: "ENN" } },
-    { id: "neutral-atom", name: "Neutral-Atom Compiler", area: "quantum",
+      baselines: "M2NDP, improved",
+      runs: { neon: "PII", opus: "PPP", carbon: "III", gpt: "III", argon: "III", flash: "NIN" } },
+    { id: "neutral-atom", name: "Neutral-Atom Compiler", area: "quantum", pub: true, imp: true,
       ask: "Write a compiler for a zoned neutral-atom machine.",
-      baselines: "ZAC*, expert-improved",
-      runs: { opus: "EPP", gpt: "EEE", argon: "EEP", flash: "NNN" } },
-    { id: "sparse-attn-rtl", name: "Sparse-Attention RTL", area: "dnn",
+      baselines: "ZAC*, improved",
+      runs: { neon: "III", opus: "PPI", carbon: "PII", gpt: "III", argon: "PII", flash: "NNN" } },
+    { id: "sparse-attn-rtl", name: "Sparse-Attention RTL", area: "dnn", pub: true, imp: true,
       ask: "Design the selection and fetch RTL.",
-      baselines: "SpAtten*, expert-improved",
-      runs: { opus: "EPP", gpt: "PPP", argon: "PPP", flash: "PPP" } },
-    { id: "mx-isa", name: "MX ISA Extension", area: "isa",
+      baselines: "SpAtten*, improved",
+      runs: { neon: "III", opus: "PIP", carbon: "IPP", gpt: "PPP", argon: "PPP", flash: "PPP" } },
+    { id: "mx-isa", name: "MX ISA Extension", area: "isa", pub: true, imp: true,
       ask: "Design an ISA extension in RTL and write its kernel.",
-      baselines: "MXDOTP, expert-improved",
-      runs: { opus: "EEE", gpt: "ENN", argon: "EEX", flash: "NNN" } },
-    { id: "dram-sched", name: "DRAM Scheduler", area: "mem",
-      ask: "Design a DRAM scheduling policy.",
-      baselines: "BLISS, expert-improved",
-      runs: { opus: "PPN", gpt: "PPP", argon: "PPP", flash: "PNN" } },
-    { id: "nn-pim", name: "NN-PIM Co-design", area: "nmc",
-      ask: "Co-design a quantized CNN and a ReRAM PIM accelerator.",
-      baselines: "Gibbon, expert-improved",
-      runs: { opus: "PPP", gpt: "PPP", argon: "PPP", flash: "PNN" } },
-    { id: "bp-64kb", name: "64 KB Branch Predictor", area: "micro",
-      ask: "Design a C++ branch predictor within a 64 KB budget.",
-      baselines: "TAGE-SC-L, MPP, expert-improved",
-      runs: { opus: "EEE", gpt: "NNN", argon: "NNN", flash: "NNN" } },
-    { id: "dosa-repro", name: "DOSA Reproduction", area: "dnn",
+      baselines: "MXDOTP, improved",
+      runs: { neon: "IIX", opus: "III", carbon: "III", gpt: "NNI", argon: "IIX", flash: "NNN" } },
+    { id: "dosa-repro", name: "DOSA Reproduction", area: "dnn", pub: true, imp: true,
       ask: "Implement DOSA’s hardware-mapping co-search.",
-      baselines: "CoSA, DOSA, expert-improved",
-      runs: { opus: "PPP", gpt: "PPP", argon: "XXX", flash: "XXX" } },
-    { id: "joint-bp-btb-llc", name: "Joint BP/BTB/LLC Design", area: "micro",
-      ask: "Design a branch predictor, a BTB and an LLC replacement policy in C++.",
-      baselines: "Expert-improved",
-      runs: { opus: "NNN", gpt: "NNN", argon: "NNN", flash: "NNN" } },
-    { id: "cgra-compiler", name: "CGRA Compiler", area: "cgra",
-      ask: "Write a mapping compiler for a CGRA.",
-      baselines: "AHA flow, expert-improved",
-      runs: { opus: "NXX", gpt: "NNX", argon: "XXX", flash: "XXX" } },
-    { id: "cuda-suite", name: "CUDA Model Suite", area: "gpu",
+      baselines: "CoSA, DOSA, improved",
+      runs: { neon: "III", opus: "PPP", carbon: "PPP", gpt: "PPP", argon: "XXX", flash: "XXX" } },
+    { id: "dram-sched", name: "DRAM Scheduler", area: "mem", pub: true, imp: true,
+      ask: "Design a DRAM scheduling policy.",
+      baselines: "BLISS, improved",
+      runs: { neon: "PPP", opus: "PNP", carbon: "PPP", gpt: "PPP", argon: "PPP", flash: "PNN" } },
+    { id: "nn-pim", name: "NN-PIM Co-design", area: "nmc", pub: true, imp: true,
+      ask: "Co-design a quantized CNN and a ReRAM PIM accelerator.",
+      baselines: "Gibbon, improved",
+      runs: { neon: "XPP", opus: "PPP", carbon: "PXP", gpt: "PPP", argon: "PPP", flash: "NNP" } },
+    { id: "bp-64kb", name: "64 KB Branch Predictor", area: "micro", pub: true, imp: true,
+      ask: "Design a C++ branch predictor.",
+      baselines: "TAGE-SC-L, MPP, improved",
+      runs: { neon: "INN", opus: "III", carbon: "IIN", gpt: "NNN", argon: "NNN", flash: "NNN" } },
+    { id: "cuda-suite", name: "CUDA Model Suite", area: "gpu", pub: true, imp: true,
       ask: "Write CUDA programs for five networks.",
-      baselines: "Best of TensorRT, Welder and TensorRT-LLM per case; expert-improved",
-      runs: { opus: "NNN", gpt: "NNN", argon: "NNN", flash: "NNN" } },
-    { id: "llm-mapping", name: "LLM Accelerator Mapping", area: "dnn",
-      ask: "Map LLM layers onto an accelerator.",
-      baselines: "FFM", runs: null },
-    { id: "multi-fpga", name: "Multi-FPGA Partitioning", area: "fpga",
+      baselines: "Per case, the best of TensorRT, Welder and TensorRT-LLM; improved",
+      runs: { neon: "PNN", opus: "NNN", carbon: "NNN", gpt: "NNN", argon: "NNN", flash: "NNN" } },
+    { id: "joint-bp-btb-llc", name: "Joint BP/BTB/LLC Design", area: "micro", pub: false, imp: true,
+      ask: "Design a branch predictor, a BTB and an LLC replacement policy in C++.",
+      baselines: "Improved",
+      runs: { neon: "NNN", opus: "NNN", carbon: "NNN", gpt: "NNN", argon: "NNN", flash: "NNN" } },
+    { id: "cgra-compiler", name: "CGRA Compiler", area: "cgra", pub: true, imp: true,
+      ask: "Write a mapping compiler for a CGRA.",
+      baselines: "AHA flow, improved",
+      runs: { neon: "XXX", opus: "XNX", carbon: "XXX", gpt: "NXN", argon: "XXX", flash: "XXX" } },
+    { id: "multi-fpga", name: "Multi-FPGA Partitioning", area: "fpga", pub: true, imp: false,
       ask: "Write a multi-FPGA hypergraph partitioner.",
-      baselines: "Mt-KaHyPar, KaHyPar-E", runs: null },
-    { id: "sim-proto", name: "Simulator Prototyping", area: "sim",
+      baselines: "Mt-KaHyPar, KaHyPar-E",
+      runs: { neon: "XNP", opus: "XNN", carbon: "NXX", gpt: "PNN", argon: "NNN", flash: "NXN" } },
+    { id: "llm-mapping", name: "LLM Accelerator Mapping", area: "dnn", pub: true, imp: false,
+      ask: "Map LLM layers onto an accelerator.",
+      baselines: "FFM",
+      runs: { neon: "NNN", opus: "NNN", carbon: "NNN", gpt: "NNN", argon: "NNN", flash: "XNN" } },
+    { id: "sim-proto", name: "Simulator Prototyping", area: "sim", pub: false, imp: false,
       ask: "Write a C++ processor simulator.",
-      baselines: "ChampSim, as a reference to match", runs: null },
+      baselines: "ChampSim**",
+      runs: { neon: "CCX", opus: "CCC", carbon: "CCC", gpt: "CCC", argon: "XXX", flash: "CCC" } },
   ],
 
   /* Releases. */
@@ -112,12 +130,12 @@ window.ARCHEVAL = {
     { name: "ArchEval v0.5", status: "Released July 2026",
       text: "First preprint and workshop release.", link: "https://arxiv.org/abs/2607.03601" },
     { name: "ArchEval v1", status: "Current release",
-      text: "15 tasks in 10 areas, written by eight PhD students from seven universities. Four agents evaluated three times on every task." },
+      text: "15 tasks in 10 areas, written by eight PhD students from seven universities. Six agents evaluated three times on every task." },
     { name: "Next release", status: "TBD",
       text: "Open for new tasks from the community. Timeline to be announced." },
   ],
 
-  /* People. Roles below the author list are TBD. */
+  /* People, in the order of the arXiv paper. [name, institution number, co-first author]. */
   authors: [
     ["Chenyu Wang", 1, true], ["Zishen Wan", 2, true], ["Andy Cheng", 1], ["Minxing Chu", 3],
     ["Steven Dillmann", 4], ["Haebin Do", 1], ["Varun Gohil", 5], ["Haiyue Ma", 6], ["Jeffrey Ma", 1],
@@ -129,4 +147,11 @@ window.ARCHEVAL = {
     "Harvard University", "Columbia University", "Brown University", "Stanford University",
     "Massachusetts Institute of Technology", "Princeton University", "Indiana University Bloomington", "Google",
   ],
+  /* Harvard, Columbia and Google lead ArchEval; the other institutions are those of the task authors (owner, 2026-12-05). */
+  leads: [
+    { name: "Harvard University", short: "Harvard", logo: "assets/logos/harvard.png", color: "#A51C30", serif: true },
+    { name: "Columbia University", short: "Columbia", logo: "assets/logos/columbia.png", color: "#1D4F91", serif: true },
+    { name: "Google", short: "Google", logo: "assets/logos/google.png", color: "#5F6368", serif: false },
+  ],
+  taskInstitutions: ["Brown University", "Stanford University", "MIT", "Princeton University", "Indiana University Bloomington"],
 };

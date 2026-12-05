@@ -25,8 +25,8 @@
   </div>
 
   <h2>About</h2>
-  <p>ArchEval is a community benchmark for AI agents in computer architecture, inspired by the <a class="a2" href="#">Architecture 2.0</a> vision. ArchEval v1 was built by 22 researchers at seven universities and Google, and its fifteen tasks were written by eight PhD students, each in their own research area.</p>
-  <p>ArchEval tasks are real design problems: the agent hands in a working design, and a grader compares it with published and expert-improved designs on workloads the agent never saw. The benchmark grows as a loop: architects contribute design problems as tasks, AI developers evaluate and improve their agents on them, and better agents come back to architects as better design tools.</p>
+  <p>ArchEval is a community benchmark for AI agents in computer architecture, led by Harvard University, Columbia University and Google. ArchEval v1 was built by 22 researchers at seven universities and Google, and its fifteen tasks were written by eight task authors, PhD students who each wrote tasks in their own research area.</p>
+  <p>ArchEval tasks are real design problems: the agent hands in a working design, and a design grader compares it with published and improved designs on workloads the agent never saw. The benchmark grows as a loop: architects contribute design problems as tasks, AI developers evaluate and improve their agents on them, and better agents come back to architects as better design tools.</p>
   <div class="loop" role="img" aria-label="Architects contribute tasks; AI developers evaluate and improve agents; better agents become design tools for architects">
     <div class="node">Computer architects</div>
     <div class="mid">contribute design problems →<br>← better design tools</div>
@@ -39,14 +39,14 @@
   <ul>
     <li><b>A real design problem.</b> A problem from your own research, where the agent must hand in a working design such as a policy, a kernel, RTL, a compiler or a simulator. Not a quiz, and not just choosing values for given parameters.</li>
     <li><b>Objectively graded.</b> A design grader checks that the design works and meets every constraint, then measures it on a simulator, an analytical model or real hardware.</li>
-    <li><b>Strong baselines.</b> A published baseline run from its authors’ code and, where you can, an expert-improved baseline that has never been made public.</li>
+    <li><b>Strong baselines.</b> A published baseline run from its authors’ code and, where you can, an improved baseline that you made by improving on the published design and that has never been made public.</li>
     <li><b>Held-out workloads.</b> Workloads for development, and separate workloads the agent never sees, used only for scoring.</li>
     <li><b>Hard for today’s agents.</b> Tasks that the best agents cannot yet solve reliably show where they still fall short.</li>
   </ul>
-  <p>Tasks are written by researchers who work in the task’s area.</p>
+  <p>Task authors write tasks in their own research area.</p>
 
   <h2>How ArchEval Infrastructure helps</h2>
-  <p>You define the architecture content: the specification, the tools, the workloads, the baselines and how a design is graded. Coding agents build the task code from your plan, one draft at a time. Every draft goes through checks for information leaks, hints and reward-hacking loopholes, and you decide which draft becomes the task. In ArchEval v1, the median task needed 3 to 13 hours of expert time. Tasks use the Harbor task format.</p>
+  <p>You define the architecture content: the specification, the tools, the workloads, the baselines and how a design is graded. Coding agents build the task code from your plan, one draft at a time. Every draft goes through checks for information leaks, hints and reward-hacking loopholes, and you decide which draft becomes the task. In ArchEval v1, the median task needed 3 to 13 hours of the task author’s time. Tasks use the Harbor task format.</p>
 
   <h2>Why contribute?</h2>
   <ul>
@@ -76,7 +76,6 @@
 <script>
 (function () {
   const D = window.ARCHEVAL;
-  document.querySelectorAll("a.a2").forEach(a => a.href = D.arch2);
   document.getElementById("areas").innerHTML = D.areas.map(a => `<span>${a.name}</span>`).join("");
   document.getElementById("releases").innerHTML = D.releases.map((r, i) =>
     `<div class="release${i === 1 ? " current" : ""}"><span class="rn">${r.name}</span><span class="rs">${r.status === "TBD" ? '<span class="tbd">TBD</span>' : r.status}</span><p>${r.text}${r.link ? ` <a href="${r.link}">arXiv</a>` : ""}</p></div>`).join("");

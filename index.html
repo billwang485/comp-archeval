@@ -3,30 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ArchEval: AI agents as computer architects</title>
-<meta name="description" content="ArchEval is a benchmark for evaluating AI agents on computer architecture design: 15 tasks in 10 areas, scored against published and expert-improved designs on held-out workloads.">
+<title>ArchEval: Evaluating AI Agents on Open-Ended Computer Architecture Design</title>
+<meta name="description" content="ArchEval is a benchmark for evaluating AI agents on computer architecture design: 15 tasks in 10 areas, scored against published and improved designs on held-out workloads.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A4561F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="leaderboard">
 <main>
   <section class="hero">
-    <div class="wrap">
-      <h1>ARCHEVAL <span class="v">v1</span></h1>
-      <p class="tag">A benchmark for evaluating AI agents on computer architecture design, inspired by the <a id="arch2" href="#">Architecture 2.0</a> vision</p>
-      <div class="btns">
-        <a class="btn primary" href="run.html">Run the benchmark &gt;_</a>
-        <a class="btn" href="tasks.html">View the tasks</a>
-        <a class="btn" href="contribute.html">Contribute a task +</a>
-        <a class="btn" href="run.html#citation">Cite the benchmark</a>
+    <div class="wrap overview">
+      <div>
+        <h1>ARCHEVAL <span class="v">v1</span></h1>
+        <p class="tag">A benchmark for evaluating AI agents on computer architecture design, inspired by the <a id="arch2" href="#">Architecture 2.0</a> vision</p>
+        <p>ArchEval-Bench has fifteen design tasks in ten areas of computer architecture. In each task, the agent hands in a working design, and a design grader compares it on held-out workloads with a published baseline and, on most tasks, an improved baseline that no agent can have seen.</p>
+        <div class="btns">
+          <a class="btn primary" href="run.html">Run the benchmark &gt;_</a>
+          <a class="btn" href="tasks.html">View the tasks</a>
+          <a class="btn" href="contribute.html">Contribute a task +</a>
+          <a class="btn" href="run.html#citation">Cite</a>
+        </div>
+        <p class="community-line">A community effort by <a href="contributors.html">22 researchers at seven universities and Google</a></p>
+        <div class="leads" id="leads"></div>
       </div>
-      <p class="community-line">A community effort by <a href="contributors.html">22 researchers at seven universities and Google</a></p>
+      <div class="package" aria-label="The 15 tasks of ArchEval v1, grouped by area. Select a block to see its task.">
+        <div class="pads h t"></div><div class="pads h b"></div><div class="pads v l"></div><div class="pads v r"></div>
+        <div class="die" id="die"></div>
+      </div>
     </div>
   </section>
 
-  <div class="wrap">
+  <section class="wrap">
+    <h2 class="sec-head" id="leaderboard">Leaderboard</h2>
     <div class="areas-bar" id="areas" role="group" aria-label="Filter by area"></div>
 
     <div class="board">
@@ -34,14 +43,14 @@
         <span class="board-title" id="board-title"></span>
         <div class="views" role="group" aria-label="View">
           <button data-view="ranking" aria-pressed="true">Ranking</button>
-          <button data-view="pareto" aria-pressed="false">Pareto</button>
-          <button data-view="matrix" aria-pressed="false">Matrix</button>
+          <button data-view="pareto" aria-pressed="false">Cost</button>
+          <button data-view="matrix" aria-pressed="false">Every run</button>
         </div>
       </div>
       <div class="board-body" id="board"></div>
       <div class="board-foot" id="foot"></div>
     </div>
-  </div>
+  </section>
 </main>
 
 <script src="assets/data.js"></script>
@@ -50,18 +59,23 @@
 (function () {
   const D = window.ARCHEVAL, AE = window.AE;
   document.getElementById("arch2").href = D.arch2;
-  const state = { area: "all", view: "ranking", sort: "win" };
-  const tasksWithRuns = D.tasks.filter(t => t.runs);
 
-  /* ---------- area chips ---------- */
+  /* ---------- hero ---------- */
+  document.getElementById("leads").innerHTML = D.leads.map(l =>
+    `<span class="lead ${l.serif ? "serif" : "sans"}"><img src="${l.logo}" alt=""><span style="color:${l.color}">${l.short}</span></span>`).join("");
+  AE.die(document.getElementById("die"), "tasks.html");
+
+  /* ---------- leaderboard ---------- */
+  const q = new URLSearchParams(location.search);
+  const state = { area: "all", view: ["ranking", "pareto", "matrix"].includes(q.get("view")) ? q.get("view") : "ranking", sort: "win", open: new Set() };
+  document.querySelectorAll(".views button").forEach(x => x.setAttribute("aria-pressed", x.dataset.view === state.view));
+  const dag = a => a.later ? '<sup class="dag">†</sup>' : "";
+
   const areasEl = document.getElementById("areas");
   const chips = [{ id: "all", name: "All areas" }, ...D.areas];
-  areasEl.innerHTML = chips.map(a => {
-    const has = a.id === "all" || tasksWithRuns.some(t => t.area === a.id);
-    return `<button class="chip" data-area="${a.id}" aria-pressed="${a.id === "all"}" ${has ? "" : "disabled title=\"No per-run results reported for this area yet\""}>${a.name}</button>`;
-  }).join("");
+  areasEl.innerHTML = chips.map(a => `<button class="chip" data-area="${a.id}" aria-pressed="${a.id === "all"}">${a.name}</button>`).join("");
   areasEl.addEventListener("click", e => {
-    const b = e.target.closest("button[data-area]"); if (!b || b.disabled) return;
+    const b = e.target.closest("button[data-area]"); if (!b) return;
     state.area = b.dataset.area;
     areasEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
     render();
@@ -73,106 +87,95 @@
     render();
   });
 
-  /* ---------- per-area numbers from per-run outcomes ---------- */
+  /* Per-area numbers from the per-run outcomes. Beat-Pub counts only tasks with a published baseline,
+     Beat-Improved only tasks with an improved baseline, as in Table 6. */
   function areaStats(agentId) {
-    const ts = tasksWithRuns.filter(t => t.area === state.area);
-    let runs = 0, correct = 0, pubRuns = 0, pub = 0, exp = 0;
-    ts.forEach(t => {
-      const hasPub = !/^Expert-improved$/.test(t.baselines);
-      [...t.runs[agentId]].forEach(r => {
-        runs++; if (r !== "X") correct++; if (r === "E") exp++;
-        if (hasPub) { pubRuns++; if (r === "E" || r === "P") pub++; }
-      });
-    });
+    const ts = D.tasks.filter(t => t.area === state.area);
+    let runs = 0, correct = 0, pubN = 0, pub = 0, impN = 0, imp = 0;
+    ts.forEach(t => [...t.runs[agentId]].forEach(r => {
+      runs++; if (r !== "X") correct++;
+      if (t.pub) { pubN++; if (r === "I" || r === "P") pub++; }
+      if (t.imp) { impN++; if (r === "I") imp++; }
+    }));
     const pct = (a, b) => b ? Math.round(100 * a / b) : null;
-    return { correct: pct(correct, runs), pub: pct(pub, pubRuns), expert: pct(exp, runs),
-             counts: { correct: `${correct}/${runs}`, pub: pubRuns ? `${pub}/${pubRuns}` : "n/a", expert: `${exp}/${runs}` }, ntask: ts.length };
+    return { correct: pct(correct, runs), pub: pct(pub, pubN), imp: pct(imp, impN),
+             counts: { correct: `${correct}/${runs}`, pub: pubN ? `${pub}/${pubN}` : null, imp: impN ? `${imp}/${impN}` : null } };
   }
-
-  function rows() {
-    return D.agents.map(a => state.area === "all" ? { a, s: a } : { a, s: areaStats(a.id) });
-  }
+  const rows = () => D.agents.map(a => state.area === "all" ? { a, s: a } : { a, s: areaStats(a.id) });
 
   /* ---------- ranking ---------- */
-  const cols = [
-    ["win", "Pairwise win rate"], ["expert", "Beat expert"], ["pub", "Beat published"], ["correct", "Correct"],
-    ["hours", "Hours / run"], ["usd", "Cost / run"],
-  ];
+  function bar(v, ci) {
+    return `<div class="wbar big"><span class="f" style="width:${v}%"></span>${ci != null ? `<span class="ci" style="left:${Math.max(0, v - ci)}%;width:${Math.min(100, v + ci) - Math.max(0, v - ci)}%"></span>` : ""}</div>`;
+  }
   function ranking() {
     const all = state.area === "all";
-    let rs = rows();
-    const key = all ? state.sort : (["win", "hours", "usd"].includes(state.sort) ? "expert" : state.sort);
-    const asc = key === "hours" || key === "usd";
-    rs.sort((x, y) => {
-      const vx = x.s[key] ?? x.a[key], vy = y.s[key] ?? y.a[key];
-      return asc ? vx - vy : (vy - vx) || (y.s.pub - x.s.pub);
-    });
-    const th = (k, label, cls = "") => `<th class="${cls}"${k === key ? ' aria-sort="' + (asc ? "ascending" : "descending") + '"' : ""}><button data-sort="${k}">${label}${k === key ? (asc ? " ↑" : " ↓") : ""}</button></th>`;
-    let h = `<table class="rank"><thead><tr><th>#</th><th>Model</th><th>Agent</th>
-      <th>${["correct", "pub", "expert"].map(k => `<button data-sort="${k}" style="all:unset;cursor:pointer;${k === key ? "color:var(--ink)" : ""}">${{ correct: "Correct", pub: "Pub.", expert: "Expert" }[k]}${k === key ? " ↓" : ""}</button>`).join(" / ")}</th>
-      ${th("win", "Win rate")}${th("hours", "Hours", "n")}<th class="n">Tokens in/out</th>${th("usd", "Cost", "n")}</tr></thead><tbody>`;
+    const key = all ? state.sort : "imp";
+    const val = s => s[key] == null ? -1 : s[key];
+    const rs = rows().sort((x, y) => (val(y.s) - val(x.s)) || ((y.s.pub || 0) - (x.s.pub || 0)) || (y.a.win - x.a.win));
+    const th = (k, label) => `<th${k === key ? ' aria-sort="descending"' : ""}><button data-sort="${k}"${!all ? " disabled" : ""}>${label}${k === key ? " ↓" : ""}</button></th>`;
+    let h = `<table class="rank simple"><thead><tr><th>#</th><th>Model</th><th>Harness</th>${th("win", "Head-to-head win rate")}${th("imp", "Beat-Improved")}<th class="n"></th></tr></thead><tbody>`;
     rs.forEach(({ a, s }, i) => {
-      const nums = all
-        ? `<b>${s.correct}%</b> / <b>${s.pub}%</b> / <b>${s.expert}%</b>`
-        : `<b>${s.counts.correct}</b> / <b>${s.counts.pub}</b> / <b>${s.counts.expert}</b>`;
-      const tipText = all
-        ? `${a.model}: correct ${s.correct}% ±${a.correctCI}, beat published ${s.pub}% ±${a.pubCI}, beat expert ${s.expert}% ±${a.expertCI}`
-        : `${a.model} in ${AE.areaName(state.area)}: correct ${s.counts.correct} runs, beat published ${s.counts.pub}, beat expert ${s.counts.expert}`;
-      h += `<tr>
-        <td>${i + 1}</td>
-        <td>${a.model} <span class="eff">(${a.effort})</span></td>
-        <td>${a.harness}</td>
-        <td><div class="ladder-cell" tabindex="0" data-tip="${tipText}">
-          <div class="ladder"><span class="lc" style="width:${s.correct}%"></span><span class="lp" style="width:${s.pub ?? 0}%"></span><span class="le" style="width:${s.expert}%"></span></div>
-          <span class="ladder-nums">${nums}</span></div></td>
-        <td>${all ? `<div class="wcell" tabindex="0" data-tip="${a.model}: pairwise win rate ${a.win}% ±${a.winCI}"><span class="wtxt"><b>${a.win}%</b> <span class="pm">±${a.winCI}</span></span>
-          <div class="wbar"><span class="f" style="width:${a.win}%"></span><span class="ci" style="left:${a.win - a.winCI}%;width:${2 * a.winCI}%"></span></div></div>` : '<span class="pm">n/a</span>'}</td>
-        <td class="n">${all ? a.hours.toFixed(1) : '<span class="pm">n/a</span>'}</td>
-        <td class="n">${all ? `${a.inTokM}M / ${a.outTokK}K` : '<span class="pm">n/a</span>'}</td>
-        <td class="n">${all ? "$" + a.usd : '<span class="pm">n/a</span>'}</td></tr>`;
+      const open = state.open.has(a.id);
+      const win = all ? `<span class="wtxt"><b>${a.win}%</b> <span class="pm">±${a.winCI}</span></span>${bar(a.win, a.winCI)}` : '<span class="pm">full benchmark only</span>';
+      const imp = all
+        ? `<span class="wtxt"><b>${s.imp}%</b> <span class="pm">±${a.impCI}</span></span>${bar(s.imp, a.impCI)}`
+        : s.imp == null ? '<span class="pm">no improved baseline in this area</span>'
+        : `<span class="wtxt"><b>${s.imp}%</b> <span class="pm">${s.counts.imp}</span></span>${bar(s.imp)}`;
+      h += `<tr class="main${open ? " is-open" : ""}" data-id="${a.id}">
+        <td>${i + 1}</td><td>${a.model}${dag(a)} <span class="eff">(${a.effort})</span></td><td>${a.harness}</td>
+        <td><div class="wcell">${win}</div></td><td><div class="wcell">${imp}</div></td>
+        <td class="n"><button class="more" aria-expanded="${open}" aria-controls="d-${a.id}">${open ? "Hide" : "Details"}</button></td></tr>`;
+      if (open) {
+        const det = all
+          ? [["Correct", `${a.correct}% ±${a.correctCI}`], ["Beat-Pub", `${a.pub}% ±${a.pubCI}`], ["Beat-Improved", `${a.imp}% ±${a.impCI}`],
+             ["Hours per run", `${a.hours.toFixed(1)} ±${a.hoursCI}`], ["Tokens per run", `${a.inTokM}M in / ${a.outTokK}K out`], ["USD per run", `$${a.usd} ±${a.usdCI}`]]
+          : [["Correct", s.counts.correct + " runs"], ["Beat-Pub", s.counts.pub ? s.counts.pub + " runs" : "no published baseline"], ["Beat-Improved", s.counts.imp ? s.counts.imp + " runs" : "no improved baseline"]];
+        h += `<tr class="detail" id="d-${a.id}"><td></td><td colspan="5"><dl class="det">${det.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+          <a href="#" class="tomatrix">See every run of every agent</a></td></tr>`;
+      }
     });
-    h += "</tbody></table>";
-    return h;
+    return h + "</tbody></table>";
   }
 
-  /* ---------- pareto ---------- */
+  /* ---------- cost ---------- */
   function pareto() {
-    return `<div class="pareto-wrap"><svg id="pareto" role="img" aria-label="Pairwise win rate against cost per run"></svg>
-      <div><p>Each point is one agent: its cost per run in USD against its pairwise win rate over all tasks. The dashed line joins the agents for which no other agent is both cheaper and better.</p>
-      <p>GPT-6.1 Sol comes close to Opus 5.5 at about a third of the cost per run. One full evaluation of the four agents takes about 910 agent-hours and 3,400 USD at list prices.</p></div></div>`;
+    return `<div class="pareto-wrap"><svg id="pareto" role="img" aria-label="Head-to-head win rate against USD per run"></svg>
+      <div><p>Each point is one agent: its mean cost per run in USD against its head-to-head win rate over all fifteen tasks. The dashed line joins the agents for which no other agent is both cheaper and better.</p>
+      <p>Higher cost per run does not mean better results. Gemini 4 Neon has the highest win rate at about four fifths of the cost of Opus 5.5, and Gemini 4 Carbon costs the most and ranks third. GPT-6.1 Sol lies on the line mainly because its tokens cost less.</p></div></div>`;
   }
   function drawPareto() {
     const svg = document.getElementById("pareto"); if (!svg) return;
-    const W = Math.max(320, Math.round(svg.getBoundingClientRect().width)), H = Math.round(Math.min(W * 0.62, 400));
+    const W = Math.max(300, Math.round(svg.getBoundingClientRect().width)), H = Math.round(Math.min(W * 0.66, 420));
+    const small = W < 520;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
-    const m = { l: 56, r: 16, t: 16, b: 52 }, xMax = 40, yMax = 100;
+    const m = { l: 56, r: 16, t: 16, b: 52 }, xMax = 50, yMax = 100;
     const x = v => m.l + v / xMax * (W - m.l - m.r), y = v => H - m.b - v / yMax * (H - m.t - m.b);
     const ns = "http://www.w3.org/2000/svg";
     const el = (t, at, tx) => { const n = document.createElementNS(ns, t); for (const k in at) n.setAttribute(k, at[k]); if (tx != null) n.textContent = tx; svg.appendChild(n); return n; };
     for (let v = 0; v <= 100; v += 25) { el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v ? "#ECEFF2" : "#C9CED5" }); el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end", "font-size": 12, fill: "#566170" }, v + "%"); }
-    for (let v = 0; v <= 40; v += 10) el("text", { x: x(v), y: H - m.b + 20, "text-anchor": "middle", "font-size": 12, fill: "#566170" }, "$" + v);
-    el("text", { x: (m.l + W - m.r) / 2, y: H - 8, "text-anchor": "middle", "font-size": 12.5, fill: "#18212E" }, "COST PER RUN (USD)");
-    el("text", { x: 14, y: (m.t + H - m.b) / 2, "text-anchor": "middle", "font-size": 12.5, fill: "#18212E", transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})` }, "PAIRWISE WIN RATE");
+    for (let v = 0; v <= xMax; v += 10) el("text", { x: x(v), y: H - m.b + 20, "text-anchor": "middle", "font-size": 12, fill: "#566170" }, "$" + v);
+    el("text", { x: (m.l + W - m.r) / 2, y: H - 8, "text-anchor": "middle", "font-size": 12.5, fill: "#18212E" }, "USD PER RUN");
+    el("text", { x: 14, y: (m.t + H - m.b) / 2, "text-anchor": "middle", "font-size": 12.5, fill: "#18212E", transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})` }, "HEAD-TO-HEAD WIN RATE");
     const A = D.agents;
     const front = A.filter(a => !A.some(b => b !== a && b.usd <= a.usd && b.win >= a.win && (b.usd < a.usd || b.win > a.win))).sort((a, b) => a.usd - b.usd);
     el("polyline", { points: front.map(a => `${x(a.usd)},${y(a.win)}`).join(" "), fill: "none", stroke: "#A4561F", "stroke-width": 2, "stroke-dasharray": "6 5" });
-    const lab = { opus: [0, -14, "end"], gpt: [10, 22, "start"], argon: [10, 5, "start"], flash: [10, 5, "start"] };
+    const lab = { neon: [-11, 5, "end"], opus: [11, 5, "start"], carbon: [-11, 5, "end"], gpt: [11, 5, "start"], argon: [11, 5, "start"], flash: [11, 5, "start"] };
     A.forEach(a => {
       el("line", { x1: x(a.usd), x2: x(a.usd), y1: y(a.win - a.winCI), y2: y(a.win + a.winCI), stroke: "#8D96A2", "stroke-width": 1.5 });
       const c = el("circle", { cx: x(a.usd), cy: y(a.win), r: 6.5, fill: front.includes(a) ? "#A4561F" : "#8D96A2", stroke: "#fff", "stroke-width": 2, tabindex: 0 });
       AE.tipOn(c, `${a.model} (${a.harness}): ${a.win}% ±${a.winCI} win rate, $${a.usd} per run`);
-      const [dx, dy, an] = lab[a.id] || [10, 5, "start"];
-      el("text", { x: x(a.usd) + dx, y: y(a.win) + dy, "text-anchor": an, "font-size": 12.5, fill: "#18212E" }, a.model);
+      const [dx, dy, an] = lab[a.id] || [11, 5, "start"];
+      el("text", { x: x(a.usd) + dx, y: y(a.win) + dy, "text-anchor": an, "font-size": 12.5, fill: "#18212E" }, small ? a.short : a.model);
     });
   }
 
-  /* ---------- matrix ---------- */
+  /* ---------- every run ---------- */
   function matrix() {
-    const ts = tasksWithRuns.filter(t => state.area === "all" || t.area === state.area);
+    const ts = D.tasks.filter(t => state.area === "all" || t.area === state.area);
     const ag = [...D.agents].sort((a, b) => b.win - a.win);
-    let h = `<table class="matrix"><thead><tr><th class="agent">Model / Agent</th>${ts.map(t => `<th class="task"><div><a href="tasks.html#${t.id}">${t.name}</a></div></th>`).join("")}</tr></thead><tbody>`;
+    let h = `<table class="matrix"><thead><tr><th class="agent">Model / Harness</th>${ts.map(t => `<th class="task"><div><a href="tasks.html#${t.id}">${t.name}</a></div></th>`).join("")}</tr></thead><tbody>`;
     ag.forEach(a => {
-      h += `<tr><td class="agent">${a.model}<span class="h">${a.harness}</span></td>`;
+      h += `<tr><td class="agent">${a.model}${dag(a)}<span class="h">${a.harness}</span></td>`;
       ts.forEach(t => {
         h += `<td class="cell"><div class="runs">${[...t.runs[a.id]].map((r, i) =>
           `<span class="run ${r}" tabindex="0" data-tip="${a.model} on ${t.name}, run ${i + 1}: ${AE.runLabel[r]}"></span>`).join("")}</div></td>`;
@@ -184,27 +187,29 @@
 
   /* ---------- render ---------- */
   const board = document.getElementById("board"), foot = document.getElementById("foot"), title = document.getElementById("board-title");
+  const later = "† Ran later than the other four agents, on a newer release of Antigravity; its USD uses third-party list prices.";
+  const laterBoth = "Gemini 4 Neon and Gemini 4 Carbon ran later than the other four agents, on a newer release of Antigravity; their USD uses third-party list prices.";
   function render() {
     const inArea = D.tasks.filter(t => state.area === "all" || t.area === state.area);
-    const withRuns = inArea.filter(t => t.runs).length;
-    const perRun = state.view === "matrix" || (state.view === "ranking" && state.area !== "all");
-    const taskTxt = perRun && withRuns < inArea.length ? `${withRuns} of ${inArea.length} tasks` : `${inArea.length} task${inArea.length > 1 ? "s" : ""}`;
     const where = state.area === "all" ? "" : ` / ${AE.areaName(state.area)}`;
-    title.innerHTML = `<b>ArchEval ${D.version}</b> ${{ ranking: "leaderboard", pareto: "cost and quality", matrix: "task matrix" }[state.view]}${where} / <a href="tasks.html">${taskTxt}</a>`;
+    title.innerHTML = `<b>ArchEval ${D.version}</b> ${{ ranking: "leaderboard", pareto: "cost per run", matrix: "every run" }[state.view]}${where} / <a href="tasks.html">${inArea.length} task${inArea.length > 1 ? "s" : ""}</a>`;
     if (state.view === "ranking") {
       board.innerHTML = ranking();
-      foot.innerHTML = `<span class="key"><span class="sw" style="background:#D9DEE4"></span>correct</span><span class="key"><span class="sw" style="background:var(--p)"></span>beats the published baseline</span><span class="key"><span class="sw" style="background:var(--e)"></span>beats the expert-improved baseline</span>`
-        + (state.area === "all"
-          ? `<br>Correct / Pub. / Expert: share of runs that are correct, beat the published baseline, and beat the expert-improved baseline. Win rate: chance that a run beats a run of another agent on the same task. Hours and cost are per run. Four agents, three runs per task. Beat published counts the 13 tasks with a published baseline, beat expert the 12 with an expert-improved one. ± is the half-width of the 95% interval when tasks are resampled.`
-          : `<br>Run counts on the tasks in this area that report per-run results. Win rate, tokens and cost are reported for the full benchmark only.`);
+      foot.innerHTML = state.area === "all"
+        ? `Head-to-head win rate: the chance that a run of an agent beats a run of another agent on the same task, averaged over the fifteen tasks and the other five agents. Differences under 1% count as ties, worth half a win, and the rate changes when agents are added. Beat-Improved: the share of runs that are correct and beat every baseline, over the 12 tasks with an improved baseline. ± is the half-width of the 95% interval when each task's runs are resampled. Open Details for correctness, Beat-Pub and cost.<br>${later}`
+        : `Run counts on the tasks in this area. The head-to-head win rate is reported for the full benchmark only.`;
       board.querySelectorAll("button[data-sort]").forEach(b => b.addEventListener("click", () => { state.sort = b.dataset.sort; render(); }));
+      board.querySelectorAll("button.more").forEach(b => b.addEventListener("click", () => {
+        const id = b.closest("tr").dataset.id; state.open.has(id) ? state.open.delete(id) : state.open.add(id); render();
+      }));
+      board.querySelectorAll("a.tomatrix").forEach(l => l.addEventListener("click", e => { e.preventDefault(); document.querySelector('.views button[data-view="matrix"]').click(); }));
     } else if (state.view === "pareto") {
       board.innerHTML = pareto(); drawPareto();
-      foot.innerHTML = "Vertical lines show the 95% interval of the win rate. Cost and win rate are over the full benchmark, so the area filter does not change this view.";
+      foot.innerHTML = `Vertical lines show the 95% interval of the win rate. Cost and win rate are over the full benchmark, so the area filter does not change this view.<br>${laterBoth}`;
     } else {
       board.innerHTML = matrix();
-      foot.innerHTML = `<span class="key"><span class="run E"></span>beats the expert-improved baseline</span><span class="key"><span class="run P"></span>beats only the published baseline</span><span class="key"><span class="run"></span>beats neither</span><span class="key"><span class="run X"></span>incorrect</span>`
-        + `<br>Each square is one run. Tasks run from easier to harder. Three tasks are not shown because the paper does not report their per-run results.`;
+      foot.innerHTML = ["I", "P", "N", "C", "X"].map(r => `<span class="key"><span class="run ${r}"></span>${AE.runLabel[r]}</span>`).join("")
+        + `<br>Each square is one run. Tasks go from most to fewest baselines beaten per run; the last three have no improved baseline. Select a task name to see its baselines.<br>${later}`;
     }
     board.querySelectorAll("[data-tip]").forEach(e => AE.tipOn(e, e.dataset.tip));
   }

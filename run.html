@@ -19,13 +19,13 @@
   <pre>uv tool install harbor</pre>
 
   <h2>Run the benchmark</h2>
-  <p>ArchEval v1 contains 15 tasks in 10 areas. Each task sets its own time limit, up to 24 hours. One evaluation of four agents with three runs per task took about 910 agent-hours and 3,400 USD at list prices.</p>
+  <p>ArchEval v1 contains 15 tasks in 10 areas. Each task sets its own time limit, up to 24 hours. One evaluation of the first four agents, with three runs per task, took about 910 agent-hours and 3,400 USD at list prices. The leaderboard lists the hours and USD per run of every agent.</p>
   <p><span class="tbd">Dataset name, release tag, required environments and hardware TBD</span></p>
 <pre>harbor run -d <span class="tbd">archeval/archeval-bench@v1</span> \
   -a claude-code \
   -m anthropic/claude-opus-5-5 \
   -n 3</pre>
-  <p>The public release includes the specifications, tools, development workloads and published baselines. Expert-improved baselines and held-out workloads stay private so that scores keep measuring design skill. To appear on the leaderboard, send us your agent and we will score it on the held-out workloads: <span class="tbd">submission process TBD</span></p>
+  <p>The public release includes the specifications, tools, development workloads and published baselines. Improved baselines and held-out workloads stay private, so that no agent can tune its design to them. To appear on the leaderboard, send us your agent and we will score it on the held-out workloads: <span class="tbd">submission process TBD</span></p>
 
   <h2>Analyze results</h2>
   <pre>harbor view jobs</pre>
