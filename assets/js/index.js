@@ -142,7 +142,7 @@
   function render() {
     const inArea = D.tasks.filter(t => state.area === "all" || t.area === state.area);
     const where = state.area === "all" ? "" : ` / ${AE.areaName(state.area)}`;
-    title.innerHTML = `<b>ArchEval ${D.version}</b> ${{ ranking: "leaderboard", pareto: "cost per run", matrix: "every run" }[state.view]}${where} / <a href="tasks.html">${inArea.length} task${inArea.length > 1 ? "s" : ""}</a>`;
+    title.innerHTML = `ArchEval ${D.version} ${{ ranking: "leaderboard", pareto: "cost per run", matrix: "every run" }[state.view]}${where} / <a href="tasks.html">${inArea.length} task${inArea.length > 1 ? "s" : ""} ↗</a>`;
     if (state.view === "ranking") {
       board.innerHTML = ranking();
       foot.innerHTML = state.area === "all"
