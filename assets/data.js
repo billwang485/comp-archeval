@@ -130,7 +130,7 @@ window.ARCHEVAL = {
     { name: "ArchEval v0.5", status: "Released July 2026",
       text: "First preprint and workshop release.", link: "https://arxiv.org/abs/2607.03601" },
     { name: "ArchEval v1", status: "Current release",
-      text: "15 tasks in 10 areas, written by eight PhD students from seven universities. Six agents evaluated three times on every task." },
+      text: "15 tasks in 10 areas, written by PhD students from six universities. Six agents evaluated three times on every task." },
     { name: "Next release", status: "TBD",
       text: "Open for new tasks from the community. Timeline to be announced." },
   ],
