@@ -315,3 +315,10 @@ img.wm { display: block; width: auto; flex: none; }
 .people img.badge { height: 15px; width: auto; flex: none; margin-top: -2px; }
 .people div { padding: 13px 14px; }
 .lead-box .leads.small { margin-top: 0; }
+
+/* announcements: one block per announcement, newest first */
+.news { border: 1px solid var(--line); padding: 24px 26px 26px; margin: 20px 0 0; }
+.news .when { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; color: var(--accent-ink); }
+article .news h2 { margin: 0 0 10px; padding: 0; border: 0; font-size: 24px; font-weight: 600; letter-spacing: -.03em; text-transform: none; }
+.news p { margin: 0 0 16px; }
+.btns.left { justify-content: flex-start; }

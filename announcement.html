@@ -5,63 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Announcing ArchEval v1 | ArchEval</title>
+<title>Announcements | ArchEval</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261205q">
+<link rel="stylesheet" href="assets/style.css?v=20261205r">
 </head>
 <body data-page="announcement">
 <main>
 <article class="narrow">
-  <div class="page-head"><h1>Announcing ArchEval <span class="v">v1</span></h1></div>
+  <div class="page-head"><h1>Announcements</h1></div>
 
-  <p>Coding agents now write code, fix bugs and resolve issues in real software repositories, and architecture researchers have begun to use them for design. An architecture design must do more than work: it has to beat strong existing designs within a fixed area, power or storage budget, on workloads that it was not tuned for. ArchEval v1 asks whether AI agents can produce designs as strong as the best known designs, or only correct ones.</p>
-  <p>ArchEval v1 has two parts. <b>ArchEval Infrastructure</b> helps task authors turn an architecture problem into a task and runs agents on it. <b>ArchEval-Bench</b> is the set of fifteen tasks built with it, in ten areas from branch prediction to quantum compilation.</p>
+  <section class="news">
+    <p class="when">December 2026</p>
+    <h2>ArchEval v1 is released</h2>
+    <p>ArchEval v1 has fifteen design tasks in ten areas of computer architecture, written by nine PhD students from six universities. We evaluated six agents on every task, three runs each. No agent beats the improved baseline in more than half of its runs.</p>
+    <div class="btns left">
+      <a class="btn" href="index.html#arena">See the arena <span class="i">→</span></a>
+      <a class="btn" href="results.html">Full results <span class="i">→</span></a>
+      <a class="btn" href="about.html">How ArchEval works <span class="i">→</span></a>
+    </div>
+  </section>
 
+  <section class="news">
+    <p class="when">December 2026</p>
+    <h2>Call for task contributions</h2>
+    <p>The next release of ArchEval is open to new tasks from computer architecture researchers. A task is a real design problem from your own research, with a published baseline and held-out workloads. The timeline will be announced.</p>
+    <div class="btns left">
+      <a class="btn" href="contribute.html">Contribute a task <span class="i">+</span></a>
+    </div>
+  </section>
 
-  <h2>Today’s agents are better coders than architects</h2>
-  <p>Agents produce correct designs in most runs and beat the published baseline in up to two thirds of their runs, but no agent beats the improved baseline in more than half of its runs. See the <a href="index.html#arena">arena</a> for the ranking and the <a href="results.html">results</a> for every number and every run.</p>
+  <section class="news">
+    <p class="when">December 2026</p>
+    <h2>The ArchEval v1 paper is coming to arXiv</h2>
+    <p>The paper, “Evaluating AI Agents on Open-Ended Computer Architecture Design”, will be posted soon. Until then, please cite ArchEval v0.5.</p>
+    <div class="btns left">
+      <a class="btn" href="run.html#citation">Cite the benchmark <span class="i">”</span></a>
+    </div>
+  </section>
 
-  <h2>How a task works</h2>
-  <p>A task author defines five elements: the specification, the tools, the workloads, the baselines and the design grader. Coding agents then build the task from the task author’s plan, one draft at a time, under checks before and after trial runs, and the task author decides which draft becomes the task. The median task needed 3 to 13 hours of the task author’s time.</p>
-  <p>During evaluation, each agent works in its own container with the simulators or hardware the task needs. It cannot reach the design grader or the held-out workloads. The grader first checks that the design works and meets every constraint, then compares its performance on the held-out workloads with the baselines.</p>
-  <h3>Example: 64 KB branch predictor</h3>
-  <dl class="example">
-    <dt>Specification</dt><dd>Design a conditional branch predictor in C++ for the CBP-2016 interface, within a 64 KB storage budget. Metric: MPKI. 24 hours, offline.</dd>
-    <dt>Tools</dt><dd>The CBP-2016 trace simulator with its source, and a tool that runs a design on the development traces.</dd>
-    <dt>Workloads</dt><dd>13 SPEC CPU2006 traces for development. 12 SPEC CPU2017 traces held out for scoring.</dd>
-    <dt>Baselines</dt><dd>TAGE-SC-L and MPP from the authors’ code, and two improved designs.</dd>
-    <dt>Design grader</dt><dd>Checks that the predictor builds under the task’s rules, fits 64 KB and runs every trace in time, then compares its MPKI on the held-out traces with the baselines.</dd>
-  </dl>
-
-  <h2>Two baselines, and why</h2>
-  <p>Most tasks compare the agent’s design with a well-known published design and with a stronger improved design that the task author made by improving on the published one. Published designs appear in the training data of language models, so an agent may recall them: in one run, an agent wrote TAGE-SC-L with more than 20 exact parameters before any simulation. The improved design is new, so no agent can have seen it.</p>
-
-  <h2>Checks against reward hacking</h2>
-  <p>In an early draft of the branch predictor task, a 50-line predictor scored zero mispredictions by reading each branch’s outcome before predicting it. Architecture adds a second kind of loophole: a design that scores well only because the task’s model leaves out a cost, such as area. ArchEval’s checks look for both.</p>
-  <div class="hbar" role="img" aria-label="152 loopholes: 114 closed before any agent ran, 17 closed after trial runs, 21 still open">
-    <div style="flex:114;background:var(--e)"></div><div style="flex:17;background:#D2697A"></div><div style="flex:21;background:var(--p)"></div>
-  </div>
-  <p style="font-size:15px;color:var(--ink-2)"><span class="sw" style="background:var(--e)"></span> 114 closed before any agent ran &nbsp; <span class="sw" style="background:#D2697A"></span> 17 closed after trial runs &nbsp; <span class="sw" style="background:var(--p)"></span> 21 still open in completed tasks. Five of the 180 evaluation runs of the first four agents used one of four remaining loopholes; none of these changes whether a run beats a baseline.</p>
-
-  <h2>Findings</h2>
-  <ol>
-    <li><b>Agents often beat published designs but rarely reach improved ones.</b> On the 11 tasks with both baselines, 125 of 198 runs beat the published baseline. On the 12 tasks with an improved baseline, 62 of 216 runs beat it.</li>
-    <li><b>Gemini 4 Neon and Opus 5.5 lead, and three runs per task do not settle their order.</b> When each task’s runs are resampled, Gemini 4 Neon comes first in 75% of the resamples and Opus 5.5 in 25%. Both lead the other four agents.</li>
-    <li><b>Higher cost per run does not mean better results.</b> Gemini 4 Neon has the highest head-to-head win rate at about four fifths of the cost of Opus 5.5. Gemini 4 Carbon costs the most per run and ranks third.</li>
-    <li><b>Agents tend to score lower on larger tasks.</b> The number of baselines beaten per run falls by about one for every tenfold increase in specification length or lines of task code.</li>
-    <li><b>Most loopholes were closed before any agent ran.</b> The few that agents used do not change the main results.</li>
-    <li><b>Agents rarely characterize the workloads, and they stop early.</b> Workload characterization takes at most 6% of the time on five tasks. On six tasks, the median run stops one query after its last improvement, with three quarters of its time limit unused.</li>
-    <li><b>A design-workflow prompt changes how agents work, not how often they win.</b> The prompt asks agents to recall design principles and to predict each result before simulating. GPT-6.1 Sol then needs less than half the simulator queries on two tasks, but no more runs beat the strongest baseline.</li>
-  </ol>
-  <p>Findings 4 to 7 use the 180 runs of the first four agents.</p>
-
-  <h2>What’s next</h2>
-  <p>ArchEval is a community benchmark. We are opening it to new tasks from computer architects: see the <a href="contribute.html">call for contributions</a>. The ArchEval v1 paper will be posted soon; until then, read <a href="https://arxiv.org/abs/2607.03601">ArchEval v0.5</a>, the version released in July 2026.</p>
+  <section class="news">
+    <p class="when">July 2026</p>
+    <h2>ArchEval v0.5 preprint</h2>
+    <p>The first version of ArchEval was released as a preprint, arXiv:2607.03601.</p>
+    <div class="btns left">
+      <a class="btn" href="https://arxiv.org/abs/2607.03601">Read on arXiv <span class="i">↗</span></a>
+    </div>
+  </section>
 </article>
 </main>
-<script src="assets/data.js?v=20261205q"></script>
-<script src="assets/site.js?v=20261205q"></script>
+<script src="assets/data.js?v=20261205r"></script>
+<script src="assets/site.js?v=20261205r"></script>
 </body>
 </html>
