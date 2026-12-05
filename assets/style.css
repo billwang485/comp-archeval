@@ -12,7 +12,7 @@
   --accent-bg: #FBEFF1;
   --e: #A51C30;          /* beats every baseline, including the improved one */
   --p: #EBA9B3;          /* beats the published baseline only */
-  --x: #404040;          /* not correct */
+  --x: #D11F1F;          /* not correct */
   --mono: "Google Sans Code", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sans: var(--mono);
   --gutter: 32px;
@@ -155,9 +155,8 @@ table.matrix { border-collapse: collapse; font-size: 13px; }
 .run.I { background: var(--e); border-color: var(--e); }
 .run.P { background: var(--p); border-color: var(--p); }
 .run.C { background: #DCE0E5; border-color: #C9CED5; }
-.run.X { border-color: #C9CED5; }
-.run.X::before, .run.X::after { content: ""; position: absolute; left: 2px; right: 2px; top: 6.5px; height: 1.5px; background: var(--x); transform: rotate(45deg); }
-.run.X::after { transform: rotate(-45deg); }
+/* not correct: a red X from corner to corner that scales with the square */
+.run.X { border-color: #E8A0A0; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.4 1.4 8.6 8.6M8.6 1.4 1.4 8.6' stroke='%23D11F1F' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 
 /* cost */
 #pareto { display: block; width: 100%; height: auto; }
