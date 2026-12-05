@@ -159,12 +159,12 @@ window.ARCHEVAL = {
   leads: [
     { name: "Harvard University", short: "Harvard", logo: "assets/logos/harvard.png", h: 40 },
     { name: "Columbia University", short: "Columbia", logo: "assets/logos/columbia.png", h: 36 },
-    { name: "Google", short: "Google", logo: "assets/logos/google.png", h: 34 },
+    { name: "Google", short: "Google", icon: "assets/logos/i-google.png", iconH: 30, logo: "assets/logos/google.png", h: 34 },
   ],
   taskInstitutions: [
     { name: "Brown University", icon: "assets/logos/i-brown.png", logo: "assets/logos/brown.png", h: 18 },
     { name: "Stanford University", icon: "assets/logos/i-stanford.png", logo: "assets/logos/stanford.png", h: 23 },
-    { name: "Massachusetts Institute of Technology", logo: "assets/logos/mit.png", h: 24 },
+    { name: "Massachusetts Institute of Technology", logo: "assets/logos/mit.png", h: 30 },
     { name: "Princeton University", icon: "assets/logos/i-princeton.png", logo: "assets/logos/princeton.png", h: 30 },
     { name: "Indiana University Bloomington", logo: "assets/logos/indiana.png", h: 25 },
   ],
