@@ -148,9 +148,10 @@ window.ARCHEVAL = {
     "Massachusetts Institute of Technology", "Princeton University", "Indiana University Bloomington", "Google",
   ],
   /* Two groups on the contributors page (owner, 2026-12-05): the task contributors, who wrote the tasks, and the
-     benchmark organizing team, which is every other author. Order within a group follows the paper. */
+     benchmark organizing team, which is every other author. The project lead is in both groups. Order within a
+     group follows the paper. */
   projectLead: "Chenyu Wang",
-  taskContributors: ["Minxing Chu", "Haebin Do", "Varun Gohil", "Haiyue Ma", "Jiahe Shi", "Genhao Zhang", "Yichong Zhang", "Yiwei Zhao"],
+  taskContributors: ["Chenyu Wang", "Minxing Chu", "Haebin Do", "Varun Gohil", "Haiyue Ma", "Jiahe Shi", "Genhao Zhang", "Yichong Zhang", "Yiwei Zhao"],
   institutionLogos: ["harvard", "columbia", "brown", "stanford", "mit", "princeton", "indiana", "google"],
   /* Harvard, Columbia and Google lead ArchEval; the other institutions are those of the task authors (owner, 2026-12-05). */
   leads: [
