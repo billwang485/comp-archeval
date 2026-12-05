@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ArchEval: Evaluating AI Agents on Open-Ended Computer Architecture Design</title>
 <meta name="description" content="ArchEval is a benchmark for evaluating AI agents on computer architecture design: 15 tasks in 10 areas, scored against published and improved designs on held-out workloads.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A4561F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261205d">
 </head>
 <body data-page="leaderboard">
 <main>
@@ -53,169 +55,8 @@
   </section>
 </main>
 
-<script src="assets/data.js"></script>
-<script src="assets/site.js"></script>
-<script>
-(function () {
-  const D = window.ARCHEVAL, AE = window.AE;
-  document.getElementById("arch2").href = D.arch2;
-
-  /* ---------- hero ---------- */
-  document.getElementById("leads").innerHTML = D.leads.map(l =>
-    `<span class="lead ${l.serif ? "serif" : "sans"}"><img src="${l.logo}" alt=""><span style="color:${l.color}">${l.short}</span></span>`).join("");
-  AE.die(document.getElementById("die"), "tasks.html");
-
-  /* ---------- leaderboard ---------- */
-  const q = new URLSearchParams(location.search);
-  const state = { area: "all", view: ["ranking", "pareto", "matrix"].includes(q.get("view")) ? q.get("view") : "ranking", sort: "win", open: new Set() };
-  document.querySelectorAll(".views button").forEach(x => x.setAttribute("aria-pressed", x.dataset.view === state.view));
-  const dag = a => a.later ? '<sup class="dag">†</sup>' : "";
-
-  const areasEl = document.getElementById("areas");
-  const chips = [{ id: "all", name: "All areas" }, ...D.areas];
-  areasEl.innerHTML = chips.map(a => `<button class="chip" data-area="${a.id}" aria-pressed="${a.id === "all"}">${a.name}</button>`).join("");
-  areasEl.addEventListener("click", e => {
-    const b = e.target.closest("button[data-area]"); if (!b) return;
-    state.area = b.dataset.area;
-    areasEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    render();
-  });
-  document.querySelector(".views").addEventListener("click", e => {
-    const b = e.target.closest("button[data-view]"); if (!b) return;
-    state.view = b.dataset.view;
-    document.querySelectorAll(".views button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    render();
-  });
-
-  /* Per-area numbers from the per-run outcomes. Beat-Pub counts only tasks with a published baseline,
-     Beat-Improved only tasks with an improved baseline, as in Table 6. */
-  function areaStats(agentId) {
-    const ts = D.tasks.filter(t => t.area === state.area);
-    let runs = 0, correct = 0, pubN = 0, pub = 0, impN = 0, imp = 0;
-    ts.forEach(t => [...t.runs[agentId]].forEach(r => {
-      runs++; if (r !== "X") correct++;
-      if (t.pub) { pubN++; if (r === "I" || r === "P") pub++; }
-      if (t.imp) { impN++; if (r === "I") imp++; }
-    }));
-    const pct = (a, b) => b ? Math.round(100 * a / b) : null;
-    return { correct: pct(correct, runs), pub: pct(pub, pubN), imp: pct(imp, impN),
-             counts: { correct: `${correct}/${runs}`, pub: pubN ? `${pub}/${pubN}` : null, imp: impN ? `${imp}/${impN}` : null } };
-  }
-  const rows = () => D.agents.map(a => state.area === "all" ? { a, s: a } : { a, s: areaStats(a.id) });
-
-  /* ---------- ranking ---------- */
-  function bar(v, ci) {
-    return `<div class="wbar big"><span class="f" style="width:${v}%"></span>${ci != null ? `<span class="ci" style="left:${Math.max(0, v - ci)}%;width:${Math.min(100, v + ci) - Math.max(0, v - ci)}%"></span>` : ""}</div>`;
-  }
-  function ranking() {
-    const all = state.area === "all";
-    const key = all ? state.sort : "imp";
-    const val = s => s[key] == null ? -1 : s[key];
-    const rs = rows().sort((x, y) => (val(y.s) - val(x.s)) || ((y.s.pub || 0) - (x.s.pub || 0)) || (y.a.win - x.a.win));
-    const th = (k, label) => `<th${k === key ? ' aria-sort="descending"' : ""}><button data-sort="${k}"${!all ? " disabled" : ""}>${label}${k === key ? " ↓" : ""}</button></th>`;
-    let h = `<table class="rank simple"><thead><tr><th>#</th><th>Model</th><th>Harness</th>${th("win", "Head-to-head win rate")}${th("imp", "Beat-Improved")}<th class="n"></th></tr></thead><tbody>`;
-    rs.forEach(({ a, s }, i) => {
-      const open = state.open.has(a.id);
-      const win = all ? `<span class="wtxt"><b>${a.win}%</b> <span class="pm">±${a.winCI}</span></span>${bar(a.win, a.winCI)}` : '<span class="pm">full benchmark only</span>';
-      const imp = all
-        ? `<span class="wtxt"><b>${s.imp}%</b> <span class="pm">±${a.impCI}</span></span>${bar(s.imp, a.impCI)}`
-        : s.imp == null ? '<span class="pm">no improved baseline in this area</span>'
-        : `<span class="wtxt"><b>${s.imp}%</b> <span class="pm">${s.counts.imp}</span></span>${bar(s.imp)}`;
-      h += `<tr class="main${open ? " is-open" : ""}" data-id="${a.id}">
-        <td>${i + 1}</td><td>${a.model}${dag(a)} <span class="eff">(${a.effort})</span></td><td>${a.harness}</td>
-        <td><div class="wcell">${win}</div></td><td><div class="wcell">${imp}</div></td>
-        <td class="n"><button class="more" aria-expanded="${open}" aria-controls="d-${a.id}">${open ? "Hide" : "Details"}</button></td></tr>`;
-      if (open) {
-        const det = all
-          ? [["Correct", `${a.correct}% ±${a.correctCI}`], ["Beat-Pub", `${a.pub}% ±${a.pubCI}`], ["Beat-Improved", `${a.imp}% ±${a.impCI}`],
-             ["Hours per run", `${a.hours.toFixed(1)} ±${a.hoursCI}`], ["Tokens per run", `${a.inTokM}M in / ${a.outTokK}K out`], ["USD per run", `$${a.usd} ±${a.usdCI}`]]
-          : [["Correct", s.counts.correct + " runs"], ["Beat-Pub", s.counts.pub ? s.counts.pub + " runs" : "no published baseline"], ["Beat-Improved", s.counts.imp ? s.counts.imp + " runs" : "no improved baseline"]];
-        h += `<tr class="detail" id="d-${a.id}"><td></td><td colspan="5"><dl class="det">${det.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-          <a href="#" class="tomatrix">See every run of every agent</a></td></tr>`;
-      }
-    });
-    return h + "</tbody></table>";
-  }
-
-  /* ---------- cost ---------- */
-  function pareto() {
-    return `<div class="pareto-wrap"><svg id="pareto" role="img" aria-label="Head-to-head win rate against USD per run"></svg>
-      <div><p>Each point is one agent: its mean cost per run in USD against its head-to-head win rate over all fifteen tasks. The dashed line joins the agents for which no other agent is both cheaper and better.</p>
-      <p>Higher cost per run does not mean better results. Gemini 4 Neon has the highest win rate at about four fifths of the cost of Opus 5.5, and Gemini 4 Carbon costs the most and ranks third. GPT-6.1 Sol lies on the line mainly because its tokens cost less.</p></div></div>`;
-  }
-  function drawPareto() {
-    const svg = document.getElementById("pareto"); if (!svg) return;
-    const W = Math.max(300, Math.round(svg.getBoundingClientRect().width)), H = Math.round(Math.min(W * 0.66, 420));
-    const small = W < 520;
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
-    const m = { l: 56, r: 16, t: 16, b: 52 }, xMax = 50, yMax = 100;
-    const x = v => m.l + v / xMax * (W - m.l - m.r), y = v => H - m.b - v / yMax * (H - m.t - m.b);
-    const ns = "http://www.w3.org/2000/svg";
-    const el = (t, at, tx) => { const n = document.createElementNS(ns, t); for (const k in at) n.setAttribute(k, at[k]); if (tx != null) n.textContent = tx; svg.appendChild(n); return n; };
-    for (let v = 0; v <= 100; v += 25) { el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v ? "#ECEFF2" : "#C9CED5" }); el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end", "font-size": 12, fill: "#566170" }, v + "%"); }
-    for (let v = 0; v <= xMax; v += 10) el("text", { x: x(v), y: H - m.b + 20, "text-anchor": "middle", "font-size": 12, fill: "#566170" }, "$" + v);
-    el("text", { x: (m.l + W - m.r) / 2, y: H - 8, "text-anchor": "middle", "font-size": 12.5, fill: "#18212E" }, "USD PER RUN");
-    el("text", { x: 14, y: (m.t + H - m.b) / 2, "text-anchor": "middle", "font-size": 12.5, fill: "#18212E", transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})` }, "HEAD-TO-HEAD WIN RATE");
-    const A = D.agents;
-    const front = A.filter(a => !A.some(b => b !== a && b.usd <= a.usd && b.win >= a.win && (b.usd < a.usd || b.win > a.win))).sort((a, b) => a.usd - b.usd);
-    el("polyline", { points: front.map(a => `${x(a.usd)},${y(a.win)}`).join(" "), fill: "none", stroke: "#A4561F", "stroke-width": 2, "stroke-dasharray": "6 5" });
-    const lab = { neon: [-11, 5, "end"], opus: [11, 5, "start"], carbon: [-11, 5, "end"], gpt: [11, 5, "start"], argon: [11, 5, "start"], flash: [11, 5, "start"] };
-    A.forEach(a => {
-      el("line", { x1: x(a.usd), x2: x(a.usd), y1: y(a.win - a.winCI), y2: y(a.win + a.winCI), stroke: "#8D96A2", "stroke-width": 1.5 });
-      const c = el("circle", { cx: x(a.usd), cy: y(a.win), r: 6.5, fill: front.includes(a) ? "#A4561F" : "#8D96A2", stroke: "#fff", "stroke-width": 2, tabindex: 0 });
-      AE.tipOn(c, `${a.model} (${a.harness}): ${a.win}% ±${a.winCI} win rate, $${a.usd} per run`);
-      const [dx, dy, an] = lab[a.id] || [11, 5, "start"];
-      el("text", { x: x(a.usd) + dx, y: y(a.win) + dy, "text-anchor": an, "font-size": 12.5, fill: "#18212E" }, small ? a.short : a.model);
-    });
-  }
-
-  /* ---------- every run ---------- */
-  function matrix() {
-    const ts = D.tasks.filter(t => state.area === "all" || t.area === state.area);
-    const ag = [...D.agents].sort((a, b) => b.win - a.win);
-    let h = `<table class="matrix"><thead><tr><th class="agent">Model / Harness</th>${ts.map(t => `<th class="task"><div><a href="tasks.html#${t.id}">${t.name}</a></div></th>`).join("")}</tr></thead><tbody>`;
-    ag.forEach(a => {
-      h += `<tr><td class="agent">${a.model}${dag(a)}<span class="h">${a.harness}</span></td>`;
-      ts.forEach(t => {
-        h += `<td class="cell"><div class="runs">${[...t.runs[a.id]].map((r, i) =>
-          `<span class="run ${r}" tabindex="0" data-tip="${a.model} on ${t.name}, run ${i + 1}: ${AE.runLabel[r]}"></span>`).join("")}</div></td>`;
-      });
-      h += "</tr>";
-    });
-    return h + "</tbody></table>";
-  }
-
-  /* ---------- render ---------- */
-  const board = document.getElementById("board"), foot = document.getElementById("foot"), title = document.getElementById("board-title");
-  const later = "† Ran later than the other four agents, on a newer release of Antigravity; its USD uses third-party list prices.";
-  const laterBoth = "Gemini 4 Neon and Gemini 4 Carbon ran later than the other four agents, on a newer release of Antigravity; their USD uses third-party list prices.";
-  function render() {
-    const inArea = D.tasks.filter(t => state.area === "all" || t.area === state.area);
-    const where = state.area === "all" ? "" : ` / ${AE.areaName(state.area)}`;
-    title.innerHTML = `<b>ArchEval ${D.version}</b> ${{ ranking: "leaderboard", pareto: "cost per run", matrix: "every run" }[state.view]}${where} / <a href="tasks.html">${inArea.length} task${inArea.length > 1 ? "s" : ""}</a>`;
-    if (state.view === "ranking") {
-      board.innerHTML = ranking();
-      foot.innerHTML = state.area === "all"
-        ? `Head-to-head win rate: the chance that a run of an agent beats a run of another agent on the same task, averaged over the fifteen tasks and the other five agents. Differences under 1% count as ties, worth half a win, and the rate changes when agents are added. Beat-Improved: the share of runs that are correct and beat every baseline, over the 12 tasks with an improved baseline. ± is the half-width of the 95% interval when each task's runs are resampled. Open Details for correctness, Beat-Pub and cost.<br>${later}`
-        : `Run counts on the tasks in this area. The head-to-head win rate is reported for the full benchmark only.`;
-      board.querySelectorAll("button[data-sort]").forEach(b => b.addEventListener("click", () => { state.sort = b.dataset.sort; render(); }));
-      board.querySelectorAll("button.more").forEach(b => b.addEventListener("click", () => {
-        const id = b.closest("tr").dataset.id; state.open.has(id) ? state.open.delete(id) : state.open.add(id); render();
-      }));
-      board.querySelectorAll("a.tomatrix").forEach(l => l.addEventListener("click", e => { e.preventDefault(); document.querySelector('.views button[data-view="matrix"]').click(); }));
-    } else if (state.view === "pareto") {
-      board.innerHTML = pareto(); drawPareto();
-      foot.innerHTML = `Vertical lines show the 95% interval of the win rate. Cost and win rate are over the full benchmark, so the area filter does not change this view.<br>${laterBoth}`;
-    } else {
-      board.innerHTML = matrix();
-      foot.innerHTML = ["I", "P", "N", "C", "X"].map(r => `<span class="key"><span class="run ${r}"></span>${AE.runLabel[r]}</span>`).join("")
-        + `<br>Each square is one run. Tasks go from most to fewest baselines beaten per run; the last three have no improved baseline. Select a task name to see its baselines.<br>${later}`;
-    }
-    board.querySelectorAll("[data-tip]").forEach(e => AE.tipOn(e, e.dataset.tip));
-  }
-  render();
-  let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawPareto, 150); });
-})();
-</script>
+<script src="assets/data.js?v=20261205d"></script>
+<script src="assets/site.js?v=20261205d"></script>
+<script src="assets/js/index.js?v=20261205d"></script>
 </body>
 </html>

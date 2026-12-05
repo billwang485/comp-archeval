@@ -12,9 +12,9 @@ window.ARCHEVAL = {
   repo: null,            // TBD: public code repository URL
   harborDataset: null,   // TBD: e.g. "archeval/archeval-bench@v1"
   canaryGuid: null,      // TBD: canary GUID embedded in task files
+  /* Contact (owner, 2026-12-05): the project lead only. */
   contact: [
-    { name: "Chenyu Wang", email: "chenyu_wang@seas.harvard.edu" },
-    { name: "Zishen Wan", email: "zishen.wan@columbia.edu" },
+    { name: "Chenyu Wang", role: "Project lead", affiliation: "Harvard University", email: "chenyu_wang@seas.harvard.edu" },
   ],
 
   /* Ten areas, in display order (Table 2). */
@@ -38,22 +38,22 @@ window.ARCHEVAL = {
   agents: [
     { id: "neon", model: "Gemini 4 Neon", short: "Neon", harness: "Antigravity", effort: "high", later: true,
       correct: 84, correctCI: 7, pub: 64, pubCI: 9, imp: 47, impCI: 8, win: 69, winCI: 6,
-      hours: 5.6, hoursCI: 0.9, inTokM: 40.7, outTokK: 493, usd: 27, usdCI: 3 },
+      hours: 5.6, hoursCI: 0.9, inTokM: 40.7, inTokCI: 4, outTokK: 493, outTokCI: 42, usd: 27, usdCI: 3 },
     { id: "opus", model: "Opus 5.5", short: "Opus", harness: "Claude Code", effort: "high",
       correct: 93, correctCI: 4, pub: 67, pubCI: 4, imp: 31, impCI: 6, win: 66, winCI: 4,
-      hours: 6.1, hoursCI: 0.6, inTokM: 86.2, outTokK: 354, usd: 35, usdCI: 4 },
+      hours: 6.1, hoursCI: 0.6, inTokM: 86.2, inTokCI: 11, outTokK: 354, outTokCI: 30, usd: 35, usdCI: 4 },
     { id: "carbon", model: "Gemini 4 Carbon", short: "Carbon", harness: "Antigravity", effort: "high", later: true,
       correct: 87, correctCI: 4, pub: 64, pubCI: 5, imp: 39, impCI: 8, win: 58, winCI: 5,
-      hours: 8.0, hoursCI: 1.0, inTokM: 39.3, outTokK: 517, usd: 43, usdCI: 4 },
+      hours: 8.0, hoursCI: 1.0, inTokM: 39.3, inTokCI: 3, outTokK: 517, outTokCI: 42, usd: 43, usdCI: 4 },
     { id: "gpt", model: "GPT-6.1 Sol", short: "Sol", harness: "Codex", effort: "high",
       correct: 98, correctCI: 3, pub: 59, pubCI: 5, imp: 28, impCI: 4, win: 56, winCI: 5,
-      hours: 4.9, hoursCI: 0.7, inTokM: 55.8, outTokK: 326, usd: 13, usdCI: 1 },
+      hours: 4.9, hoursCI: 0.7, inTokM: 55.8, inTokCI: 4, outTokK: 326, outTokCI: 33, usd: 13, usdCI: 1 },
     { id: "argon", model: "Gemini 4 Argon", short: "Argon", harness: "Antigravity", effort: "high",
       correct: 78, correctCI: 3, pub: 49, pubCI: 5, imp: 25, impCI: 7, win: 39, winCI: 5,
-      hours: 6.8, hoursCI: 0.9, inTokM: 44.7, outTokK: 589, usd: 18, usdCI: 1 },
+      hours: 6.8, hoursCI: 0.9, inTokM: 44.7, inTokCI: 4, outTokK: 589, outTokCI: 50, usd: 18, usdCI: 1 },
     { id: "flash", model: "Gemini 3.8 Flash", short: "Flash", harness: "Antigravity", effort: "high",
       correct: 82, correctCI: 4, pub: 23, pubCI: 6, imp: 3, impCI: 4, win: 12, winCI: 4,
-      hours: 2.5, hoursCI: 0.5, inTokM: 79.5, outTokK: 387, usd: 9, usdCI: 1 },
+      hours: 2.5, hoursCI: 0.5, inTokM: 79.5, inTokCI: 12, outTokK: 387, outTokCI: 90, usd: 9, usdCI: 1 },
   ],
 
   /* Tasks, from Table 2, ordered from most to fewest baselines beaten per run over the six agents (as in Figure 4),

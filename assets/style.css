@@ -248,3 +248,25 @@ dl.det dd { margin: 2px 0 0; font-weight: 600; }
 .rank th button:disabled { cursor: default; color: var(--ink-2); }
 .dag { color: var(--accent-ink); font-size: .8em; margin-left: 1px; }
 .lead-box { border: 1px solid var(--line); padding: 16px 14px; }
+
+/* ranking in the layout of Table 6: three column groups, every value shown */
+table.rank.t6 { min-width: 1080px; }
+.rank.t6 th, .rank.t6 td { padding: 10px 10px; }
+.rank.t6 tr.grp th { border-bottom: 0; padding-bottom: 0; color: var(--ink); font-weight: 600; text-align: center; }
+.rank.t6 tr.grp th.g { border-bottom: 1px solid var(--ink-2); }
+.rank.t6 tr.grp th.g + th.g { border-left: 12px solid var(--paper); }
+.rank.t6 th.c, .rank.t6 td.c { text-align: right; }
+.rank.t6 th.c { white-space: normal; line-height: 1.3; vertical-align: bottom; max-width: 110px; }
+.rank.t6 th.on button { color: var(--ink); }
+.rank.t6 td.g1, .rank.t6 th.g1 { background: #FBF6F1; }
+.rank.t6 .ag .h { display: block; color: var(--ink-2); font-size: 11.5px; }
+.rank.t6 .rk { color: var(--ink-2); }
+.rank.t6 .vc { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.rank.t6 .wbar { width: 96px; }
+.rank.t6 b { font-weight: 700; }
+.top .right a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+.contact-card { border: 1px solid var(--line); padding: 22px 24px; margin: 18px 0 0; max-width: 560px; }
+.contact-card .role { font-family: var(--mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 6px; }
+.contact-card .nm { font-size: 22px; font-weight: 600; margin: 0; }
+.contact-card .af { margin: 2px 0 14px; color: var(--ink); }
+.contact-card a.mail { font-family: var(--mono); font-size: 15px; }

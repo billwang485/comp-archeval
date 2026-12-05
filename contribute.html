@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Call for Contributions | ArchEval</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A4561F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261205d">
 </head>
 <body data-page="contribute">
 <main>
@@ -68,19 +70,11 @@
     <li>Community channel and meetings: <span class="tbd">TBD</span></li>
     <li><a href="https://github.com/harbor-framework/harbor">Harbor</a>: the task format and runner</li>
   </ul>
-  <p>Questions? Email <span id="contacts"></span>.</p>
+  <p>Questions? See the <a href="contact.html">contact page</a>.</p>
 </article>
 </main>
-<script src="assets/data.js"></script>
-<script src="assets/site.js"></script>
-<script>
-(function () {
-  const D = window.ARCHEVAL;
-  document.getElementById("areas").innerHTML = D.areas.map(a => `<span>${a.name}</span>`).join("");
-  document.getElementById("releases").innerHTML = D.releases.map((r, i) =>
-    `<div class="release${i === 1 ? " current" : ""}"><span class="rn">${r.name}</span><span class="rs">${r.status === "TBD" ? '<span class="tbd">TBD</span>' : r.status}</span><p>${r.text}${r.link ? ` <a href="${r.link}">arXiv</a>` : ""}</p></div>`).join("");
-  document.getElementById("contacts").innerHTML = D.contact.map(c => `${c.name} at <a href="mailto:${c.email}">${c.email}</a>`).join(" or ");
-})();
-</script>
+<script src="assets/data.js?v=20261205d"></script>
+<script src="assets/site.js?v=20261205d"></script>
+<script src="assets/js/contribute.js?v=20261205d"></script>
 </body>
 </html>

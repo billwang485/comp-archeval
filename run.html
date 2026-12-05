@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Run ArchEval | ArchEval</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A4561F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261205d">
 </head>
 <body data-page="run">
 <main>
@@ -43,12 +45,8 @@
   <button class="btn" id="copy">Copy BibTeX</button>
 </article>
 </main>
-<script src="assets/data.js"></script>
-<script src="assets/site.js"></script>
-<script>
-document.getElementById("copy").addEventListener("click", e => {
-  navigator.clipboard.writeText(document.getElementById("bib").textContent).then(() => e.target.textContent = "Copied");
-});
-</script>
+<script src="assets/data.js?v=20261205d"></script>
+<script src="assets/site.js?v=20261205d"></script>
+<script src="assets/js/run.js?v=20261205d"></script>
 </body>
 </html>
