@@ -297,3 +297,6 @@ h2.sec { font-size: 20px; font-weight: 500; letter-spacing: -.02em; text-transfo
 .home-tasks .package { max-width: 900px; margin: 0 auto; text-align: left; }
 .lede { max-width: 90ch; color: #262626; margin: 4px 0 26px; }
 .tasks-map { max-width: 900px; margin: 0 0 36px; }
+.people .aff { display: flex; align-items: center; gap: 7px; margin-top: 4px; }
+.people .aff img { height: 16px; width: auto; flex: none; }
+.people em { display: block; font-style: normal; font-size: 12px; text-transform: uppercase; color: var(--accent-ink); }
