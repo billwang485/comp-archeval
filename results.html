@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261206s">
+<link rel="stylesheet" href="assets/style.css?v=20261206t">
 </head>
 <body data-page="results">
 <main>
@@ -36,17 +36,17 @@
 
     <div class="finding">
       <h3>The share of runs that beat each baseline differs widely by task</h3>
+      <p><b>125 of 198</b> runs beat the published baseline. <b>62 of 216</b> runs beat the improved baseline.</p>
+      <p>Each bar is one task with the 18 runs of the six agents.</p>
       <div id="a-tasks" class="fig"></div>
-      <p>Each bar is one of the 12 tasks with an improved baseline, with the 18 runs of the six agents.</p>
-      <p>On the 11 tasks that also have a published baseline, 125 of 198 runs beat it. Over all 12 tasks, 62 of 216 runs beat the improved baseline.</p>
     </div>
 
     <div class="finding">
       <h3>No agent is best on every task</h3>
-      <div id="a-scores" class="fig scroll"></div>
-      <p>Each cell is the median score of an agent’s correct runs. 0 is the strongest published baseline and 1 is the strongest improved baseline. Bold marks the best score in a row.</p>
-      <p>Of the 60 scores, 27 reach or exceed the improved baseline, 12 fall below the published baseline, and 21 lie between the two.</p>
+      <p>Of the 60 scores, <b>27</b> reach the improved baseline, <b>21</b> lie between the two baselines and <b>12</b> fall below the published baseline.</p>
+      <p>Each cell is the median score of an agent’s correct runs. 0 is the published baseline and 1 is the improved baseline.</p>
       <p class="note">A score above 1 does not by itself meet every condition for beating a baseline. The scale is wide where the two baselines are close, as for MX ISA Extension, 64 KB Branch Predictor and CGRA Compiler.</p>
+      <div id="a-scores" class="fig scroll"></div>
     </div>
 
     <div class="finding">
@@ -57,13 +57,14 @@
 
     <div class="finding">
       <h3>The checks closed most reward-hacking loopholes before any agent could use them</h3>
+      <p>The checks found <b>152</b> loopholes and closed <b>114</b> of them before any agent ran.</p>
+      <p>Five of 180 runs used a remaining loophole. None of them changes whether a run beats a baseline.</p>
       <div class="fig">
         <div class="hbar" role="img" aria-label="152 loopholes: 114 closed before any agent ran, 17 closed before the task was completed, 21 still open">
           <div style="flex:114;background:var(--e)">114</div><div style="flex:17;background:#D2697A">17</div><div style="flex:21;background:var(--p);color:#0A0A0A">21</div>
         </div>
         <div class="st-key"><span class="key"><span class="seg I"></span>closed before any agent ran on the draft</span><span class="key"><span class="seg" style="background:#D2697A"></span>closed before the task was completed</span><span class="key"><span class="seg P"></span>open in the completed tasks</span></div>
       </div>
-      <p>Across all task drafts, the checks found 152 loopholes that would allow reward hacking. Five of the 180 evaluation runs of the first four agents used one of four remaining loopholes, and none of them changes whether a run beats a baseline.</p>
     </div>
 
     <div class="finding">
@@ -78,15 +79,15 @@
 
     <div class="finding">
       <h3>The design-workflow prompt changes the scores in both directions and wins no more often</h3>
-      <div id="a-prompt" class="fig scroll"></div>
       <p>The prompt asks agents to recall design principles and to predict each result before simulating. With it, GPT-6.1 Sol needs less than half the simulator queries on two tasks.</p>
       <p class="note">Score is the median ratio of the design’s score on the held-out workloads to the task’s strongest baseline. Wins counts the runs that beat that baseline under all of the task’s conditions.</p>
+      <div id="a-prompt" class="fig scroll"></div>
     </div>
   </section>
 </main>
-<script src="assets/data.js?v=20261206s"></script>
-<script src="assets/site.js?v=20261206s"></script>
-<script src="assets/js/analysis.js?v=20261206s"></script>
-<script src="assets/js/results.js?v=20261206s"></script>
+<script src="assets/data.js?v=20261206t"></script>
+<script src="assets/site.js?v=20261206t"></script>
+<script src="assets/js/analysis.js?v=20261206t"></script>
+<script src="assets/js/results.js?v=20261206t"></script>
 </body>
 </html>
