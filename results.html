@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Results | ArchEval</title>
+<title>Results and analysis | ArchEval</title>
 <meta name="description" content="ArchEval is a benchmark for evaluating AI agents on computer architecture design: 15 tasks in 10 areas, scored against published and improved designs on held-out workloads.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261205u">
+<link rel="stylesheet" href="assets/style.css?v=20261205w">
 </head>
 <body data-page="results">
 <main>
   <section class="wrap">
-    <div class="page-head"><h1>Results</h1></div>
+    <div class="page-head"><h1>Results and analysis</h1></div>
     <div class="areas-bar left" id="areas" role="group" aria-label="Filter by area"></div>
     <div class="toolbar">
       <div class="views" role="group" aria-label="View">
@@ -30,9 +30,53 @@
       <div class="board-foot" id="foot"></div>
     </div>
   </section>
+
+  <section class="wrap analysis" id="analysis" style="scroll-margin-top:72px">
+    <h2 class="sec left">Analysis</h2>
+
+    <div class="finding">
+      <h3>The share of runs that beat each baseline differs widely by task</h3>
+      <div id="a-tasks" class="fig"></div>
+      <p>The 12 tasks with an improved baseline, with the 18 runs of the six agents on each. On the 11 tasks that also have a published baseline, 125 of 198 runs beat it. Over all 12 tasks, 62 of 216 runs beat the improved baseline.</p>
+    </div>
+
+    <div class="finding">
+      <h3>No agent is best on every task</h3>
+      <div id="a-scores" class="fig scroll"></div>
+      <p>Each cell is the median score of an agent’s correct runs, where 0 is the strongest published baseline and 1 the strongest improved baseline. Bold marks the best score in a row. Of the 60 scores, 27 reach or exceed the improved baseline, 12 fall below the published baseline, and 21 lie between the two. A score above 1 does not by itself meet every condition for beating a baseline. The scale is wide where the two baselines are close, as for MX ISA Extension, 64 KB Branch Predictor and CGRA Compiler.</p>
+    </div>
+
+    <div class="finding">
+      <h3>Agents tend to score lower on larger tasks</h3>
+      <p>We count the baselines beaten per run: 2 for a run that beats the improved baseline, 1 for a run that beats only the published baseline, and 0 otherwise. Over the 12 tasks with an improved baseline, this count falls by about one for every tenfold increase in specification length or in lines of task code. The Spearman correlations are −0.71 and −0.73.</p>
+    </div>
+
+    <div class="finding">
+      <h3>The checks closed most reward-hacking loopholes before any agent could use them</h3>
+      <div class="fig">
+        <div class="hbar" role="img" aria-label="152 loopholes: 114 closed before any agent ran, 17 closed before the task was completed, 21 still open">
+          <div style="flex:114;background:var(--e)">114</div><div style="flex:17;background:#D2697A">17</div><div style="flex:21;background:var(--p);color:#0A0A0A">21</div>
+        </div>
+        <div class="st-key"><span class="key"><span class="seg I"></span>closed before any agent ran on the draft</span><span class="key"><span class="seg" style="background:#D2697A"></span>closed before the task was completed</span><span class="key"><span class="seg P"></span>open in the completed tasks</span></div>
+      </div>
+      <p>Across all task drafts, the checks found 152 loopholes that would allow reward hacking. Five of the 180 evaluation runs of the first four agents used one of four remaining loopholes, and none of them changes whether a run beats a baseline.</p>
+    </div>
+
+    <div class="finding">
+      <h3>Agents treat a design task like a coding task: they stop when their tests pass, not when the design is good</h3>
+      <p>Over five tasks, workload characterization takes at most 6% of an agent’s time on average. On six tasks, the median run makes one more query after its last improvement and stops with three quarters of its time limit unused. In 126 of 180 runs, the agent ends when its tests pass and makes no claim about the design’s quality. These numbers use the runs of the first four agents.</p>
+    </div>
+
+    <div class="finding">
+      <h3>The design-workflow prompt changes the scores in both directions and wins no more often</h3>
+      <div id="a-prompt" class="fig scroll"></div>
+      <p>The prompt asks agents to recall design principles and to predict each result before simulating. Score is the median ratio of the design’s score on the held-out workloads to the task’s strongest baseline. Wins counts the runs that beat that baseline under all of the task’s conditions. With the prompt, GPT-6.1 Sol needs less than half the simulator queries on two tasks.</p>
+    </div>
+  </section>
 </main>
-<script src="assets/data.js?v=20261205u"></script>
-<script src="assets/site.js?v=20261205u"></script>
-<script src="assets/js/results.js?v=20261205u"></script>
+<script src="assets/data.js?v=20261205w"></script>
+<script src="assets/site.js?v=20261205w"></script>
+<script src="assets/js/analysis.js?v=20261205w"></script>
+<script src="assets/js/results.js?v=20261205w"></script>
 </body>
 </html>

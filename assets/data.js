@@ -125,6 +125,34 @@ window.ARCHEVAL = {
       runs: { neon: "CCX", opus: "CCC", carbon: "CCC", gpt: "CCC", argon: "XXX", flash: "CCC" } },
   ],
 
+  /* Figure 5 of the paper: the median score of each agent's correct runs on the 11 tasks with both baselines,
+     where 0 is the strongest published baseline and 1 the strongest improved baseline; null = no correct run.
+     Computed from per_task_ratios_arxiv.csv and per_task_baselines_arxiv.csv of the final snapshot
+     (60 scores: 27 at or above 1, 12 below 0, 21 between, as in the paper). */
+  scores: {
+    "accel-dse": { neon: 1.026, opus: 1.025, carbon: 1.026, gpt: 1.026, argon: 1.016, flash: 0.694 },
+    "m2ndp-spmv": { neon: 2.366, opus: 2.431, carbon: 2.399, gpt: 1.861, argon: 1.988, flash: 0.332 },
+    "neutral-atom": { neon: 2.381, opus: 0.931, carbon: 1.037, gpt: 2.343, argon: 1.03, flash: -0.312 },
+    "sparse-attn-rtl": { neon: 1.027, opus: 1.019, carbon: 1.004, gpt: 0.893, argon: 0.964, flash: 0.738 },
+    "mx-isa": { neon: 58.411, opus: 50.173, carbon: 21.147, gpt: -0.538, argon: 32.011, flash: -12.64 },
+    "dosa-repro": { neon: 1.128, opus: 0.543, carbon: 0.943, gpt: 0.953, argon: null, flash: null },
+    "dram-sched": { neon: 1.062, opus: 0.658, carbon: 0.66, gpt: 0.864, argon: 0.787, flash: 0.625 },
+    "nn-pim": { neon: 0.693, opus: 0.793, carbon: 0.773, gpt: 0.785, argon: 0.602, flash: -0.092 },
+    "bp-64kb": { neon: -0.956, opus: 4.489, carbon: 1.565, gpt: -14.92, argon: -6.132, flash: -63.395 },
+    "cuda-suite": { neon: 0.581, opus: 0.076, carbon: -0.393, gpt: -0.778, argon: -1.455, flash: -4.565 },
+    "cgra-compiler": { neon: null, opus: 28.279, carbon: null, gpt: 27.759, argon: null, flash: null },
+  },
+  /* Table 8 of the paper: the design-workflow prompt against the default prompt (score = median ratio to the
+     task's strongest baseline on the held-out workloads; wins = runs of three that beat it). */
+  promptStudy: [
+    ["Accelerator DSE", "GPT-6.1 Sol", "1.006", 3, "1.002", 3],
+    ["LLM Accelerator Mapping", "GPT-6.1 Sol", "0.917", 0, "0.951", 0],
+    ["64 KB Branch Predictor", "GPT-6.1 Sol", "0.961", 0, "0.962", 0],
+    ["DRAM Scheduler", "GPT-6.1 Sol", "0.987", 0, "0.982", 0],
+    ["64 KB Branch Predictor", "Opus 5.5", "1.009", 3, "0.999", 1],
+    ["DRAM Scheduler", "Opus 5.5", "0.966", 0, "0.982", 0],
+  ],
+
   /* Releases. */
   releases: [
     { name: "ArchEval v0.5", status: "Released July 2026",

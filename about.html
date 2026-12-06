@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261205u">
+<link rel="stylesheet" href="assets/style.css?v=20261205w">
 </head>
 <body data-page="about">
 <main>
@@ -46,20 +46,10 @@
   <p style="font-size:15px;color:var(--ink-2)"><span class="sw" style="background:var(--e)"></span> 114 closed before any agent ran &nbsp; <span class="sw" style="background:#D2697A"></span> 17 closed after trial runs &nbsp; <span class="sw" style="background:var(--p)"></span> 21 still open in completed tasks. Five of the 180 evaluation runs of the first four agents used one of four remaining loopholes; none of these changes whether a run beats a baseline.</p>
 
   <h2>Findings</h2>
-  <ol>
-    <li><b>Agents often beat published designs but rarely reach improved ones.</b> On the 11 tasks with both baselines, 125 of 198 runs beat the published baseline. On the 12 tasks with an improved baseline, 62 of 216 runs beat it.</li>
-    <li><b>Gemini 4 Neon and Opus 5.5 lead, and three runs per task do not settle their order.</b> When each task’s runs are resampled, Gemini 4 Neon comes first in 75% of the resamples and Opus 5.5 in 25%. Both lead the other four agents.</li>
-    <li><b>Higher cost per run does not mean better results.</b> Gemini 4 Neon has the highest head-to-head win rate at about four fifths of the cost of Opus 5.5. Gemini 4 Carbon costs the most per run and ranks third.</li>
-    <li><b>Agents tend to score lower on larger tasks.</b> The number of baselines beaten per run falls by about one for every tenfold increase in specification length or lines of task code.</li>
-    <li><b>Most loopholes were closed before any agent ran.</b> The few that agents used do not change the main results.</li>
-    <li><b>Agents rarely characterize the workloads, and they stop early.</b> Workload characterization takes at most 6% of the time on five tasks. On six tasks, the median run stops one query after its last improvement, with three quarters of its time limit unused.</li>
-    <li><b>A design-workflow prompt changes how agents work, not how often they win.</b> The prompt asks agents to recall design principles and to predict each result before simulating. GPT-6.1 Sol then needs less than half the simulator queries on two tasks, but no more runs beat the strongest baseline.</li>
-  </ol>
-  <p>Findings 4 to 7 use the 180 runs of the first four agents.</p>
-
+  <p>See the <a href="results.html#analysis">analysis</a> for the findings of the paper, each with its figure.</p>
 </article>
 </main>
-<script src="assets/data.js?v=20261205u"></script>
-<script src="assets/site.js?v=20261205u"></script>
+<script src="assets/data.js?v=20261205w"></script>
+<script src="assets/site.js?v=20261205w"></script>
 </body>
 </html>
