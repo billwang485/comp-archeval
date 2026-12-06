@@ -506,3 +506,8 @@ article.how h2[id] { scroll-margin-top: 72px; }
 .finding .fig .st-key { order: -1; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-family: var(--prose); letter-spacing: 0; font-size: 14.5px; }
 .finding .fig .st-key .key { margin-right: 22px; }
 .finding .fig + p { margin-top: 18px; }
+
+/* Feature cards: an icon and a name */
+.feat { flex-direction: column; justify-content: center; gap: 14px; padding: 30px 20px 28px; text-align: center; }
+.feat svg { width: 40px; height: 40px; color: var(--accent); }
+.feat h3 { font-size: 21px; }
