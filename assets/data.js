@@ -11,10 +11,10 @@ window.ARCHEVAL = {
   arch2: "https://doi.org/10.1109/MC.2024.3521641",
   repo: null,            // TBD: public code repository URL
   harborDataset: null,   // TBD: e.g. "archeval/archeval-bench@v1"
-  canaryGuid: null,      // TBD: canary GUID embedded in task files
-  /* Contact (owner, 2026-12-05): the project lead only. */
+  /* Contact (owner, 2026-12-05): the two project leads. */
   contact: [
     { name: "Chenyu Wang", role: "Project lead", affiliation: "Harvard University", email: "chenyu_wang@seas.harvard.edu" },
+    { name: "Zishen Wan", role: "Project lead", affiliation: "Columbia University", email: "zishen.wan@columbia.edu" },
   ],
 
   /* Ten areas, in display order (Table 2). */
@@ -159,8 +159,8 @@ window.ARCHEVAL = {
       text: "First preprint and workshop release.", link: "https://arxiv.org/abs/2607.03601" },
     { name: "ArchEval v1", status: "Current release",
       text: "15 tasks in 10 areas, written by nine PhD students from six universities. Six agents evaluated three times on every task." },
-    { name: "Next release", status: "TBD",
-      text: "Open for new tasks from the community. Timeline to be announced." },
+    { name: "Next release", status: "Open for tasks",
+      text: "Open for new tasks from the community." },
   ],
 
   /* People, in the order of the arXiv paper. [name, institution number, co-first author]. */
@@ -178,7 +178,7 @@ window.ARCHEVAL = {
   /* Two groups on the contributors page (owner, 2026-12-05): the task contributors, who wrote the tasks, and the
      benchmark organizing team, which is every other author. A project lead who also wrote tasks is in both groups. Order within a
      group follows the paper. */
-  projectLeads: ["Chenyu Wang", "Zishen Wan"],   // owner, 2026-12-05; the contact page lists Chenyu Wang only
+  projectLeads: ["Chenyu Wang", "Zishen Wan"],   // owner, 2026-12-05; both are listed on the contact page
   taskContributors: ["Chenyu Wang", "Minxing Chu", "Haebin Do", "Varun Gohil", "Haiyue Ma", "Jiahe Shi", "Genhao Zhang", "Yichong Zhang", "Yiwei Zhao"],
   /* Harvard, Columbia and Google lead ArchEval; the other institutions are those of the task authors (owner, 2026-12-05). */
   /* Small institution icons, in the order of `institutions`; shown as a badge after each person's name. */

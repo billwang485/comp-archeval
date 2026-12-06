@@ -1,6 +1,5 @@
 (function () {
   const D = window.ARCHEVAL, AE = window.AE;
-  document.getElementById("arch2").href = D.arch2;
 
   /* Two panels, one number each: head-to-head win rate (arena) and Beat-Improved. Each is sorted by its own number. */
   function panel(id, k, ci) {
