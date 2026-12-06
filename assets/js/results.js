@@ -53,7 +53,7 @@
     const best = {};
     cols.forEach(c => { const vs = rs.map(r => r.s[c.k]).filter(v => v != null); best[c.k] = c.hi ? Math.max(...vs) : Math.min(...vs); });
     const span = g => cols.filter(c => c.g === g).length;
-    let h = `<table class="rank t6"><thead><tr class="grp"><th colspan="2"></th>${[0, 1, 2].filter(g => span(g)).map(g => `<th colspan="${span(g)}" class="g">${GROUPS[g]}</th>`).join("")}</tr>`;
+    let h = `<table class="rank t6"><thead><tr class="grp"><th colspan="2"></th>${[0, 1, 2].filter(g => span(g)).map(g => `<th colspan="${span(g)}" class="g">${all ? GROUPS[g] : "Against the task’s baselines (runs)"}</th>`).join("")}</tr>`;
     h += `<tr><th>#</th><th>Agent</th>${cols.map(c => `<th class="c${c.g ? " g" + c.g : ""}${c.k === key ? " on" : ""}"${c.k === key ? ' aria-sort="' + (c.hi ? "descending" : "ascending") + '"' : ""}><button data-sort="${c.k}">${c.label}${c.k === key ? (c.hi ? " ↓" : " ↑") : ""}</button></th>`).join("")}</tr></thead><tbody>`;
     rs.forEach(({ a, s }, i) => {
       h += `<tr><td class="rk">${i + 1}</td><td class="ag">${a.model}<span class="h">${a.harness}</span></td>`;
@@ -64,7 +64,8 @@
         const isBest = v === best[c.k];
         const sub = all ? `<span class="pm">±${c.fci ? c.fci(a[c.ci]) : a[c.ci]}</span>` : `<span class="pm">${s.counts[c.k]}</span>`;
         const barH = c.bar ? `<div class="wbar"><span class="f" style="width:${v}%"></span><span class="ci" style="left:${Math.max(0, v - a.winCI)}%;width:${Math.min(100, v + a.winCI) - Math.max(0, v - a.winCI)}%"></span></div>` : "";
-        h += `<td class="c${c.g ? " g" + c.g : ""}"><div class="vc"><span>${isBest ? `<b>${txt}</b>` : txt} ${sub}</span>${barH}</div></td>`;
+        const shown = all ? txt : s.counts[c.k];
+        h += `<td class="c${c.g ? " g" + c.g : ""}"><div class="vc"><span>${isBest ? `<b>${shown}</b>` : shown}${all ? " " + sub : ""}</span>${barH}</div></td>`;
       });
       h += "</tr>";
     });
