@@ -55,6 +55,33 @@
       C: "correct; this task has no baseline to beat",
       X: "not correct",
     },
+    /* Area tabs: an icon, the area name and its number of tasks. */
+    areaIcon: {
+      all: '<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>',
+      dnn: '<circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="M6.7 8.2 10.3 10.8M6.7 15.8l3.6-2.6M13.7 10.8l3.6-2.6M13.7 13.2l3.6 2.6"/>',
+      micro: '<rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="10" y="10" width="4" height="4"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+      mem: '<path d="M3 7h18v10H3z"/><path d="M7 10v4M11 10v4M15 10v4M19 10v0M6 17v3M10 17v3M14 17v3M18 17v3"/>',
+      nmc: '<path d="M3 5h18v14H3z"/><rect x="9" y="9" width="6" height="6"/><path d="M6 9v6M18 9v6"/>',
+      gpu: '<path d="M2 7h19v10H2z"/><circle cx="9" cy="12" r="3"/><circle cx="16.5" cy="12" r="1.6"/><path d="M5 17v3M9 17v3"/>',
+      isa: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/>',
+      sim: '<path d="M3 12h3l2-6 3.5 12L15 8l1.5 4H21"/>',
+      cgra: '<rect x="3" y="3" width="5" height="5"/><rect x="16" y="3" width="5" height="5"/><rect x="3" y="16" width="5" height="5"/><rect x="16" y="16" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M8 5.5h8M8 18.500h8M5.5 8v8M18.500 8v8"/>',
+      fpga: '<rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',
+      quantum: '<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9.500" ry="4"/><ellipse cx="12" cy="12" rx="9.500" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.500" ry="4" transform="rotate(120 12 12)"/>',
+    },
+    areaTabs(el, current, onPick) {
+      const tabs = [{ id: "all", name: "All areas" }, ...D.areas];
+      el.classList.add("area-tabs");
+      el.innerHTML = tabs.map(a => {
+        const n = a.id === "all" ? D.tasks.length : D.tasks.filter(t => t.area === a.id).length;
+        return `<button data-area="${a.id}" aria-pressed="${a.id === current}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${window.AE.areaIcon[a.id]}</svg><b>${a.name}</b><span>${n} task${n === 1 ? "" : "s"}</span></button>`;
+      }).join("");
+      el.addEventListener("click", e => {
+        const b = e.target.closest("button[data-area]"); if (!b) return;
+        el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+        onPick(b.dataset.area);
+      });
+    },
     /* Institution wordmarks. The mark carries the name, so no text is written beside it. */
     orgs(list) {
       return list.map(o => `<span class="org" title="${o.name}">${o.icon ? `<img class="wm" src="${o.icon}" alt="" style="height:${o.iconH || Math.round(o.h * 1.25)}px">` : ""}<img class="wm" src="${o.logo}" alt="${o.name}" style="height:${o.h}px"></span>`).join("");

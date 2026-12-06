@@ -440,3 +440,12 @@ p.note { font-size: 14.5px !important; color: #737373 !important; }
 
 .contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
 .contacts .contact-card { margin: 18px 0 0; max-width: none; }
+
+/* Area tabs: icon, name, number of tasks */
+.area-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 30px; margin: 28px 0 30px; }
+.area-tabs button { display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: 0; padding: 4px 2px; cursor: pointer; color: var(--ink-2); font-family: var(--mono); transition: color .15s; }
+.area-tabs svg { width: 24px; height: 24px; margin-bottom: 5px; }
+.area-tabs b { font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.area-tabs span { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.area-tabs button:hover { color: var(--ink); }
+.area-tabs button[aria-pressed="true"] { color: var(--accent); }

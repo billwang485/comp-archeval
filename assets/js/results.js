@@ -5,15 +5,7 @@
   const state = { area: D.areas.some(x => x.id === q.get("area")) ? q.get("area") : "all", view: ["ranking", "pareto", "matrix"].includes(q.get("view")) ? q.get("view") : "ranking", sort: "win" };
   document.querySelectorAll(".views button").forEach(x => x.setAttribute("aria-pressed", x.dataset.view === state.view));
 
-  const areasEl = document.getElementById("areas");
-  const chips = [{ id: "all", name: "All areas" }, ...D.areas];
-  areasEl.innerHTML = chips.map(a => `<button class="chip" data-area="${a.id}" aria-pressed="${a.id === state.area}">${a.name}</button>`).join("");
-  areasEl.addEventListener("click", e => {
-    const b = e.target.closest("button[data-area]"); if (!b) return;
-    state.area = b.dataset.area;
-    areasEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    render();
-  });
+  AE.areaTabs(document.getElementById("areas"), state.area, id => { state.area = id; render(); });
   document.querySelector(".views").addEventListener("click", e => {
     const b = e.target.closest("button[data-view]"); if (!b) return;
     state.view = b.dataset.view;
