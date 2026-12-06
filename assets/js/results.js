@@ -72,7 +72,7 @@
         const isBest = v === best[c.k];
         const sub = all ? `<span class="pm">±${c.fci ? c.fci(a[c.ci]) : a[c.ci]}</span>` : `<span class="pm">${s.counts[c.k]}</span>`;
         const barH = c.bar ? `<div class="wbar"><span class="f" style="width:${v}%"></span><span class="ci" style="left:${Math.max(0, v - a.winCI)}%;width:${Math.min(100, v + a.winCI) - Math.max(0, v - a.winCI)}%"></span></div>` : "";
-        h += `<td class="c${c.g ? " g" + c.g : ""}"><div class="vc">${barH}<span>${isBest ? `<b>${txt}</b>` : txt} ${sub}</span></div></td>`;
+        h += `<td class="c${c.g ? " g" + c.g : ""}"><div class="vc"><span>${isBest ? `<b>${txt}</b>` : txt} ${sub}</span>${barH}</div></td>`;
       });
       h += "</tr>";
     });

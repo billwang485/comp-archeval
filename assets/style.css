@@ -322,3 +322,11 @@ img.wm { display: block; width: auto; flex: none; }
 article .news h2 { margin: 0 0 10px; padding: 0; border: 0; font-size: 24px; font-weight: 600; letter-spacing: -.03em; text-transform: none; }
 .news p { margin: 0 0 16px; }
 .btns.left { justify-content: flex-start; }
+
+/* number first, then the bar (as on terminal-bench) */
+.bar-row { grid-template-columns: 22px 200px 96px 1fr; }
+.bar-row .val { text-align: left; }
+.rank.t6 td.g1 .vc { justify-content: flex-start; }
+.rank.t6 td.g1 .vc > span:first-child { min-width: 72px; text-align: right; }
+.rank.t6 th.g1 { text-align: left; padding-left: 28px; }
+@media (max-width: 640px) { .bar-row { grid-template-columns: 18px 1fr auto; } .bar-row .val { text-align: right; } }
