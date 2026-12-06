@@ -387,3 +387,53 @@ dl.example dd { max-width: 60ch; }
 .card.strong h3 { color: var(--accent-ink); }
 .card p { margin: 0 0 12px; font-size: 16px; }
 @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+
+/* the task map as a chip: a dark package with metal pins on four sides, a pin-1 dot, and the die floorplan inside */
+.package { background: #1B2330; border-radius: 10px; padding: 26px; margin: 14px; box-shadow: inset 0 0 0 1px #0C1118, inset 0 0 0 5px #252F3E, 0 1px 0 #0C1118; }
+.hero .package, .home-tasks .package { margin-left: auto; margin-right: auto; }
+.package::after { content: ""; position: absolute; left: 11px; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: #AEB6BF; }
+.pads.h { left: 34px; right: 34px; height: 13px; background: repeating-linear-gradient(90deg, #C2C8CF 0 9px, transparent 9px 20px); }
+.pads.v { top: 34px; bottom: 34px; width: 13px; background: repeating-linear-gradient(180deg, #C2C8CF 0 9px, transparent 9px 20px); }
+.pads.t { top: -13px; } .pads.b { bottom: -13px; } .pads.l { left: -13px; } .pads.r { right: -13px; }
+.pads.t, .pads.l { box-shadow: none; } 
+.die { background: #F4F6F8; border: 1px solid #0C1118; padding: 10px; gap: 7px; }
+.reg { background: #E2E7EC; border: 1px solid #C3CBD4; padding: 8px; }
+.reg h3 { color: #566170; }
+.blk { background: #fff; border: 1px solid #C3CBD4; color: var(--ink); }
+.blk:hover, .blk:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
+.marking { color: #566170; padding-top: 4px; }
+@media (max-width: 640px) { .package { padding: 18px; margin: 12px; } }
+
+/* home: the three features of the benchmark */
+.features-sec { margin-top: 80px; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.feat { display: block; border: 1px solid var(--line); padding: 22px 24px 12px; text-decoration: none; color: inherit; transition: border-color .15s; }
+.feat:hover { border-color: var(--accent); }
+.feat .no { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; }
+.feat h3 { margin: 14px 0 10px; font-size: 21px; font-weight: 600; letter-spacing: -.03em; }
+.feat p { margin: 0 0 12px; font-family: var(--prose); letter-spacing: 0; font-size: 16px; line-height: 1.55; color: #404040; }
+@media (max-width: 900px) { .features { grid-template-columns: 1fr; gap: 14px; } }
+
+/* one alignment for text pages: the same centered column (Run, Contribute, Announcements, Contact) */
+.narrow .people { grid-template-columns: repeat(4, 1fr); }
+.narrow #call { max-width: none; margin-top: 24px; }
+.narrow .lead-box .leads { gap: 16px 34px; }
+@media (max-width: 900px) { .narrow .people { grid-template-columns: repeat(2, 1fr); } }
+/* home section headings are centered, like the title */
+.features-sec h2.sec { text-align: center; }
+.credit { margin-top: 44px; }
+/* sentences are set in the reading font wherever they appear */
+.task-row > div:nth-child(2), .task-row .tb, .finding li, .steps .step span, .box .step span { font-family: var(--prose); letter-spacing: 0; }
+.task-row > div:nth-child(2) { font-size: 16px; }
+.finding p + p { margin-top: 10px; }
+.finding ul { margin: 0; padding-left: 20px; max-width: 66ch; }
+.finding li { font-size: 16px; color: #404040; margin-bottom: 8px; line-height: 1.55; }
+p.note { font-size: 14.5px !important; color: #737373 !important; }
+
+/* the institution badge stays right after the last word of a name, also when the name wraps */
+.people b { display: block; }
+.people b .last { white-space: nowrap; }
+.people img.badge { display: inline-block; vertical-align: top; margin: -2px 0 0 6px; }
+.people b .last { font-size: inherit; color: inherit; }
+.narrow .lead-box .leads.small { gap: 14px 24px; }
+.step span span { display: inline; margin: 0; }

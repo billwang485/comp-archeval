@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261206a">
+<link rel="stylesheet" href="assets/style.css?v=20261206g">
 </head>
 <body data-page="results">
 <main>
@@ -37,18 +37,22 @@
     <div class="finding">
       <h3>The share of runs that beat each baseline differs widely by task</h3>
       <div id="a-tasks" class="fig"></div>
-      <p>The 12 tasks with an improved baseline, with the 18 runs of the six agents on each. On the 11 tasks that also have a published baseline, 125 of 198 runs beat it. Over all 12 tasks, 62 of 216 runs beat the improved baseline.</p>
+      <p>Each bar is one of the 12 tasks with an improved baseline, with the 18 runs of the six agents.</p>
+      <p>On the 11 tasks that also have a published baseline, 125 of 198 runs beat it. Over all 12 tasks, 62 of 216 runs beat the improved baseline.</p>
     </div>
 
     <div class="finding">
       <h3>No agent is best on every task</h3>
       <div id="a-scores" class="fig scroll"></div>
-      <p>Each cell is the median score of an agent’s correct runs, where 0 is the strongest published baseline and 1 the strongest improved baseline. Bold marks the best score in a row. Of the 60 scores, 27 reach or exceed the improved baseline, 12 fall below the published baseline, and 21 lie between the two. A score above 1 does not by itself meet every condition for beating a baseline. The scale is wide where the two baselines are close, as for MX ISA Extension, 64 KB Branch Predictor and CGRA Compiler.</p>
+      <p>Each cell is the median score of an agent’s correct runs. 0 is the strongest published baseline and 1 is the strongest improved baseline. Bold marks the best score in a row.</p>
+      <p>Of the 60 scores, 27 reach or exceed the improved baseline, 12 fall below the published baseline, and 21 lie between the two.</p>
+      <p class="note">A score above 1 does not by itself meet every condition for beating a baseline. The scale is wide where the two baselines are close, as for MX ISA Extension, 64 KB Branch Predictor and CGRA Compiler.</p>
     </div>
 
     <div class="finding">
       <h3>Agents tend to score lower on larger tasks</h3>
-      <p>We count the baselines beaten per run: 2 for a run that beats the improved baseline, 1 for a run that beats only the published baseline, and 0 otherwise. Over the 12 tasks with an improved baseline, this count falls by about one for every tenfold increase in specification length or in lines of task code. The Spearman correlations are −0.71 and −0.73.</p>
+      <p>We count the baselines that each run beats: 2 if it beats the improved baseline, 1 if it beats only the published baseline, and 0 otherwise.</p>
+      <p>Over the 12 tasks with an improved baseline, this count falls by about one for every tenfold increase in specification length or in lines of task code. The Spearman correlations are −0.71 and −0.73.</p>
     </div>
 
     <div class="finding">
@@ -64,19 +68,25 @@
 
     <div class="finding">
       <h3>Agents treat a design task like a coding task: they stop when their tests pass, not when the design is good</h3>
-      <p>Over five tasks, workload characterization takes at most 6% of an agent’s time on average. On six tasks, the median run makes one more query after its last improvement and stops with three quarters of its time limit unused. In 126 of 180 runs, the agent ends when its tests pass and makes no claim about the design’s quality. These numbers use the runs of the first four agents.</p>
+      <ul>
+        <li>Workload characterization takes at most 6% of an agent’s time on average, over five tasks.</li>
+        <li>On six tasks, the median run makes one more query after its last improvement. It stops with three quarters of its time limit unused.</li>
+        <li>In 126 of 180 runs, the agent ends when its tests pass and makes no claim about the design’s quality.</li>
+      </ul>
+      <p class="note">These numbers use the runs of the first four agents.</p>
     </div>
 
     <div class="finding">
       <h3>The design-workflow prompt changes the scores in both directions and wins no more often</h3>
       <div id="a-prompt" class="fig scroll"></div>
-      <p>The prompt asks agents to recall design principles and to predict each result before simulating. Score is the median ratio of the design’s score on the held-out workloads to the task’s strongest baseline. Wins counts the runs that beat that baseline under all of the task’s conditions. With the prompt, GPT-6.1 Sol needs less than half the simulator queries on two tasks.</p>
+      <p>The prompt asks agents to recall design principles and to predict each result before simulating. With it, GPT-6.1 Sol needs less than half the simulator queries on two tasks.</p>
+      <p class="note">Score is the median ratio of the design’s score on the held-out workloads to the task’s strongest baseline. Wins counts the runs that beat that baseline under all of the task’s conditions.</p>
     </div>
   </section>
 </main>
-<script src="assets/data.js?v=20261206a"></script>
-<script src="assets/site.js?v=20261206a"></script>
-<script src="assets/js/analysis.js?v=20261206a"></script>
-<script src="assets/js/results.js?v=20261206a"></script>
+<script src="assets/data.js?v=20261206g"></script>
+<script src="assets/site.js?v=20261206g"></script>
+<script src="assets/js/analysis.js?v=20261206g"></script>
+<script src="assets/js/results.js?v=20261206g"></script>
 </body>
 </html>

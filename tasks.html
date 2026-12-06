@@ -9,10 +9,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261206a">
+<link rel="stylesheet" href="assets/style.css?v=20261206g">
 <style>
-  .die-wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; margin: 8px 0 40px; }
-  .die-wrap p { color: var(--ink-2); max-width: 46ch; }
+  .die-wrap { display: grid; grid-template-columns: 4fr 7fr; gap: 56px; align-items: center; margin: 44px 0 44px; }
+  .die-wrap .page-head { padding-top: 0; }
+  .die-wrap .lede { margin: 0 0 14px; max-width: 44ch; }
   @media (max-width: 960px) { .die-wrap { grid-template-columns: 1fr; gap: 20px; } }
   .area-head { font-family: var(--mono); font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); padding: 22px 4px 8px; }
   .mini { display: flex; gap: 2px; }
@@ -23,11 +24,17 @@
 <body data-page="tasks">
 <main>
   <div class="wrap">
-    <div class="page-head"><h1>Tasks</h1></div>
-    <p class="lede">Fifteen design tasks in ten areas of computer architecture. Select a block to jump to its task.</p>
-    <div class="package tasks-map" aria-label="The 15 tasks of ArchEval v1, grouped by area">
+    <div class="die-wrap">
+    <div>
+      <div class="page-head"><h1>Tasks</h1></div>
+      <p class="lede">Fifteen design tasks in ten areas of computer architecture.</p>
+      <p class="lede">In each task, the agent hands in a working design. A design grader scores it on held-out workloads against a published baseline and, for most tasks, a stronger improved baseline.</p>
+      <p class="lede">Select a block on the chip to jump to its task.</p>
+    </div>
+    <div class="package" aria-label="The 15 tasks of ArchEval v1, grouped by area">
       <div class="pads h t"></div><div class="pads h b"></div><div class="pads v l"></div><div class="pads v r"></div>
       <div class="die" id="die"></div>
+    </div>
     </div>
     <div class="board-foot" id="key" style="border:0;padding:0 4px 12px"></div>
     <div class="task-list" id="list"></div>
@@ -65,8 +72,8 @@
     </article>
   </div>
 </main>
-<script src="assets/data.js?v=20261206a"></script>
-<script src="assets/site.js?v=20261206a"></script>
-<script src="assets/js/tasks.js?v=20261206a"></script>
+<script src="assets/data.js?v=20261206g"></script>
+<script src="assets/site.js?v=20261206g"></script>
+<script src="assets/js/tasks.js?v=20261206g"></script>
 </body>
 </html>

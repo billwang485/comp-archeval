@@ -9,13 +9,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261206a">
+<link rel="stylesheet" href="assets/style.css?v=20261206g">
 </head>
 <body data-page="contribute">
 <main>
-<div class="wrap" style="max-width:1064px">
+<div class="narrow">
   <div class="page-head" id="people"><h1>Contributors</h1></div>
-  <p style="max-width:68ch">ArchEval v1 was built by 22 researchers at seven universities and Google. The next release is open to new tasks: see the <a href="#call">call for contributions</a> below.</p>
+  <p>ArchEval v1 was built by 22 researchers at seven universities and Google.</p>
+  <p>The next release is open to new tasks. See the <a href="#call">call for contributions</a> below.</p>
 
   <div class="group-label">Lead organizations</div>
   <div class="lead-box"><div class="leads" id="leads"></div></div>
@@ -43,7 +44,7 @@
   </div>
 
   <h2>How the benchmark grows</h2>
-  <p>ArchEval tasks are real design problems: the agent hands in a working design, and a design grader compares it with published and improved designs on workloads the agent never saw. The benchmark grows as a loop: architects contribute design problems as tasks, AI developers evaluate and improve their agents on them, and better agents come back to architects as better design tools.</p>
+  <p>Architects contribute design problems as tasks. AI developers improve their agents on these tasks. Better agents come back to architects as design tools.</p>
   <div class="loop" role="img" aria-label="Architects contribute tasks; AI developers evaluate and improve agents; better agents become design tools for architects">
     <div class="node">Computer architects</div>
     <div class="mid">contribute design problems →<br>← better design tools</div>
@@ -54,16 +55,19 @@
 
   <h2>What we’re looking for</h2>
   <ul>
-    <li><b>A real design problem.</b> A problem from your own research, where the agent must hand in a working design such as a policy, a kernel, RTL, a compiler or a simulator. Not a quiz, and not just choosing values for given parameters.</li>
-    <li><b>Objectively graded.</b> A design grader checks that the design works and meets every constraint, then measures it on a simulator, an analytical model or real hardware.</li>
-    <li><b>Strong baselines.</b> A published baseline run from its authors’ code and, where you can, an improved baseline that you made by improving on the published design and that has never been made public.</li>
-    <li><b>Held-out workloads.</b> Workloads for development, and separate workloads the agent never sees, used only for scoring.</li>
-    <li><b>Hard for today’s agents.</b> Tasks that the best agents cannot yet solve reliably show where they still fall short.</li>
+    <li><b>A real design problem.</b> It comes from your own research, and the agent hands in a working design: a policy, a kernel, RTL, a compiler or a simulator.</li>
+    <li><b>Objectively graded.</b> A design grader checks the design and measures it on a simulator, an analytical model or real hardware.</li>
+    <li><b>Strong baselines.</b> A published baseline from its authors’ code. Where you can, an improved baseline that has never been made public.</li>
+    <li><b>Held-out workloads.</b> Workloads that the agent never sees, used only for scoring.</li>
+    <li><b>Hard for today’s agents.</b> A task that the best agents cannot yet solve reliably.</li>
   </ul>
-  <p>Task authors write tasks in their own research area.</p>
 
   <h2>How ArchEval Infrastructure helps</h2>
-  <p>You define the architecture content: the specification, the tools, the workloads, the baselines and how a design is graded. Coding agents build the task code from your plan, one draft at a time. Every draft goes through checks for information leaks, hints and reward-hacking loopholes, and you decide which draft becomes the task. In ArchEval v1, the median task needed 3 to 13 hours of the task author’s time. Tasks use the Harbor task format.</p>
+  <div class="steps three">
+    <div class="step"><b>1 You define</b><span>The specification, the tools, the workloads, the baselines and how a design is graded.</span></div><span class="arrow">→</span>
+    <div class="step"><b>2 Agents build</b><span>Coding agents write the task code from your plan. Checks look at every draft for leaks, hints and loopholes.</span></div><span class="arrow">→</span>
+    <div class="step"><b>3 You decide</b><span>You choose which draft becomes the task. In ArchEval v1, the median task needed 3 to 13 hours of its author’s time.</span></div>
+  </div>
 
   <h2>Why contribute?</h2>
   <ul>
@@ -89,9 +93,9 @@
   </article>
 </div>
 </main>
-<script src="assets/data.js?v=20261206a"></script>
-<script src="assets/site.js?v=20261206a"></script>
-<script src="assets/js/contributors.js?v=20261206a"></script>
-<script src="assets/js/contribute.js?v=20261206a"></script>
+<script src="assets/data.js?v=20261206g"></script>
+<script src="assets/site.js?v=20261206g"></script>
+<script src="assets/js/contributors.js?v=20261206g"></script>
+<script src="assets/js/contribute.js?v=20261206g"></script>
 </body>
 </html>
