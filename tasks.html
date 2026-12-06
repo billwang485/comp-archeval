@@ -8,8 +8,8 @@
 <title>Tasks | ArchEval</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261205z">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261206a">
 <style>
   .die-wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; margin: 8px 0 40px; }
   .die-wrap p { color: var(--ink-2); max-width: 46ch; }
@@ -24,7 +24,7 @@
 <main>
   <div class="wrap">
     <div class="page-head"><h1>Tasks</h1></div>
-    <p class="lede">Fifteen design tasks in ten areas of computer architecture. In each task the agent hands in a working design, and a design grader scores it on held-out workloads against a published baseline and, for most tasks, a stronger improved baseline. Select a block to jump to its task.</p>
+    <p class="lede">Fifteen design tasks in ten areas of computer architecture. Select a block to jump to its task.</p>
     <div class="package tasks-map" aria-label="The 15 tasks of ArchEval v1, grouped by area">
       <div class="pads h t"></div><div class="pads h b"></div><div class="pads v l"></div><div class="pads v r"></div>
       <div class="die" id="die"></div>
@@ -33,28 +33,40 @@
     <div class="task-list" id="list"></div>
     <p style="color:var(--ink-2);font-size:14.5px;margin-top:16px">Published baselines run from their authors’ code; * marks code run with repairs. ** A reference to match, not a baseline to beat. Improved baselines were made for ArchEval by the task authors, who improved on the published design; they have never been disclosed. Task code and specifications: <span class="tbd">repository link TBD</span></p>
     <article class="how" id="how">
-    <h2>How a task works</h2>
-    <p>A task author defines five elements: the specification, the tools, the workloads, the baselines and the design grader. Coding agents then build the task from the task author’s plan, one draft at a time, under checks before and after trial runs, and the task author decides which draft becomes the task. The median task needed 3 to 13 hours of the task author’s time.</p>
-    <p>During evaluation, each agent works in its own container with the simulators or hardware the task needs. It cannot reach the design grader or the held-out workloads. The grader first checks that the design works and meets every constraint, then compares its performance on the held-out workloads with the baselines.</p>
-    <h3>Example: 64 KB branch predictor</h3>
+    <h2>A task has five parts</h2>
+    <p class="say">The task author defines them. Here they are for the 64 KB Branch Predictor.</p>
     <dl class="example">
-    <dt>Specification</dt><dd>Design a conditional branch predictor in C++ for the CBP-2016 interface, within a 64 KB storage budget. Metric: MPKI. 24 hours, offline.</dd>
-    <dt>Tools</dt><dd>The CBP-2016 trace simulator with its source, and a tool that runs a design on the development traces.</dd>
-    <dt>Workloads</dt><dd>13 SPEC CPU2006 traces for development. 12 SPEC CPU2017 traces held out for scoring.</dd>
-    <dt>Baselines</dt><dd>TAGE-SC-L and MPP from the authors’ code, and two improved designs.</dd>
-    <dt>Design grader</dt><dd>Checks that the predictor builds under the task’s rules, fits 64 KB and runs every trace in time, then compares its MPKI on the held-out traces with the baselines.</dd>
+      <dt>Specification</dt><dd>Design a branch predictor in C++ that fits in 64 KB. Lower MPKI is better. 24 hours, no internet.</dd>
+      <dt>Tools</dt><dd>A trace simulator, with its source code.</dd>
+      <dt>Workloads</dt><dd>13 traces to develop on. 12 other traces are held out for scoring.</dd>
+      <dt>Baselines</dt><dd>TAGE-SC-L and MPP, which are published. Two improved designs.</dd>
+      <dt>Design grader</dt><dd>Checks that the predictor builds, fits 64 KB and runs in time. Then it measures MPKI on the held-out traces.</dd>
     </dl>
 
-    <h2>Two baselines, and why</h2>
-    <p>Most tasks compare the agent’s design with a well-known published design and with a stronger improved design that the task author made by improving on the published one. Published designs appear in the training data of language models, so an agent may recall them: in one run, an agent wrote TAGE-SC-L with more than 20 exact parameters before any simulation. The improved design is new, so no agent can have seen it.</p>
+    <h2>How a run is graded</h2>
+    <div class="steps three">
+      <div class="step"><b>1 Design</b><span>The agent works alone with the task’s simulator or hardware. It cannot see the grader or the held-out workloads.</span></div><span class="arrow">→</span>
+      <div class="step"><b>2 Check</b><span>The design grader checks that the design works and meets every constraint.</span></div><span class="arrow">→</span>
+      <div class="step"><b>3 Compare</b><span>The grader measures the design on the held-out workloads and compares it with the baselines.</span></div>
+    </div>
 
-    <h2>Checks against reward hacking</h2>
-    <p>In an early draft of the branch predictor task, a 50-line predictor scored zero mispredictions by reading each branch’s outcome before predicting it. Architecture adds a second kind of loophole: a design that scores well only because the task’s model leaves out a cost, such as area. ArchEval’s checks look for both. The <a href="results.html#analysis">analysis</a> shows how many loopholes the checks closed.</p>
+    <h2>Every design is compared with two baselines</h2>
+    <div class="pair">
+      <div class="card"><h3>Published baseline</h3><p>A well-known published design, run from its authors’ code.</p><p>An agent may have memorized it. In one run, an agent wrote TAGE-SC-L with more than 20 exact parameters before any simulation.</p></div>
+      <div class="card strong"><h3>Improved baseline</h3><p>A stronger design. The task author made it by improving the published one.</p><p>It is new, so no agent can have seen it.</p></div>
+    </div>
+
+    <h2>The checks look for two kinds of reward hacking</h2>
+    <div class="pair">
+      <div class="card"><h3>Reading the answer</h3><p>In an early draft of the branch predictor task, a 50-line predictor scored zero mispredictions. It read each branch’s outcome before predicting it.</p></div>
+      <div class="card"><h3>Using a cost that the task leaves out</h3><p>A design scores well only because the task’s model does not charge for something, such as area.</p></div>
+    </div>
+    <p class="say">The <a href="results.html#analysis">analysis</a> shows how many loopholes the checks closed.</p>
     </article>
   </div>
 </main>
-<script src="assets/data.js?v=20261205z"></script>
-<script src="assets/site.js?v=20261205z"></script>
-<script src="assets/js/tasks.js?v=20261205z"></script>
+<script src="assets/data.js?v=20261206a"></script>
+<script src="assets/site.js?v=20261206a"></script>
+<script src="assets/js/tasks.js?v=20261206a"></script>
 </body>
 </html>
