@@ -8,7 +8,6 @@
     ["results", "results.html", "Results"],
     ["run", "run.html", "Run"],
     ["contribute", "contribute.html", "Contribute"],
-    ["contributors", "contributors.html", "Contributors"],
     ["announcement", "announcement.html", "Announcements"],
   ];
   const logo = `<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="2" fill="#18212E"/><rect x="11" y="11" width="10" height="10" fill="#A51C30"/><g fill="#AEB6BF"><rect x="9" y="1" width="2" height="4"/><rect x="15" y="1" width="2" height="4"/><rect x="21" y="1" width="2" height="4"/><rect x="9" y="27" width="2" height="4"/><rect x="15" y="27" width="2" height="4"/><rect x="21" y="27" width="2" height="4"/><rect x="1" y="9" width="4" height="2"/><rect x="1" y="15" width="4" height="2"/><rect x="1" y="21" width="4" height="2"/><rect x="27" y="9" width="4" height="2"/><rect x="27" y="15" width="4" height="2"/><rect x="27" y="21" width="4" height="2"/></g></svg>`;

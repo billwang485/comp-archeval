@@ -5,16 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Call for Contributions | ArchEval</title>
+<title>Contribute | ArchEval</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261205x">
+<link rel="stylesheet" href="assets/style.css?v=20261205z">
 </head>
 <body data-page="contribute">
 <main>
-<article class="narrow">
-  <div class="page-head"><h1>Call for Contributions</h1></div>
+<div class="wrap" style="max-width:1064px">
+  <div class="page-head" id="people"><h1>Contributors</h1></div>
+  <p style="max-width:68ch">ArchEval v1 was built by 22 researchers at seven universities and Google. The next release is open to new tasks: see the <a href="#call">call for contributions</a> below.</p>
+
+  <div class="group-label">Lead organizations</div>
+  <div class="lead-box"><div class="leads" id="leads"></div></div>
+
+  <div class="group-label">Contributing organizations</div>
+  <div class="lead-box"><div class="leads small" id="others"></div></div>
+
+  <div class="group-label">Benchmark organizing team</div>
+  <div class="people" id="team"></div>
+
+  <div class="group-label">Task contributors</div>
+  <div class="people" id="contributors"></div>
+
+  <article class="how" id="call">
+  <div class="page-head"><h1>Call for contributions</h1></div>
 
   <div class="box">
     <p class="box-title">Contribute to the next ArchEval release</p>
@@ -26,8 +42,7 @@
     <div class="timeline"><span><b>v0.5</b> released Jul 2026</span><span>→</span><span><b>v1</b> current release</span><span>→</span><span><b>next</b> deadline <span class="tbd">TBD</span></span></div>
   </div>
 
-  <h2>About</h2>
-  <p>ArchEval is a community benchmark for AI agents in computer architecture, led by Harvard University, Columbia University and Google. ArchEval v1 was built by 22 researchers at seven universities and Google, and its fifteen tasks were written by eight task authors, PhD students who each wrote tasks in their own research area.</p>
+  <h2>How the benchmark grows</h2>
   <p>ArchEval tasks are real design problems: the agent hands in a working design, and a design grader compares it with published and improved designs on workloads the agent never saw. The benchmark grows as a loop: architects contribute design problems as tasks, AI developers evaluate and improve their agents on them, and better agents come back to architects as better design tools.</p>
   <div class="loop" role="img" aria-label="Architects contribute tasks; AI developers evaluate and improve agents; better agents become design tools for architects">
     <div class="node">Computer architects</div>
@@ -71,10 +86,12 @@
     <li><a href="https://github.com/harbor-framework/harbor">Harbor</a>: the task format and runner</li>
   </ul>
   <p>Questions? See the <a href="contact.html">contact page</a>.</p>
-</article>
+  </article>
+</div>
 </main>
-<script src="assets/data.js?v=20261205x"></script>
-<script src="assets/site.js?v=20261205x"></script>
-<script src="assets/js/contribute.js?v=20261205x"></script>
+<script src="assets/data.js?v=20261205z"></script>
+<script src="assets/site.js?v=20261205z"></script>
+<script src="assets/js/contributors.js?v=20261205z"></script>
+<script src="assets/js/contribute.js?v=20261205z"></script>
 </body>
 </html>
