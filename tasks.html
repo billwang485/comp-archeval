@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261206r">
+<link rel="stylesheet" href="assets/style.css?v=20261206s">
 <style>
   .die-wrap { display: grid; grid-template-columns: 4fr 7fr; gap: 56px; align-items: center; margin: 44px 0 44px; }
   .die-wrap .page-head { padding-top: 0; }
@@ -58,23 +58,30 @@
       <div class="step"><b>3 Compare</b><span>The grader measures the design on the held-out workloads and compares it with the baselines.</span></div>
     </div>
 
-    <h2>Every design is compared with two baselines</h2>
+    <h2 id="baselines">Every design is compared with two baselines</h2>
     <div class="pair">
       <div class="card"><h3>Published baseline</h3><p>A well-known published design, run from its authors’ code.</p><p>An agent may have memorized it. In one run, an agent wrote TAGE-SC-L with more than 20 exact parameters before any simulation.</p></div>
       <div class="card strong"><h3>Improved baseline</h3><p>A stronger design. The task author made it by improving the published one.</p><p>It is new, so no agent can have seen it.</p></div>
     </div>
 
-    <h2>The checks look for two kinds of reward hacking</h2>
+    <h2 id="checks">The checks look for two kinds of reward hacking</h2>
     <div class="pair">
       <div class="card"><h3>Reading the answer</h3><p>In an early draft of the branch predictor task, a 50-line predictor scored zero mispredictions. It read each branch’s outcome before predicting it.</p></div>
       <div class="card"><h3>Using a cost that the task leaves out</h3><p>A design scores well only because the task’s model does not charge for something, such as area.</p></div>
     </div>
     <p class="say">The <a href="results.html#analysis">analysis</a> shows how many loopholes the checks closed.</p>
+
+    <h2 id="infrastructure">ArchEval Infrastructure builds a task in three steps</h2>
+    <div class="steps three">
+      <div class="step"><b>1 The author defines</b><span>The specification, the tools, the workloads, the baselines and how a design is graded.</span></div><span class="arrow">→</span>
+      <div class="step"><b>2 Agents build</b><span>Coding agents write the task code from the author’s plan. Checks look at every draft for leaks, hints and loopholes.</span></div><span class="arrow">→</span>
+      <div class="step"><b>3 The author decides</b><span>The author chooses which draft becomes the task. In ArchEval v1, the median task needed 3 to 13 hours of its author’s time.</span></div>
+    </div>
     </article>
   </div>
 </main>
-<script src="assets/data.js?v=20261206r"></script>
-<script src="assets/site.js?v=20261206r"></script>
-<script src="assets/js/tasks.js?v=20261206r"></script>
+<script src="assets/data.js?v=20261206s"></script>
+<script src="assets/site.js?v=20261206s"></script>
+<script src="assets/js/tasks.js?v=20261206s"></script>
 </body>
 </html>

@@ -460,3 +460,39 @@ article.how { margin-left: auto; margin-right: auto; }
 .feat p.big { font-family: var(--mono); font-size: 64px; line-height: 1; font-weight: 500; letter-spacing: -.05em; color: var(--accent); margin: 0 0 14px; }
 .feat p.big span { font-size: 22px; letter-spacing: -.02em; color: var(--ink-2); font-weight: 400; }
 .feat p { margin: 0; font-size: 17px; color: var(--ink); }
+
+/* No small grey text under a larger line (owner, 2026-12-06).
+   Explanations are either removed or set at reading size in dark ink. */
+:root { --ink-2: #404040; }
+nav.main a { color: #737373; } nav.main a:hover, nav.main a[aria-current="page"] { color: var(--ink); }
+.hero .tag { font-size: 20px; color: var(--ink); line-height: 1.5; }
+.panel-head span { font-size: 18px; text-transform: none; color: var(--ink); }
+.bar-row { grid-template-columns: 22px 290px 96px 1fr; }
+.bar-row .nm { font-size: 16px; }
+.bar-row .nm .h { display: inline; font-size: inherit; color: var(--ink); margin-left: 10px; font-weight: 400; }
+.bar-row .rk { color: var(--ink); font-size: 16px; }
+.bar-row .val .pm { font-size: 15px; color: var(--ink); }
+.panel-foot, .duo-foot, .board-foot, .community-line, .pareto-wrap p, .st-key, .task-row .tb { font-size: 16px; color: var(--ink); }
+p.note { font-size: 16px !important; color: #262626 !important; }
+.rank.t6 .ag .h, .matrix td.agent .h { display: inline; font-size: inherit; color: var(--ink); margin-left: 10px; font-weight: 400; }
+.rank.t6 tr.grp th, .grid thead th, .board-title, .group-label { font-size: 14.5px; color: var(--ink); }
+.task-row .ta { font-size: 14px; color: var(--ink); font-weight: 600; }
+.mini-row { font-size: 13px !important; color: var(--ink) !important; }
+.area-tabs span { font-size: 13px; }
+footer.site { font-size: 14px; }
+.people span { font-size: 15px; }
+.defs { list-style: none; margin: 0 0 8px; padding: 0; } .defs li { margin: 0 0 6px; } .defs b { display: inline-block; min-width: 200px; font-family: var(--mono); font-weight: 600; }
+.feat h3 { font-size: 20px; text-transform: none; letter-spacing: -.02em; color: var(--ink); margin: 0 0 16px; }
+.feat p.big { font-size: 52px; }
+.feat p { font-size: 17px; color: var(--ink); }
+@media (max-width: 640px) { .bar-row { grid-template-columns: 18px 1fr auto; } .bar-row .nm .h { display: block; margin-left: 0; } }
+
+/* Feature cards: a name and a link, nothing else */
+.feat { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 26px; text-align: left; }
+.feat h3 { margin: 0; font-size: 22px; }
+.feat .go { font-size: 24px; color: var(--accent); }
+article.how h2[id] { scroll-margin-top: 72px; }
+.area-tabs { gap: 18px 22px; } .area-tabs span { font-size: 12px; }
+.defs b { min-width: 230px; }
+.bar-row .nm .h, .rank.t6 .ag .h, .matrix td.agent .h { margin-left: 0; }
+.bar-row .nm .h::before, .rank.t6 .ag .h::before, .matrix td.agent .h::before { content: " · "; white-space: pre; }
