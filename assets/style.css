@@ -511,3 +511,6 @@ article.how h2[id] { scroll-margin-top: 72px; }
 .feat { flex-direction: column; justify-content: center; gap: 14px; padding: 30px 20px 28px; text-align: center; }
 .feat svg { width: 40px; height: 40px; color: var(--accent); }
 .feat h3 { font-size: 21px; }
+
+.news h3.need { margin: 26px 0 8px; font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.35; max-width: 34em; padding-left: 14px; border-left: 3px solid var(--accent); }
+.news h3.need + p { padding-left: 17px; }
