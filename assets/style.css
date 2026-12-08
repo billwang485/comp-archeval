@@ -514,3 +514,4 @@ article.how h2[id] { scroll-margin-top: 72px; }
 
 .news h3.need { margin: 26px 0 8px; font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.35; max-width: 34em; padding-left: 14px; border-left: 3px solid var(--accent); }
 .news h3.need + p { padding-left: 17px; }
+.news p.in { padding-left: 17px; }
