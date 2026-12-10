@@ -560,3 +560,18 @@ table.pw td { text-align: center; padding: 13px 6px; min-width: 62px; } table.pw
 table.pw .avg { padding-left: 16px; background: none; }
 .lead-bars .bar-row { grid-template-columns: 22px 350px 104px 1fr; } .lead-bars .bar-row .nm { font-size: 17px; }
 @media (max-width: 1100px) { .lead-bars .bar-row { grid-template-columns: 22px 1fr auto; } }
+
+/* Arena matrix: the win-rate bar leads, the cells stay quiet */
+.pw-best { margin: 0 0 14px; font-family: var(--prose); font-size: 19px; } .pw-best b { color: var(--accent); font-weight: 700; }
+table.pw { border-spacing: 0; } table.pw td, table.pw th { border-bottom: 1px solid var(--line); }
+table.pw thead th { font-size: 13.5px; }
+table.pw td.rk { min-width: 0; width: 26px; padding: 13px 4px; }
+table.pw td.avg { text-align: left; padding: 10px 22px 10px 6px; min-width: 210px; white-space: nowrap; }
+table.pw td.avg b { display: inline-block; width: 52px; font-size: 17px; }
+table.pw .wb { display: inline-block; vertical-align: middle; width: 130px; height: 16px; background: #ECECEC; }
+table.pw .wb span { display: block; height: 100%; background: var(--accent); }
+table.pw th.avg { text-align: left; padding-left: 6px; }
+table.pw td.w { color: var(--ink); font-weight: 600; } table.pw td.l { color: #8A8A8A; background: none; }
+table.pw td.self { background: none; } table.pw td.self::after { content: "·"; color: #BBB; }
+table.pw tr.top th { color: var(--accent); }
+table.pw td.avg { min-width: 0; padding-right: 14px; } table.pw .wb { width: 90px; } table.pw td { min-width: 50px; padding: 13px 4px; } table.pw thead th { padding: 6px 4px; } .fig-box { padding: 16px 14px; }

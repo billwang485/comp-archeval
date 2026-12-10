@@ -19,16 +19,22 @@
   let cur = "all";
   pick.innerHTML = [{ id: "all", name: "All 15 tasks" }, ...D.tasks].map(t =>
     `<button class="tp" data-t="${t.id}" aria-pressed="${t.id === cur}">${t.name}</button>`).join("");
-  function color(v) {
-    if (v === 50) return "background:#F3F3F3";
-    if (v > 50) { const k = (v - 50) / 50; return `background:rgba(165,28,48,${(.12 + .88 * k).toFixed(2)});color:${k > .45 ? "#fff" : "#0A0A0A"}`; }
-    const k = (50 - v) / 50; return `background:rgba(70,78,90,${(.06 + .34 * k).toFixed(2)})`;
+  /* The eye should land on the best agent: rows and columns are sorted by the win rate on the selected tasks,
+     the win rate is a crimson bar beside the name, and the cells are quiet (a pale tint where the row agent wins). */
+  function cell(v) {
+    if (v == null) return '<td class="self"></td>';
+    if (v > 50) return `<td class="w" style="background:rgba(165,28,48,${(.05 + .20 * (v - 50) / 50).toFixed(2)})">${v}%</td>`;
+    return `<td class="l">${v}%</td>`;
   }
   function draw() {
     const m = cur === "all" ? P.all : P.tasks[cur];
-    const mean = m.map(r => Math.round(r.filter(v => v != null).reduce((x, y) => x + y, 0) / 5));
-    mx.innerHTML = `<table class="pw"><thead><tr><th></th>${ag.map(a => `<th>vs ${a.short}</th>`).join("")}<th class="avg">Win rate</th></tr></thead><tbody>${
-      ag.map((a, i) => `<tr><th>${a.model}</th>${m[i].map(v => v == null ? '<td class="self"></td>' : `<td style="${color(v)}">${v}%</td>`).join("")}<td class="avg"><b>${mean[i]}%</b></td></tr>`).join("")}</tbody></table>`;
+    const mean = m.map(r => r.filter(v => v != null).reduce((x, y) => x + y, 0) / 5);
+    const ord = ag.map((_, i) => i).sort((x, y) => mean[y] - mean[x]);
+    const best = ag[ord[0]];
+    const where = cur === "all" ? "over all 15 tasks" : "on " + D.tasks.find(t => t.id === cur).name;
+    mx.innerHTML = `<p class="pw-best">Best ${where}: <b>${best.model}</b>, ${Math.round(mean[ord[0]])}% win rate</p>
+      <table class="pw"><thead><tr><th></th><th></th><th class="avg">Win rate</th>${ord.map(j => `<th>vs ${ag[j].short}</th>`).join("")}</tr></thead><tbody>${
+      ord.map((i, r) => `<tr class="${r === 0 ? "top" : ""}"><td class="rk">${r + 1}</td><th>${ag[i].model}</th><td class="avg"><b>${Math.round(mean[i])}%</b><span class="wb"><span style="width:${mean[i]}%"></span></span></td>${ord.map(j => cell(m[i][j])).join("")}</tr>`).join("")}</tbody></table>`;
   }
   pick.addEventListener("click", e => {
     const b = e.target.closest("button[data-t]"); if (!b) return;
