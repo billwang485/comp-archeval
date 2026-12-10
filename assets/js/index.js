@@ -15,6 +15,9 @@
     }).join("");
   }
   panel("p-imp", "imp", "impCI");
+  const top = [...D.agents].sort((x, y) => y.imp - x.imp)[0];
+  document.getElementById("lead-num").textContent = top.imp + "%";
+  document.getElementById("lead-line").textContent = `of the runs of ${top.model}, the best of ${D.agents.length} agents, beat every baseline.`;
 
   /* Entry: the frosted pane with the name and tagline slides away as the page scrolls, and uncovers the ranking. */
   const stage = document.getElementById("stage"), glass = document.getElementById("glass");
