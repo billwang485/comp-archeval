@@ -575,3 +575,19 @@ table.pw td.w { color: var(--ink); font-weight: 600; } table.pw td.l { color: #8
 table.pw td.self { background: none; } table.pw td.self::after { content: "·"; color: #BBB; }
 table.pw tr.top th { color: var(--accent); }
 table.pw td.avg { min-width: 0; padding-right: 14px; } table.pw .wb { width: 90px; } table.pw td { min-width: 50px; padding: 13px 4px; } table.pw thead th { padding: 6px 4px; } .fig-box { padding: 16px 14px; }
+/* One page width everywhere: every page fills the same full-width container as the home page (owner, 2026-12-10) */
+.narrow { max-width: none; margin: 0; padding: 0 var(--gutter); }
+article.how { max-width: none; margin-left: 0; margin-right: 0; }
+.analysis > *, .finding { max-width: none; margin-left: 0; margin-right: 0; }
+article p, article li, .finding p, .lede, .news p, .finding ul { max-width: 80ch; }
+.narrow .people { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.contacts { grid-template-columns: repeat(auto-fit, minmax(280px, 420px)); }
+.arena-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; margin-top: 26px; }
+.arena-cols .arena-panel { margin: 0; }
+.arena-cols .steps.three { grid-template-columns: 1fr; display: grid; gap: 10px; } .arena-cols .steps .arrow { display: none; }
+.arena-cols h2 { margin-top: 0; padding-top: 0; border: 0; }
+table.pw td { padding: 15px 8px; font-size: 16px; } table.pw .wb { width: 220px; height: 18px; } table.pw thead th { font-size: 14.5px; }
+.news-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: start; } .news-grid .news { margin: 0; } .news-grid .news.wide { grid-column: 1 / -1; }
+@media (max-width: 960px) { .arena-cols, .news-grid { grid-template-columns: 1fr; } table.pw .wb { width: 90px; } }
+.news-grid .news:last-child:nth-child(even) { grid-column: 1 / -1; } .news.wide .need-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.need-grid { margin: 8px 0 22px; } .need-grid h3.need { margin-top: 14px; } @media (max-width: 960px) { .news.wide .need-grid { grid-template-columns: 1fr; } }
