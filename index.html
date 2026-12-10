@@ -10,36 +10,36 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Geist:wght@400..700&family=Google+Sans+Code:wght@300..800&family=IBM+Plex+Sans:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261207f">
+<link rel="stylesheet" href="assets/style.css?v=20261210a">
 </head>
-<body data-page="arena">
+<body data-page="home">
 <main>
-  <section class="hero wrap">
-    <h1>ArchEval <span class="v">v1</span></h1>
-    <p class="tag">The first benchmark of open-ended design tasks for AI agents across computer architecture</p>
-    <div class="btns">
-      <a class="btn" href="run.html">Run the benchmark <span class="i">&gt;_</span></a>
-      <a class="btn" href="tasks.html">View the tasks <span class="i">→</span></a>
-      <a class="btn" href="contribute.html#call">Contribute a task <span class="i">+</span></a>
-      <a class="btn" href="run.html#citation">Cite the benchmark <span class="i">”</span></a>
+  <div class="stage" id="stage">
+    <div class="pin">
+      <section class="wrap lead-panel">
+        <div class="panel">
+          <div class="panel-head"><h2>Beat-Improved</h2><span>Runs that beat every baseline</span></div>
+          <div class="bars" id="p-imp"></div>
+          <p class="panel-foot">The improved baseline is a strong new design that no agent has ever seen.</p>
+        </div>
+        <p class="duo-foot">± 95% interval. <a href="arena.html">Head-to-head arena →</a> <a href="results.html">Full results →</a></p>
+      </section>
+      <section class="glass" id="glass">
+        <div class="hero wrap">
+          <svg class="big-logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="2" fill="#18212E"/><rect x="11" y="11" width="10" height="10" fill="#A51C30"/><g fill="#AEB6BF"><rect x="9" y="1" width="2" height="4"/><rect x="15" y="1" width="2" height="4"/><rect x="21" y="1" width="2" height="4"/><rect x="9" y="27" width="2" height="4"/><rect x="15" y="27" width="2" height="4"/><rect x="21" y="27" width="2" height="4"/><rect x="1" y="9" width="4" height="2"/><rect x="1" y="15" width="4" height="2"/><rect x="1" y="21" width="4" height="2"/><rect x="27" y="9" width="4" height="2"/><rect x="27" y="15" width="4" height="2"/><rect x="27" y="21" width="4" height="2"/></g></svg>
+          <h1>ArchEval <span class="v">v1</span></h1>
+          <p class="tag">The first benchmark of open-ended design tasks for AI agents across computer architecture</p>
+          <div class="btns">
+            <a class="btn" href="run.html">Run the benchmark <span class="i">&gt;_</span></a>
+            <a class="btn" href="tasks.html">View the tasks <span class="i">→</span></a>
+            <a class="btn" href="contribute.html#call">Contribute a task <span class="i">+</span></a>
+            <a class="btn" href="run.html#citation">Cite the benchmark <span class="i">”</span></a>
+          </div>
+          <p class="scroll-hint" aria-hidden="true">Scroll ↓</p>
+        </div>
+      </section>
     </div>
-  </section>
-
-  <section class="wrap" id="arena" style="scroll-margin-top:72px">
-    <div class="duo">
-      <div class="panel">
-        <div class="panel-head"><h2>Arena</h2><span>Head-to-head win rate</span></div>
-        <div class="bars" id="p-win"></div>
-        <p class="panel-foot">The chance that an agent’s run beats another agent’s run on the same task.</p>
-      </div>
-      <div class="panel">
-        <div class="panel-head"><h2>Beat-Improved</h2><span>Runs that beat every baseline</span></div>
-        <div class="bars" id="p-imp"></div>
-        <p class="panel-foot">The improved baseline is a new design that no agent can have seen.</p>
-      </div>
-    </div>
-    <p class="duo-foot">± 95% interval. <a href="results.html">Full results, cost and every run →</a></p>
-  </section>
+  </div>
 
   <section class="wrap features-sec">
     <h2 class="sec">Three features of ArchEval</h2>
@@ -63,8 +63,8 @@
     </div>
   </section>
 </main>
-<script src="assets/data.js?v=20261207f"></script>
-<script src="assets/site.js?v=20261207f"></script>
-<script src="assets/js/index.js?v=20261207f"></script>
+<script src="assets/data.js?v=20261210a"></script>
+<script src="assets/site.js?v=20261210a"></script>
+<script src="assets/js/index.js?v=20261210a"></script>
 </body>
 </html>

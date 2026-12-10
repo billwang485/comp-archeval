@@ -14,8 +14,22 @@
       </div>`;
     }).join("");
   }
-  panel("p-win", "win", "winCI");
   panel("p-imp", "imp", "impCI");
+
+  /* Entry: the frosted pane with the name and tagline slides away as the page scrolls, and uncovers the ranking. */
+  const stage = document.getElementById("stage"), glass = document.getElementById("glass");
+  const still = window.matchMedia("(max-width: 900px), (max-height: 640px), (prefers-reduced-motion: reduce)");
+  function slide() {
+    if (still.matches) { glass.style.transform = ""; glass.style.opacity = ""; return; }
+    const span = stage.offsetHeight - window.innerHeight;
+    const p = Math.min(1, Math.max(0, window.scrollY / Math.max(1, span)));
+    glass.style.transform = `translateY(${-p * 100}%)`;
+    glass.style.opacity = p > .85 ? String(1 - (p - .85) / .15) : "1";
+    glass.style.pointerEvents = p > .5 ? "none" : "";
+  }
+  window.addEventListener("scroll", slide, { passive: true });
+  window.addEventListener("resize", slide);
+  slide();
 
   AE.die(document.getElementById("die"), "tasks.html");
   document.getElementById("leads").innerHTML = AE.orgs(D.leads);

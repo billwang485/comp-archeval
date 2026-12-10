@@ -515,3 +515,24 @@ article.how h2[id] { scroll-margin-top: 72px; }
 .news h3.need { margin: 26px 0 8px; font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.35; max-width: 34em; padding-left: 14px; border-left: 3px solid var(--accent); }
 .news h3.need + p { padding-left: 17px; }
 .news p.in { padding-left: 17px; }
+
+/* Home entry: a frosted pane with the name slides up on scroll and uncovers the Beat-Improved ranking */
+.stage { height: calc(200vh - 56px); }
+.pin { position: sticky; top: 56px; height: calc(100vh - 56px); overflow: hidden; display: flex; align-items: center; }
+.lead-panel { width: 100%; max-width: 980px; margin: 0 auto; }
+.glass { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(22px) saturate(1.15); backdrop-filter: blur(22px) saturate(1.15); border-bottom: 1px solid var(--line); will-change: transform; }
+.glass .hero { padding: 0 0 40px; }
+.big-logo { width: 96px; height: 96px; margin-bottom: 26px; }
+.glass .hero h1 { font-size: clamp(48px, 9vw, 104px); margin-bottom: 24px; }
+.glass .hero .tag { font-size: 22px; margin-bottom: 34px; }
+.scroll-hint { margin: 44px 0 0; font-size: 14px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); animation: hint 1.8s ease-in-out infinite; }
+@keyframes hint { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+@media (max-width: 900px), (max-height: 640px), (prefers-reduced-motion: reduce) {
+  .stage { height: auto; } .pin { position: static; height: auto; overflow: visible; display: flex; flex-direction: column-reverse; }
+  .glass { position: static; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; padding: 48px 0 36px; }
+  .scroll-hint { display: none; } .lead-panel { margin-bottom: 8px; }
+}
+.arena-panel { margin: 26px 0 8px; }
+article .panel-head h2 { margin: 0; padding: 0; border: 0; font-size: 24px; text-transform: uppercase; }
+article .panel-head h2::before { content: none; }
+article .panel-foot { max-width: none; margin: 0; }

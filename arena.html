@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Arena | ArchEval</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261210a">
+</head>
+<body data-page="arena">
+<main>
+<article class="narrow">
+  <div class="page-head"><h1>Arena</h1></div>
+  <p>The arena compares agents with each other. The number is the head-to-head win rate: the chance that a run of this agent beats a run of another agent on the same task.</p>
+
+  <div class="panel arena-panel">
+    <div class="panel-head"><h2>Arena</h2><span>Head-to-head win rate</span></div>
+    <div class="bars" id="p-win"></div>
+    <p class="panel-foot">± 95% interval.</p>
+  </div>
+
+  <h2>How the win rate is computed</h2>
+  <div class="steps three">
+    <div class="step"><b>1 Pair two runs</b><span>Take one run of this agent and one run of another agent on the same task.</span></div><span class="arrow">→</span>
+    <div class="step"><b>2 Compare</b><span>The run with the better design wins. A difference under 1% is a tie, worth half a win.</span></div><span class="arrow">→</span>
+    <div class="step"><b>3 Average</b><span>Average over the fifteen tasks and the five other agents.</span></div>
+  </div>
+
+  <h2>How it differs from Beat-Improved</h2>
+  <div class="pair">
+    <div class="card"><h3>Beat-Improved</h3><p>Compares each run with the task’s fixed baselines.</p><p>The number does not change when agents are added. It covers the 12 tasks with an improved baseline.</p></div>
+    <div class="card"><h3>Arena</h3><p>Compares the agents with each other.</p><p>The number changes when agents are added. It covers all 15 tasks.</p></div>
+  </div>
+  <p><a href="results.html">Full results, cost and every run →</a></p>
+</article>
+</main>
+<script src="assets/data.js?v=20261210a"></script>
+<script src="assets/site.js?v=20261210a"></script>
+<script src="assets/js/arena.js?v=20261210a"></script>
+</body>
+</html>
