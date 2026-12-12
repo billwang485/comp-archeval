@@ -165,7 +165,7 @@ window.ARCHEVAL = {
 
   /* People, in the order of the arXiv paper. [name, institution number, co-first author]. */
   authors: [
-    ["Chenyu Wang", 1, true], ["Zishen Wan", 2, true], ["Andy Cheng", 1], ["Minxing Chu", 3],
+    ["Chenyu Wang", 1, true], ["Zishen Wan", 2, true], ["Andrew Cheng", 1], ["Minxing Chu", 3],
     ["Steven Dillmann", 4], ["Haebin Do", 1], ["Varun Gohil", 5], ["Haiyue Ma", 6], ["Jeffrey Ma", 1],
     ["Shvetank Prakash", 1], ["Zhenting Qi", 1], ["Jiahe Shi", 5], ["Genhao Zhang", 2], ["Yichong Zhang", 2],
     ["Yiwei Zhao", 7], ["David Brooks", 1], ["Gu-Yeon Wei", 1], ["Abraham Gonzalez", 8], ["Akanksha Jain", 8],
