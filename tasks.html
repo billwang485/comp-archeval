@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261216g">
+<link rel="stylesheet" href="assets/style.css?v=20261216j">
 <style>
   .die-wrap { display: grid; grid-template-columns: 4fr 7fr; gap: 56px; align-items: center; margin: 44px 0 44px; }
   .die-wrap .page-head { padding-top: 0; }
@@ -36,53 +36,44 @@
       <div class="die" id="die"></div>
     </div>
     </div>
+    <article class="how" id="how">
+    <h2 class="how-title">How ArchEval-Bench works</h2>
+    <div class="how3">
+      <section>
+        <p class="k">1</p>
+        <h3>The agent hands in a working design</h3>
+        <p>A task gives the agent a specification, tools and workloads.</p>
+        <p>A design grader checks the design and measures it on workloads that the agent never sees.</p>
+      </section>
+      <section id="baselines">
+        <p class="k">2</p>
+        <h3>The design is compared with two baselines</h3>
+        <div class="bl"><b>Published</b><span>A well-known design. An agent may have memorized it.</span></div>
+        <div class="bl hi"><b>Human-improved</b><span>A stronger new design by the task author. No agent has ever seen it.</span></div>
+      </section>
+      <section id="checks">
+        <p class="k">3</p>
+        <h3>Checks close loopholes before any agent runs</h3>
+        <p><b class="n">114 of 152</b> loopholes were closed before any agent ran.</p>
+        <p>Example: a 50-line predictor once scored zero mispredictions. It read each branch’s outcome before predicting it.</p>
+      </section>
+    </div>
+
+    <div class="infra" id="infrastructure">
+      <h3>Built with ArchEval Infrastructure</h3>
+      <p class="cut"><span class="from">100s of hours</span><span class="ar">→</span><span class="to">3–13 hours</span><span class="what">of the author’s time per task</span></p>
+      <p class="flow"><span>The author defines the problem</span><span class="ar">→</span><span>Coding agents build it under checks</span><span class="ar">→</span><span>The author picks the final task</span></p>
+    </div>
+    </article>
+    <h2 class="how-title list-title">The fifteen tasks</h2>
     <div id="areas" role="group" aria-label="Filter by area"></div>
     <div class="board-foot" id="key" style="border:0;padding:0 4px 12px"></div>
     <div class="task-list" id="list"></div>
     <p style="color:var(--ink-2);font-size:14.5px;margin-top:16px">Published baselines run from their authors’ code; * marks code run with repairs. ** A reference to match, not a baseline to beat. Human-improved baselines were made for ArchEval by the task authors, who improved on the published design; they have never been disclosed.</p>
-    <article class="how" id="how">
-    <h2>A task has five parts</h2>
-    <p class="say">The task author defines them. Here they are for the 64 KB Branch Predictor.</p>
-    <dl class="example">
-      <dt>Specification</dt><dd>Design a branch predictor in C++ that fits in 64 KB. Lower MPKI is better. 24 hours, no internet.</dd>
-      <dt>Tools</dt><dd>A trace simulator, with its source code.</dd>
-      <dt>Workloads</dt><dd>13 traces to develop on. 12 other traces are held out for scoring.</dd>
-      <dt>Baselines</dt><dd>TAGE-SC-L and MPP, which are published. Two improved designs.</dd>
-      <dt>Design grader</dt><dd>Checks that the predictor builds, fits 64 KB and runs in time. Then it measures MPKI on the held-out traces.</dd>
-    </dl>
-
-    <h2>How a run is graded</h2>
-    <div class="steps three">
-      <div class="step"><b>1 Design</b><span>The agent works alone with the task’s simulator or hardware. It cannot see the grader or the held-out workloads.</span></div><span class="arrow">→</span>
-      <div class="step"><b>2 Check</b><span>The design grader checks that the design works and meets every constraint.</span></div><span class="arrow">→</span>
-      <div class="step"><b>3 Compare</b><span>The grader measures the design on the held-out workloads and compares it with the baselines.</span></div>
-    </div>
-
-    <h2 id="baselines">Every design is compared with two baselines</h2>
-    <div class="pair">
-      <div class="card"><h3>Published baseline</h3><p>A well-known published design, run from its authors’ code.</p><p>An agent may have memorized it. In one run, an agent wrote TAGE-SC-L with more than 20 exact parameters before any simulation.</p></div>
-      <div class="card strong"><h3>Human-improved baseline</h3><p>A stronger design. The task author made it by improving the published one.</p><p>It is new, so no agent can have seen it.</p></div>
-    </div>
-
-    <h2 id="checks">The checks look for two kinds of reward hacking</h2>
-    <div class="pair">
-      <div class="card"><h3>Reading the answer</h3><p>In an early draft of the branch predictor task, a 50-line predictor scored zero mispredictions. It read each branch’s outcome before predicting it.</p></div>
-      <div class="card"><h3>Using a cost that the task leaves out</h3><p>A design scores well only because the task’s model does not charge for something, such as area.</p></div>
-    </div>
-    <p class="say">The <a href="results.html#analysis">analysis</a> shows how many loopholes the checks closed.</p>
-
-    <h2 id="infrastructure">ArchEval Infrastructure cuts a task from hundreds of hours to 3 to 13 hours of its author’s time</h2>
-    <p class="say">We estimate that building one task by hand would take hundreds of hours of engineering. With AI assistance, a small team built all fifteen.</p>
-    <div class="steps three">
-      <div class="step"><b>1 The author defines</b><span>The specification, the tools, the workloads, the baselines and how a design is graded.</span></div><span class="arrow">→</span>
-      <div class="step"><b>2 Agents build</b><span>Coding agents write the task code from the author’s plan. Checks look at every draft for leaks, hints and loopholes.</span></div><span class="arrow">→</span>
-      <div class="step"><b>3 The author decides</b><span>The author chooses which draft becomes the task. In ArchEval v1, the median task needed 3 to 13 hours of its author’s time.</span></div>
-    </div>
-    </article>
   </div>
 </main>
-<script src="assets/data.js?v=20261216g"></script>
-<script src="assets/site.js?v=20261216g"></script>
-<script src="assets/js/tasks.js?v=20261216g"></script>
+<script src="assets/data.js?v=20261216j"></script>
+<script src="assets/site.js?v=20261216j"></script>
+<script src="assets/js/tasks.js?v=20261216j"></script>
 </body>
 </html>
