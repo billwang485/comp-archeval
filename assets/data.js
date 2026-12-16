@@ -7,6 +7,7 @@
 window.ARCHEVAL = {
   version: "v1",
   paperTitle: "Evaluating AI Agents on Open-Ended Computer Architecture Design",
+  paper: "https://arxiv.org/abs/2612.21142",   // ArchEval v1 on arXiv
   paperV05: "https://arxiv.org/abs/2607.03601",
   arch2: "https://doi.org/10.1109/MC.2024.3521641",
   repo: "https://github.com/billwang485/ArchEval-Bench",   // ArchEval-Bench on GitHub (the code)

@@ -21,7 +21,7 @@
     <a class="brand" href="index.html" aria-label="ArchEval home">${logo}<span class="wm"><span>archeval</span><span>bench</span></span></a>
     <nav class="main" aria-label="Main">${nav.map(([id, href, label]) =>
       `<a href="${href}"${id === page ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
-    <div class="right"><a href="contact.html" title="Contact" aria-label="Contact"${page === "contact" ? ' aria-current="page"' : ""}>${mail}</a>${D.repo ? `<a href="${D.repo}" title="ArchEval-Bench on GitHub" aria-label="ArchEval-Bench on GitHub">${gh}</a>` : ""}${D.harborHub ? `<a href="${D.harborHub}" title="ArchEval-Bench on Harbor Hub" aria-label="ArchEval-Bench on Harbor Hub">${anchor}</a>` : ""}</div>
+    <div class="right"><a class="paper" href="${D.paper}" title="ArchEval v1 paper on arXiv">Paper</a><a href="contact.html" title="Contact" aria-label="Contact"${page === "contact" ? ' aria-current="page"' : ""}>${mail}</a>${D.repo ? `<a href="${D.repo}" title="ArchEval-Bench on GitHub" aria-label="ArchEval-Bench on GitHub">${gh}</a>` : ""}${D.harborHub ? `<a href="${D.harborHub}" title="ArchEval-Bench on Harbor Hub" aria-label="ArchEval-Bench on Harbor Hub">${anchor}</a>` : ""}</div>
   </div>`;
   document.body.prepend(header);
 
@@ -29,7 +29,7 @@
   footer.className = "site";
   footer.innerHTML = `<div class="wrap">
     <span>Contact ${D.contact.map(c => `<a href="mailto:${c.email}">${c.email}</a>`).join(", ")} · Led by ${D.leads.map(l => l.short).join(" / ")}</span>
-    <span><a href="run.html">Cite</a> · <a href="contact.html">Contact</a> · <a href="${D.repo}">GitHub</a> · <a href="${D.harborHub}">Harbor Hub</a></span>
+    <span><a href="${D.paper}">Paper</a> · <a href="run.html">Cite</a> · <a href="contact.html">Contact</a> · <a href="${D.repo}">GitHub</a> · <a href="${D.harborHub}">Harbor Hub</a></span>
   </div>`;
   document.body.append(footer);
 

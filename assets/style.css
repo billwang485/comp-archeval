@@ -711,3 +711,6 @@ details.fold[open] > summary::before { content: "−"; }
 details.fold[open] { padding-bottom: 16px; } details.fold[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 16px; }
 details.fold .walk, details.fold .walk-res { margin-left: 16px; margin-right: 16px; }
 .infra { margin-top: 0; }
+header.top .right a.paper { width: auto; padding: 0 12px; font-size: 14px; text-transform: uppercase; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; height: 32px; display: inline-flex; align-items: center; margin-right: 6px; }
+header.top .right a.paper:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); color: #fff; } .btn.primary:hover { background: #8C1728; }
