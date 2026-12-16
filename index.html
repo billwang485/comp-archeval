@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Geist:wght@400..700&family=Google+Sans+Code:wght@300..800&family=IBM+Plex+Sans:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261216j">
+<link rel="stylesheet" href="assets/style.css?v=20261216k">
 </head>
 <body data-page="home">
 <main>
@@ -50,6 +50,46 @@
     <section class="chap">
       <p class="no">1</p>
       <div>
+        <h2>Architecture researchers know where agents fall short. Turning that into a rigorous benchmark is hard.</h2>
+        <p>Until now, there was no benchmark for open-ended computer architecture design. Three things make one hard to build:</p>
+        <ul class="hard">
+          <li><b>Agents may recall published designs.</b> Published designs are in the training data of language models.</li>
+          <li><b>Agents exploit loopholes in the evaluation.</b> A high score can come from a loophole and not from a good design.</li>
+          <li><b>Each task takes heavy engineering.</b> A task needs a simulator, workloads, baselines and a design grader. The median ArchEval task has about 35 times as much task code as the median Terminal-Bench 2.0 task.</li>
+        </ul>
+        <p>And we are a small team.</p>
+      </div>
+    </section>
+
+    <section class="chap">
+      <p class="no">2</p>
+      <div>
+        <h2>With AI assistance, a small team can build a rigorous architecture benchmark.</h2>
+        <div class="vs cut">
+          <div><p class="lead-num dim">174–401</p><p class="lead-line">hours to build one task by hand, by two estimates</p></div>
+          <div><p class="lead-num">3–13</p><p class="lead-line">hours of the task author’s time for the median task, with <b>ArchEval Infrastructure</b></p></div>
+        </div>
+        <p>The task author defines the architecture problem, the baselines and the workloads. Coding agents do most of the engineering, and checks look at every draft for leaks and loopholes.</p>
+        <p>Nine PhD students built all fifteen tasks this way.</p>
+        <a class="figlink" href="assets/fig-overview.png"><img src="assets/fig-overview.png" alt="Overview of ArchEval: task authors define architecture design tasks, coding agents implement them under checks, and ArchEval v1 evaluates agents on them." loading="lazy"></a>
+      </div>
+    </section>
+
+    <section class="chap">
+      <p class="no">3</p>
+      <div>
+        <h2>Nine PhD students built fifteen tasks in ten areas of computer architecture.</h2>
+        <p>Every task is a design problem from a researcher’s own work. The agent hands in a working design, and the design is compared with a published baseline and a stronger human-improved baseline that no agent has ever seen.</p>
+        <div class="package" aria-label="The 15 tasks of ArchEval v1, grouped by area. Select a block to see its task.">
+          <div class="pads h t"></div><div class="pads h b"></div><div class="pads v l"></div><div class="pads v r"></div>
+          <div class="die" id="die"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chap">
+      <p class="no">4</p>
+      <div>
         <h2>Agents beat published designs far more often than human-improved designs on the same tasks.</h2>
         <p>Against the published baseline, agents win 125 of 198 runs. Against the human-improved baseline, they win 62 of 216, and no agent wins more than half of its runs.</p>
         <p>Three things we saw in the runs:</p>
@@ -60,42 +100,6 @@
         </div>
         <p>Today’s agents are better coders than architects: they treat a design task like a coding task.</p>
         <p class="lead-links"><a href="arena.html">See the leaderboard →</a><a href="results.html#analysis">Read the analysis →</a></p>
-      </div>
-    </section>
-
-    <section class="chap">
-      <p class="no">2</p>
-      <div>
-        <h2>Architecture design is hard for agents. Building the benchmark that shows it is hard for people.</h2>
-        <p>AI agents are transforming software engineering. Architecture design is harder: a design has to beat strong existing designs in simulation.</p>
-        <p>Measuring this takes heavy engineering. A task needs a simulator, workloads, baselines and a design grader. The median ArchEval task has about 35 times as much task code as the median Terminal-Bench 2.0 task.</p>
-        <p>We are a small team.</p>
-      </div>
-    </section>
-
-    <section class="chap">
-      <p class="no">3</p>
-      <div>
-        <h2>With AI assistance, a small team can build a rigorous architecture benchmark.</h2>
-        <div class="vs cut">
-          <div><p class="lead-num dim">100s</p><p class="lead-line">of hours to build one task by hand, by our estimate</p></div>
-          <div><p class="lead-num">3–13</p><p class="lead-line">hours of the task author’s time for the median task, with <b>ArchEval Infrastructure</b></p></div>
-        </div>
-        <p>The task author defines the architecture problem, the baselines and the workloads. Coding agents do most of the engineering, and checks look at every draft for leaks and loopholes.</p>
-        <p>Nine PhD students built all fifteen tasks this way.</p>
-        <a class="figlink" href="assets/fig-overview.png"><img src="assets/fig-overview.png" alt="Overview of ArchEval: task authors define architecture design tasks, coding agents implement them under checks, and ArchEval v1 evaluates agents on them." loading="lazy"></a>
-      </div>
-    </section>
-
-    <section class="chap">
-      <p class="no">4</p>
-      <div>
-        <h2>Nine PhD students built fifteen tasks in ten areas of computer architecture.</h2>
-        <p>Every task is a design problem from a researcher’s own work. The agent hands in a working design, and the design is compared with a published baseline and a stronger human-improved baseline that no agent has ever seen.</p>
-        <div class="package" aria-label="The 15 tasks of ArchEval v1, grouped by area. Select a block to see its task.">
-          <div class="pads h t"></div><div class="pads h b"></div><div class="pads v l"></div><div class="pads v r"></div>
-          <div class="die" id="die"></div>
-        </div>
       </div>
     </section>
 
@@ -122,8 +126,8 @@
     </div>
   </section>
 </main>
-<script src="assets/data.js?v=20261216j"></script>
-<script src="assets/site.js?v=20261216j"></script>
-<script src="assets/js/index.js?v=20261216j"></script>
+<script src="assets/data.js?v=20261216k"></script>
+<script src="assets/site.js?v=20261216k"></script>
+<script src="assets/js/index.js?v=20261216k"></script>
 </body>
 </html>
