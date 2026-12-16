@@ -670,3 +670,26 @@ em.not { font-style: normal; color: var(--accent); text-decoration: underline; t
 .lead-panel { padding-top: 56px; padding-bottom: 72px; border-top: 1px solid var(--line); }
 .latest { margin: 0 0 34px; } .latest a { display: inline-block; font-family: var(--prose); font-size: 16px; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; background: #fff; }
 .latest a:hover { border-color: var(--accent); } .latest b { color: var(--accent); margin-right: 8px; }
+
+/* One worked task */
+.walk { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.walk section { border: 1px solid var(--line); padding: 20px 20px 10px; scroll-margin-top: 80px; }
+.walk .k { margin: 0 0 12px; font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .02em; max-width: none; }
+.walk .q { margin: 0 0 12px; font-family: var(--prose); font-size: 20px; line-height: 1.35; font-weight: 600; max-width: none; }
+.walk .q.code { font-family: var(--mono); font-size: 18px; font-weight: 500; background: var(--panel); padding: 10px 12px; }
+.walk p { font-size: 16.5px; margin: 0 0 10px; max-width: none; }
+.walk-res { margin-top: 16px; border: 1px solid var(--line); padding: 18px 22px 8px; }
+.walk-res p { max-width: 90ch; margin: 0 0 10px; } .walk-res b.n, .walk-res b { color: var(--accent); }
+@media (max-width: 1100px) { .walk { grid-template-columns: 1fr 1fr; } } @media (max-width: 640px) { .walk { grid-template-columns: 1fr; } }
+/* Home: announcements strip */
+.home-news { padding-top: 40px; padding-bottom: 8px; border-top: 1px solid var(--line); }
+.home-news h2 { margin: 0 0 16px; font-family: var(--prose); font-size: 22px; font-weight: 600; letter-spacing: -.01em; text-transform: none; }
+.hn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.hn a { display: block; border: 1px solid var(--line); padding: 16px 18px; text-decoration: none; color: var(--ink); font-family: var(--prose); }
+.hn a:hover { border-color: var(--accent); } .hn span { display: block; font-size: 15px; color: var(--accent); margin-bottom: 4px; } .hn b { font-size: 18px; font-weight: 600; }
+@media (max-width: 900px) { .hn { grid-template-columns: 1fr; } }
+/* Home story: one column width for text blocks and one for every figure */
+.chap > div { max-width: 1120px; }
+.chap .figlink, .chap .package, .chap .why, .chap .vs.cut { max-width: none; width: 100%; box-sizing: border-box; }
+.chap .package { margin-left: 0; margin-right: 0; }
+.chap .vs.cut { gap: 16px; } .chap .vs.cut > div { border: 1px solid var(--line); padding: 22px 24px; }

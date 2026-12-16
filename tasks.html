@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261216q">
+<link rel="stylesheet" href="assets/style.css?v=20261216r">
 <style>
   .die-wrap { display: grid; grid-template-columns: 4fr 7fr; gap: 56px; align-items: center; margin: 44px 0 44px; }
   .die-wrap .page-head { padding-top: 0; }
@@ -37,26 +37,32 @@
     </div>
     </div>
     <article class="how" id="how">
-    <h2 class="how-title">How ArchEval-Bench works</h2>
-    <div class="how3">
+    <h2 class="how-title">One task from start to finish: the 64 KB Branch Predictor</h2>
+    <div class="walk">
       <section>
-        <p class="k">1</p>
-        <h3>The agent hands in a working design</h3>
-        <p>A task gives the agent a specification, tools and workloads.</p>
-        <p>A design grader checks the design and measures it on workloads that the agent never sees.</p>
+        <p class="k">1 The agent gets</p>
+        <p class="q">“Design a branch predictor in C++ that fits in 64 KB.”</p>
+        <p>A trace simulator with its source code, 13 traces and 24 hours.</p>
+      </section>
+      <section>
+        <p class="k">2 The agent hands in</p>
+        <p class="q code">predictor.h<br>predictor.cc</p>
+        <p>A working design, not an answer to a question.</p>
+      </section>
+      <section>
+        <p class="k">3 The design grader measures</p>
+        <p class="q">Mispredictions on 12 traces that the agent never saw.</p>
+        <p>First it checks that the predictor builds and fits in 64 KB.</p>
       </section>
       <section id="baselines">
-        <p class="k">2</p>
-        <h3>The design is compared with two baselines</h3>
-        <div class="bl"><b>Published</b><span>A well-known design. An agent may have memorized it.</span></div>
-        <div class="bl hi"><b>Human-improved</b><span>A stronger new design by the task author. No agent has ever seen it.</span></div>
+        <p class="k">4 The design is compared with</p>
+        <div class="bl"><b>Published baselines</b><span>TAGE-SC-L and MPP, from published papers.</span></div>
+        <div class="bl hi"><b>Human-improved baseline</b><span>A stronger predictor that the task author tuned from TAGE-SC-L. It has never been made public.</span></div>
       </section>
-      <section id="checks">
-        <p class="k">3</p>
-        <h3>Checks close loopholes before any agent runs</h3>
-        <p><b class="n">114 of 152</b> loopholes were closed before any agent ran.</p>
-        <p>Example: a 50-line predictor once scored zero mispredictions. It read each branch’s outcome before predicting it.</p>
-      </section>
+    </div>
+    <div class="walk-res">
+      <p><b class="n">6 of 18</b> runs beat every baseline on this task. The other 12 are correct and beat neither baseline.</p>
+      <p id="checks">Before any agent ran, the checks found a loophole in this task: a 50-line predictor scored zero mispredictions, because it read each branch’s outcome before predicting it. Across all tasks, the checks closed <b>114 of 152</b> loopholes before any agent ran.</p>
     </div>
 
     <div class="infra" id="infrastructure">
@@ -72,8 +78,8 @@
     <p style="color:var(--ink-2);font-size:14.5px;margin-top:16px">Published baselines run from their authors’ code; * marks code run with repairs. ** A reference to match, not a baseline to beat. Human-improved baselines were made for ArchEval by the task authors, who improved on the published design; they have never been disclosed.</p>
   </div>
 </main>
-<script src="assets/data.js?v=20261216q"></script>
-<script src="assets/site.js?v=20261216q"></script>
-<script src="assets/js/tasks.js?v=20261216q"></script>
+<script src="assets/data.js?v=20261216r"></script>
+<script src="assets/site.js?v=20261216r"></script>
+<script src="assets/js/tasks.js?v=20261216r"></script>
 </body>
 </html>
