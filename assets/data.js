@@ -9,8 +9,9 @@ window.ARCHEVAL = {
   paperTitle: "Evaluating AI Agents on Open-Ended Computer Architecture Design",
   paperV05: "https://arxiv.org/abs/2607.03601",
   arch2: "https://doi.org/10.1109/MC.2024.3521641",
-  repo: null,            // TBD: public code repository URL
-  harborDataset: null,   // TBD: e.g. "archeval/archeval-bench@v1"
+  repo: "https://github.com/billwang485/ArchEval-Bench",   // ArchEval-Bench on GitHub (the code)
+  harborHub: "https://hub.harborframework.com/orgs/archeval/datasets/archeval-bench",   // the dataset release on Harbor Hub
+  harborDataset: "archeval/archeval-bench",
   /* Contact (owner, 2026-12-05): the two project leads. */
   contact: [
     { name: "Chenyu Wang", role: "Project lead", affiliation: "Harvard University", email: "chenyu_wang@seas.harvard.edu" },

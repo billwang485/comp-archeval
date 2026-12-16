@@ -14,7 +14,7 @@
   });
 
   /* Per-area numbers from the per-run outcomes. Beat-Pub counts only tasks with a published baseline,
-     Beat-Improved only tasks with an improved baseline, as in Table 6. */
+     Beat-Improved only tasks with a human-improved baseline, as in Table 6. */
   function areaStats(agentId) {
     const ts = D.tasks.filter(t => t.area === state.area);
     let runs = 0, correct = 0, pubN = 0, pub = 0, impN = 0, imp = 0;
@@ -139,7 +139,7 @@
     } else {
       board.innerHTML = matrix();
       foot.innerHTML = ["I", "P", "N", "C", "X"].map(r => `<span class="key"><span class="run ${r}"></span>${AE.runLabel[r]}</span>`).join("")
-        + `<br>Each square is one run. Tasks go from most to fewest baselines beaten per run; the last three have no improved baseline. Select a task name to see its baselines.`;
+        + `<br>Each square is one run. Tasks go from most to fewest baselines beaten per run; the last three have no human-improved baseline. Select a task name to see its baselines.`;
     }
     board.querySelectorAll("[data-tip]").forEach(e => AE.tipOn(e, e.dataset.tip));
   }
