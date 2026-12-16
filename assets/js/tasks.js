@@ -22,3 +22,10 @@ document.getElementById("die").addEventListener("click", () => {
   document.querySelectorAll("#list .area-group").forEach(g => g.hidden = false);
   document.querySelectorAll("#areas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.area === "all"));
 });
+
+/* A link to a part of the folded example opens it. */
+(function () {
+  const d = document.getElementById("example");
+  const open = () => { if (["#how", "#baselines", "#checks", "#example"].includes(location.hash)) d.open = true; };
+  window.addEventListener("hashchange", open); open();
+})();
