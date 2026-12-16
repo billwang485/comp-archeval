@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Geist:wght@400..700&family=Google+Sans+Code:wght@300..800&family=IBM+Plex+Sans:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261216a">
+<link rel="stylesheet" href="assets/style.css?v=20261216b">
 </head>
 <body data-page="home">
 <main>
@@ -21,7 +21,7 @@
           <p class="lead-label">Beat-Improved</p>
           <p class="lead-num" id="lead-num"></p>
           <p class="lead-line" id="lead-line"></p>
-          <p class="lead-links"><a href="results.html">Full results →</a><a href="arena.html">Head-to-head arena →</a></p>
+          <p class="lead-links"><a href="results.html">Full results →</a><a href="arena.html">Leaderboard →</a></p>
         </div>
         <div class="lead-bars">
           <div class="bars" id="p-imp"></div>
@@ -47,21 +47,65 @@
     </div>
   </div>
 
-  <section class="wrap features-sec">
-    <h2 class="sec">Three features of ArchEval</h2>
-    <div class="features">
-      <a class="feat" href="tasks.html#baselines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500Z"/><path d="M12 6.500v13"/></svg><h3>Strong baselines no agent has ever seen</h3></a>
-      <a class="feat" href="tasks.html#checks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.500 6v5.500c0 4.500 3 8 7.500 9.500 4.500-1.500 7.500-5 7.500-9.500V6L12 3Z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg><h3>Checked for reward hacking</h3></a>
-      <a class="feat" href="tasks.html#infrastructure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 4.500-9 4.500-9-4.500L12 3Z"/><path d="m3 12 9 4.500 9-4.500"/><path d="m3 16.500 9 4.500 9-4.500"/></svg><h3>ArchEval Infrastructure</h3></a>
-    </div>
-  </section>
+  <article class="wrap story">
+    <section class="chap">
+      <p class="no">1</p>
+      <div>
+        <h2>Architecture design is hard for agents. Building the benchmark that shows it is hard for people.</h2>
+        <p>AI agents are transforming software engineering. Architecture design is harder: a design has to beat strong existing designs in simulation.</p>
+        <p>Measuring this takes heavy engineering. A task needs a simulator, workloads, baselines and a design grader. The median ArchEval task has about 35 times as much task code as the median Terminal-Bench 2.0 task.</p>
+        <p>We are a small team.</p>
+      </div>
+    </section>
+
+    <section class="chap">
+      <p class="no">2</p>
+      <div>
+        <h2>ArchEval Infrastructure lets a small team build the benchmark.</h2>
+        <p>The task author defines the architecture problem, the baselines and the workloads. Coding agents write the task code, and checks look at every draft for leaks and loopholes.</p>
+        <p>The median task took 3 to 13 hours of its author’s time.</p>
+        <a class="figlink" href="assets/fig-overview.png"><img src="assets/fig-overview.png" alt="Overview of ArchEval: task authors define architecture design tasks, coding agents implement them under checks, and ArchEval v1 evaluates agents on them." loading="lazy"></a>
+      </div>
+    </section>
+
+    <section class="chap">
+      <p class="no">3</p>
+      <div>
+        <h2>Nine PhD students built fifteen tasks in ten areas of computer architecture.</h2>
+        <p>Every task is a design problem from a researcher’s own work. The agent hands in a working design, and the design is compared with a published baseline and a stronger human-improved baseline that no agent has ever seen.</p>
+        <div class="package" aria-label="The 15 tasks of ArchEval v1, grouped by area. Select a block to see its task.">
+          <div class="pads h t"></div><div class="pads h b"></div><div class="pads v l"></div><div class="pads v r"></div>
+          <div class="die" id="die"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chap">
+      <p class="no">4</p>
+      <div>
+        <h2>Today’s agents are better coders than architects.</h2>
+        <p>Agents produce correct designs in most runs, and beat the published baselines in up to two thirds of their runs.</p>
+        <p>No agent beats the human-improved baselines in more than half of its runs.</p>
+        <p class="lead-links"><a href="arena.html">See the leaderboard →</a><a href="results.html#analysis">Read the analysis →</a></p>
+      </div>
+    </section>
+
+    <section class="chap">
+      <p class="no">5</p>
+      <div>
+        <h2>We want agents that serve computer architects better.</h2>
+        <p>Our suggestion for architecture research today: let agents write the code, and keep guiding the design yourself.</p>
+        <p>ArchEval grows with the community. We are looking for:</p>
+        <ul>
+          <li><b>Architecture researchers</b> with a real design problem from their own work, who want to turn it into a task.</li>
+          <li><b>Agent and model developers</b> who want to measure their agents on architecture design.</li>
+        </ul>
+        <p class="lead-links"><a href="contact.html">Contact us →</a><a href="run.html">Run the benchmark →</a></p>
+      </div>
+    </section>
+  </article>
 
   <section class="wrap home-tasks">
-    <h2 class="sec">15 tasks in 10 areas of computer architecture</h2>
-    <div class="package" aria-label="The 15 tasks of ArchEval v1, grouped by area. Select a block to see its task.">
-      <div class="pads h t"></div><div class="pads h b"></div><div class="pads v l"></div><div class="pads v r"></div>
-      <div class="die" id="die"></div>
-    </div>
     <div class="credit">
       <p class="community-line">A community effort by <a href="contribute.html#people">22 researchers at seven universities and Google</a></p>
       <div class="leads" id="leads"></div>
@@ -69,8 +113,8 @@
     </div>
   </section>
 </main>
-<script src="assets/data.js?v=20261216a"></script>
-<script src="assets/site.js?v=20261216a"></script>
-<script src="assets/js/index.js?v=20261216a"></script>
+<script src="assets/data.js?v=20261216b"></script>
+<script src="assets/site.js?v=20261216b"></script>
+<script src="assets/js/index.js?v=20261216b"></script>
 </body>
 </html>

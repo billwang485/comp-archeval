@@ -591,3 +591,17 @@ table.pw td { padding: 15px 8px; font-size: 16px; } table.pw .wb { width: 220px;
 @media (max-width: 960px) { .arena-cols, .news-grid { grid-template-columns: 1fr; } table.pw .wb { width: 90px; } }
 .news-grid .news:last-child:nth-child(even) { grid-column: 1 / -1; } .news.wide .need-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .need-grid { margin: 8px 0 22px; } .need-grid h3.need { margin-top: 14px; } @media (max-width: 960px) { .news.wide .need-grid { grid-template-columns: 1fr; } }
+
+/* Home as a story: numbered chapters, one claim per heading */
+.story { margin-top: 40px; }
+.chap { display: grid; grid-template-columns: 110px 1fr; gap: 0 28px; padding: 64px 0; border-top: 1px solid var(--line); }
+.chap .no { margin: 0; font-size: 84px; line-height: .9; font-weight: 500; letter-spacing: -.05em; color: var(--accent); }
+.chap h2 { margin: 0 0 22px; padding: 0; border: 0; font-size: clamp(26px, 2.800vw, 40px); line-height: 1.2; font-weight: 600; letter-spacing: -.035em; text-transform: none; max-width: 26em; }
+.chap p, .chap li { font-family: var(--prose); letter-spacing: 0; font-size: 19px; line-height: 1.6; color: var(--ink); max-width: 68ch; margin: 0 0 14px; }
+.chap ul { margin: 0 0 18px; padding-left: 22px; }
+.chap .figlink { display: block; margin-top: 30px; border: 1px solid var(--line); padding: 14px; background: #fff; }
+.chap .figlink img { display: block; width: 100%; height: auto; }
+.chap .package { margin: 34px 0 0; max-width: 1000px; }
+.chap .lead-links { margin-top: 22px; font-size: 18px; max-width: none; }
+.home-tasks { margin-top: 0; padding-top: 48px; border-top: 1px solid var(--line); }
+@media (max-width: 760px) { .chap { grid-template-columns: 1fr; padding: 40px 0; } .chap .no { font-size: 52px; margin-bottom: 12px; } }

@@ -3,7 +3,7 @@
   const D = window.ARCHEVAL;
   const page = document.body.dataset.page;
   const nav = [
-    ["arena", "arena.html", "Arena"],
+    ["arena", "arena.html", "Leaderboard"],
     ["tasks", "tasks.html", "Tasks"],
     ["results", "results.html", "Results"],
     ["run", "run.html", "Run"],
