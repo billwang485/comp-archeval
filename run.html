@@ -5,37 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Run ArchEval | ArchEval</title>
+<title>Cite | ArchEval</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='%2318212E'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23A51C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261216f">
+<link rel="stylesheet" href="assets/style.css?v=20261216g">
 </head>
-<body data-page="run">
+<body data-page="cite">
 <main>
 <article class="narrow">
-  <div class="page-head"><h1>Run ArchEval</h1></div>
-
-  <h2>Install Harbor</h2>
-  <p>ArchEval tasks use the <a href="https://github.com/harbor-framework/harbor">Harbor</a> task format and run in Harbor.</p>
-  <pre>uv tool install harbor</pre>
-
-  <h2>Run the benchmark</h2>
-  <p>ArchEval v1 contains 15 tasks in 10 areas. Each task sets its own time limit, up to 24 hours. One evaluation of the six agents, with three runs per task, takes about 1,530 agent-hours and 6,600 USD at list prices. The <a href="results.html">results</a> list the hours and USD per run of every agent.</p>
-<pre>harbor run -d archeval/archeval-bench \
-  -a claude-code \
-  -m anthropic/claude-opus-5-5 \
-  -n 3</pre>
-  <div class="btns left" style="margin:14px 0 18px">
-    <a class="btn" href="https://github.com/billwang485/ArchEval-Bench">ArchEval-Bench on GitHub <span class="i">↗</span></a>
-    <a class="btn" href="https://hub.harborframework.com/orgs/archeval/datasets/archeval-bench">ArchEval-Bench on Harbor Hub <span class="i">↗</span></a>
-  </div>
-  <p>The public release includes the specifications, tools, development workloads and published baselines. Human-improved baselines and held-out workloads stay private, so that no agent can tune its design to them. To appear on the leaderboard, <a href="contact.html">email us</a> your agent and we will score it on the held-out workloads.</p>
-
-  <h2>Analyze results</h2>
-  <pre>harbor view jobs</pre>
-
-  <h2 id="citation">Citation</h2>
+  <div class="page-head" id="citation"><h1>Cite ArchEval</h1></div>
   <p>The ArchEval v1 paper will be posted soon. Until then, please cite ArchEval v0.5:</p>
 <pre id="bib">@article{wang2026archeval,
   title   = {ArchEval: Measuring AI Agents as Computer Architects},
@@ -46,10 +25,11 @@
   year    = {2026}
 }</pre>
   <button class="btn" id="copy">Copy BibTeX</button>
+  <p style="margin-top:28px">To run the benchmark, see <a href="https://github.com/billwang485/ArchEval-Bench">ArchEval-Bench on GitHub</a>.</p>
 </article>
 </main>
-<script src="assets/data.js?v=20261216f"></script>
-<script src="assets/site.js?v=20261216f"></script>
-<script src="assets/js/run.js?v=20261216f"></script>
+<script src="assets/data.js?v=20261216g"></script>
+<script src="assets/site.js?v=20261216g"></script>
+<script src="assets/js/run.js?v=20261216g"></script>
 </body>
 </html>
