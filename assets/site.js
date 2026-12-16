@@ -4,8 +4,8 @@
   const page = document.body.dataset.page;
   const nav = [
     ["arena", "arena.html", "Leaderboard"],
+    ["results", "results.html", "Detailed results"],
     ["tasks", "tasks.html", "ArchEval-Bench"],
-    ["results", "results.html", "Results"],
     ["contribute", "contribute.html", "Contribute a task"],
   ];
 
