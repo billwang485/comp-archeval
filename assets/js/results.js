@@ -130,7 +130,7 @@
     if (state.view === "ranking") {
       board.innerHTML = ranking();
       foot.innerHTML = state.area === "all"
-        ? `<ul class="defs"><li><b>Correct</b> The run hands in a working design.</li><li><b>Beat-Pub</b> The run also beats the strongest published baseline (13 tasks).</li><li><b>Beat-Improved</b> The run beats every baseline, including the improved one (12 tasks).</li><li><b>Head-to-head win rate</b> The chance that a run of this agent beats a run of another agent on the same task.</li><li><b>\u00b1</b> The 95% interval. Bold marks the best value in a column. Select a column to sort by it.</li></ul>${usdNote}`
+        ? `<ul class="defs"><li><b>Correct</b> The run hands in a working design.</li><li><b>Beat-Pub</b> The run also beats the strongest published baseline (13 tasks).</li><li><b>Beat-Improved</b> The run beats the human-improved baseline, the strongest baseline of a task (12 tasks).</li><li><b>Head-to-head win rate</b> The chance that a run of this agent beats a run of another agent on the same task.</li><li><b>\u00b1</b> The 95% interval. Bold marks the best value in a column. Select a column to sort by it.</li></ul>${usdNote}`
         : `Runs on the tasks in this area. Beat-Pub counts only tasks with a published baseline and Beat-Improved only tasks with an improved one. The head-to-head win rate and the costs are reported for the full benchmark only.`;
       board.querySelectorAll("button[data-sort]").forEach(b => b.addEventListener("click", () => { state.sort = b.dataset.sort; render(); }));
     } else if (state.view === "pareto") {

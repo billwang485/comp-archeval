@@ -52,7 +52,7 @@
     },
     areaName(id) { return (D.areas.find(a => a.id === id) || {}).name || id; },
     runLabel: {
-      I: "beats every baseline, including the improved one",
+      I: "beats the human-improved baseline, the strongest one",
       P: "beats the published baseline only",
       N: "correct, beats neither baseline",
       C: "correct; this task has no baseline to beat",
