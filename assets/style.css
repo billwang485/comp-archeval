@@ -662,3 +662,11 @@ em.not { font-style: normal; color: var(--accent); text-decoration: underline; t
 .chap ul.hard { list-style: none; padding: 0; margin: 4px 0 18px; } .chap ul.hard li { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin-bottom: 16px; } .chap ul.hard b { display: block; }
 .vs.cut { max-width: 900px; } .vs.cut .lead-num { font-size: clamp(48px, 5.500vw, 80px); }
 .glass .hero .tag.find { font-size: clamp(24px, 2.700vw, 36px); max-width: 30em; margin-left: auto; margin-right: auto; }
+
+/* Plain hero: no pinned stage, no frosted pane */
+.stage { height: auto; } .pin { position: static; height: auto; overflow: visible; display: flex; flex-direction: column-reverse; align-items: stretch; }
+.glass { position: static; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; padding: 56px 0 64px; display: block; transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
+.glass .hero { padding: 0; }
+.lead-panel { padding-top: 56px; padding-bottom: 72px; border-top: 1px solid var(--line); }
+.latest { margin: 0 0 34px; } .latest a { display: inline-block; font-family: var(--prose); font-size: 16px; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; background: #fff; }
+.latest a:hover { border-color: var(--accent); } .latest b { color: var(--accent); margin-right: 8px; }

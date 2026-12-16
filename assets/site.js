@@ -7,6 +7,7 @@
     ["arena", "arena.html", "Leaderboard"],
     ["results", "results.html", "Detailed results"],
     ["contribute", "contribute.html", "Contribute a task"],
+    ["announcement", "announcement.html", "Announcements"],
   ];
 
 
@@ -28,7 +29,7 @@
   footer.className = "site";
   footer.innerHTML = `<div class="wrap">
     <span>Contact ${D.contact.map(c => `<a href="mailto:${c.email}">${c.email}</a>`).join(", ")} · Led by ${D.leads.map(l => l.short).join(" / ")}</span>
-    <span><a href="announcement.html">Announcements</a> · <a href="run.html">Cite</a> · <a href="contact.html">Contact</a> · <a href="${D.repo}">GitHub</a> · <a href="${D.harborHub}">Harbor Hub</a></span>
+    <span><a href="run.html">Cite</a> · <a href="contact.html">Contact</a> · <a href="${D.repo}">GitHub</a> · <a href="${D.harborHub}">Harbor Hub</a></span>
   </div>`;
   document.body.append(footer);
 

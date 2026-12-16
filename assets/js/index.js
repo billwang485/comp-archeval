@@ -18,7 +18,7 @@
 
   /* Entry: the frosted pane with the name and tagline slides away as the page scrolls, and uncovers the ranking. */
   const stage = document.getElementById("stage"), glass = document.getElementById("glass");
-  const still = window.matchMedia("(max-width: 900px), (max-height: 640px), (prefers-reduced-motion: reduce)");
+  const still = window.matchMedia("all")   /* the sliding frosted pane is off (owner, 2026-12-16); the hero is a plain first section */;
   function slide() {
     if (still.matches) { glass.style.transform = ""; glass.style.opacity = ""; return; }
     const span = stage.offsetHeight - window.innerHeight;
