@@ -728,3 +728,18 @@ h2.ver-title { font-family: var(--prose) !important; font-size: 24px !important;
 .ver .ti { font-size: 17px; line-height: 1.4; margin-bottom: 10px; } .ver .meta { font-size: 16px; }
 p.ver-note { margin: 14px 0 8px; }
 @media (max-width: 760px) { .vers { grid-template-columns: 1fr; } }
+
+/* Paper history: a two-point timeline */
+.tl { display: grid; grid-template-columns: 1fr 1fr; margin: 6px 0 12px; }
+.tl-item { position: relative; display: block; padding: 0 28px 4px 0; text-decoration: none; color: var(--ink); font-family: var(--prose); }
+.tl-item span, .tl-item b { display: block; }
+.tl-item .when { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+.tl-item .dot { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid #9A9A9A; position: relative; z-index: 1; margin-bottom: 16px; }
+.tl-item::before { content: ""; position: absolute; left: 0; right: 0; top: 43px; border-top: 2px solid var(--line); }
+.tl-item.now::before { right: auto; width: 0; }
+.tl-item.now .dot { background: var(--accent); border-color: var(--accent); } .tl-item.now .when { color: var(--accent); }
+.tl-item b { font-family: var(--mono); font-size: 26px; font-weight: 600; letter-spacing: -.03em; margin-bottom: 6px; }
+.tl-item .ti { font-size: 17px; line-height: 1.4; margin-bottom: 6px; } .tl-item .meta { font-size: 16px; margin-bottom: 6px; }
+.tl-item .lk { font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
+.tl-item:hover b { color: var(--accent); }
+@media (max-width: 760px) { .tl { grid-template-columns: 1fr; gap: 24px; } .tl-item::before { display: none; } }
