@@ -191,6 +191,9 @@ window.ARCHEVAL = {
     { name: "Columbia University", short: "Columbia", logo: "assets/logos/columbia.png", h: 36 },
     { name: "Google", short: "Google", logo: "assets/logos/google.png", h: 34 },
   ],
+  /* Advising (owner, 2026-12-17): Stanford and the Terminal-Bench-Science team; Steven Dillmann advises. */
+  advisors: ["Steven Dillmann"],
+  advisingTeam: { name: "Terminal-Bench-Science team", url: "https://www.terminal-bench-science.ai/" },
   taskInstitutions: [
     { name: "Brown University", logo: "assets/logos/brown.png", h: 18 },
     { name: "Stanford University", logo: "assets/logos/stanford.png", h: 23 },
