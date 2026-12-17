@@ -196,7 +196,6 @@ window.ARCHEVAL = {
   advisingTeam: { name: "Terminal-Bench-Science team", url: "https://www.terminal-bench-science.ai/" },
   taskInstitutions: [
     { name: "Brown University", logo: "assets/logos/brown.png", h: 18 },
-    { name: "Stanford University", logo: "assets/logos/stanford.png", h: 23 },
     { name: "Massachusetts Institute of Technology", logo: "assets/logos/mit.png", h: 30 },
     { name: "Princeton University", logo: "assets/logos/princeton.png", h: 30 },
     { name: "Indiana University Bloomington", logo: "assets/logos/indiana.png", h: 25 },
