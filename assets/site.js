@@ -3,7 +3,7 @@
   const D = window.ARCHEVAL;
   const page = document.body.dataset.page;
   const nav = [
-    ["tasks", "tasks.html", "ArchEval-Bench"],
+    ["tasks", "tasks.html", "Tasks"],
     ["arena", "arena.html", "Leaderboard"],
     ["results", "results.html", "Detailed results"],
     ["contribute", "contribute.html", "Contribute a task"],
