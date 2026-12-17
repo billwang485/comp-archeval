@@ -715,3 +715,16 @@ header.top .right a.paper { width: auto; padding: 0 12px; font-size: 14px; text-
 header.top .right a.paper:hover { border-color: var(--accent); color: var(--accent); }
 .btn.primary { background: var(--accent); color: #fff; } .btn.primary:hover { background: #8C1728; }
 .adv-team { font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--ink); text-decoration: none; border-left: 1px solid var(--line); padding-left: 24px; } .adv-team:hover { color: var(--accent); }
+
+/* The two papers, side by side */
+h2.ver-title { font-family: var(--prose) !important; font-size: 24px !important; font-weight: 600 !important; letter-spacing: -.01em !important; text-transform: none !important; margin: 36px 0 16px !important; padding: 0 !important; border: 0 !important; }
+.vers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ver { display: block; border: 1px solid var(--line); padding: 20px 22px; text-decoration: none; color: var(--ink); font-family: var(--prose); }
+.ver.now { border: 2px solid var(--accent); }
+.ver:hover { background: #FAFAFA; }
+.ver span, .ver b { display: block; }
+.ver .tag { font-size: 15px; font-weight: 600; color: var(--accent); margin-bottom: 8px; } .ver:not(.now) .tag { color: var(--ink); }
+.ver b { font-family: var(--mono); font-size: 26px; font-weight: 600; letter-spacing: -.03em; margin-bottom: 8px; }
+.ver .ti { font-size: 17px; line-height: 1.4; margin-bottom: 10px; } .ver .meta { font-size: 16px; }
+p.ver-note { margin: 14px 0 8px; }
+@media (max-width: 760px) { .vers { grid-template-columns: 1fr; } }
